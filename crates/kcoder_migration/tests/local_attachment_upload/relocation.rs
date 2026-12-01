@@ -342,33 +342,36 @@ fn assert_upload_records(
     }
 }
 
+struct ExpectedUpload<'a> {
+    id: &'a str,
+    bytes: &'a [u8],
+    sequence: u64,
+}
+
 fn assert_cold_upload_state(
     profile: &Path,
     selection: &HistoricalAttachmentSelection,
-    ready_id: &str,
-    ready_bytes: &[u8],
-    ready_sequence: u64,
-    pending_id: &str,
-    pending_bytes: &[u8],
-    pending_sequence: u64,
+    ready: &ExpectedUpload<'_>,
+    pending: &ExpectedUpload<'_>,
 ) {
     let uploads = HistoryLocalAttachmentUploads::open_existing(profile)
         .unwrap()
         .unwrap();
-    let ready_upload = uploads.read(ready_id).unwrap();
+    let ready_upload = uploads.read(ready.id).unwrap();
     assert!(ready_upload.stage == HistoricalLocalAttachmentUploadStage::Authorized);
-    assert_eq!(ready_upload.operation_id, ready_id);
-    assert_eq!(ready_upload.sequence, ready_sequence);
-    assert_eq!(ready_upload.received_bytes, ready_bytes.len() as u64);
+    assert_eq!(ready_upload.operation_id, ready.id);
+    assert_eq!(ready_upload.sequence, ready.sequence);
+    assert_eq!(ready_upload.received_bytes, ready.bytes.len() as u64);
 
-    let pending_upload = uploads.read(pending_id).unwrap();
+    let pending_upload = uploads.read(pending.id).unwrap();
     assert!(pending_upload.stage == HistoricalLocalAttachmentUploadStage::Receiving);
-    assert_eq!(pending_upload.operation_id, pending_id);
-    assert_eq!(pending_upload.sequence, pending_sequence);
-    assert_eq!(pending_upload.received_bytes, pending_bytes.len() as u64);
+    assert_eq!(pending_upload.operation_id, pending.id);
+    assert_eq!(pending_upload.sequence, pending.sequence);
+    assert_eq!(pending_upload.received_bytes, pending.bytes.len() as u64);
     assert_eq!(
         pending_upload.received_parts,
-        pending_bytes
+        pending
+            .bytes
             .len()
             .div_ceil(HISTORICAL_LOCAL_UPLOAD_PART_BYTES as usize) as u32
     );
@@ -376,22 +379,22 @@ fn assert_cold_upload_state(
     let local = HistoryLocalAttachments::open_existing(profile)
         .unwrap()
         .unwrap();
-    let job = local.read(ready_id).unwrap();
-    assert_eq!(job.state.operation_id, ready_id);
+    let job = local.read(ready.id).unwrap();
+    assert_eq!(job.state.operation_id, ready.id);
     assert_eq!(job.selection, *selection);
     assert!(job.state.stage == HistoricalLocalAttachmentStage::Ready);
-    assert_eq!(job.state.receipt.as_ref().unwrap().sha256, sha(ready_bytes));
+    assert_eq!(job.state.receipt.as_ref().unwrap().sha256, sha(ready.bytes));
     assert_eq!(
         local
             .chunk(
-                ready_id,
+                ready.id,
                 selection,
                 job.state.receipt.as_ref().unwrap(),
                 0,
-                ready_bytes.len(),
+                ready.bytes.len(),
             )
             .unwrap(),
-        ready_bytes
+        ready.bytes
     );
 }
 
@@ -452,16 +455,17 @@ fn offline_root_moves_preserve_upload_and_local_attachment_records_for_cold_read
     let source = fixture.profile.clone();
     let first_target = fixture.root.path().join("profile-b");
     let _first_control = relocate_stopped_profile(&source, &first_target, "upload-relocation-1");
-    assert_cold_upload_state(
-        &first_target,
-        &fixture.selection,
-        &ready_id,
-        ready_bytes,
-        ready_upload.sequence,
-        &pending_id,
-        &pending_bytes,
-        pending_upload.sequence,
-    );
+    let ready = ExpectedUpload {
+        id: &ready_id,
+        bytes: ready_bytes,
+        sequence: ready_upload.sequence,
+    };
+    let pending = ExpectedUpload {
+        id: &pending_id,
+        bytes: &pending_bytes,
+        sequence: pending_upload.sequence,
+    };
+    assert_cold_upload_state(&first_target, &fixture.selection, &ready, &pending);
     assert_upload_records(
         &first_target,
         &ready_id,
@@ -491,16 +495,7 @@ fn offline_root_moves_preserve_upload_and_local_attachment_records_for_cold_read
     let second_target = fixture.root.path().join("profile-c");
     let _second_control =
         relocate_stopped_profile(&first_target, &second_target, "upload-relocation-2");
-    assert_cold_upload_state(
-        &second_target,
-        &fixture.selection,
-        &ready_id,
-        ready_bytes,
-        ready_upload.sequence,
-        &pending_id,
-        &pending_bytes,
-        pending_upload.sequence,
-    );
+    assert_cold_upload_state(&second_target, &fixture.selection, &ready, &pending);
     assert_upload_records(
         &second_target,
         &ready_id,

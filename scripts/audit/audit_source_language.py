@@ -59,7 +59,7 @@ PRODUCT_ATTRIBUTION = re.compile(
     r"""
     (?:\b(?:(?:adapted|borrowed|borrowing|ported|copied|copying|derived|taken|lifted|cloned)\s+from|based\s+on)\b[^\n.]{0,100}\b(?:codex|claude(?:\s+code)?|kimi(?:\s+cli)?|reef|opencode|copilot(?:\s+cli)?|codewhale)\b)
     |(?:\b(?:inspired|modelled|modeled)\s+(?:by|after|on)\b[^\n.]{0,100}\b(?:codex|claude(?:\s+code)?|kimi(?:\s+cli)?|reef|opencode|copilot(?:\s+cli)?|codewhale)\b)
-    |(?:(?<![a-z0-9])(?:mirrors?|follows?|matches?|aligned[-_\s]+with|parity[-_\s]+with|reference[-_\s]+baseline|(?:more[-_\s]+)?like|(?:smaller|larger|better|worse)[-_\s]+than)[-_\s:]+[^\n.]{0,80}(?<![a-z0-9])(?:codex|claude(?:[-_\s]+code)?|kimi(?:[-_\s]+cli)?|reef|opencode|copilot(?:[-_\s]+cli)?|codewhale)(?:'s)?(?![a-z0-9]))
+    |(?:(?<![a-z0-9])(?:mirrors?|follows?|matches?|aligned[-_\s]+with|parity[-_\s]+with|reference[-_\s]+baseline|(?:more[-_\s]+)?like|(?:smaller|larger|better|worse)[-_\s]+than)[\s:]+[^\n.,;\x22\x27]{0,80}(?<![a-z0-9])(?:codex|claude(?:[-_\s]+code)?|kimi(?:[-_\s]+cli)?|reef|opencode|copilot(?:[-_\s]+cli)?|codewhale)(?:'s)?(?![a-z0-9]))
     |(?:(?<![a-z0-9])(?:codex|claude|kimi|reef|opencode|copilot|codewhale)(?:'s)?[-_\s]+(?:style|styles|approach|design|implementation|presentation|shape|semantics|boundary|inspired|derived|based|layout|palette|colors|wrapper|heuristics|defaults|policy|suffixes|encoding|markers|surface|interaction|footer)(?![a-z0-9]))
     |(?:(?:\u53c2\u8003|\u501f\u9274|\u5bf9\u6807|\u4eff\u7167|\u6a21\u4eff|\u770b\u9f50|\u79fb\u690d\u81ea|\u6e90\u81ea)[^\n。，；：`]{0,100}(?<![A-Za-z0-9_])(?:codex|claude|kimi|reef|opencode|copilot|codewhale))
     |(?:(?:codex|claude|kimi|reef|opencode|copilot|codewhale)(?![A-Za-z0-9_])[^\n。，；：`]{0,100}(?:\u53c2\u8003|\u501f\u9274|\u5bf9\u6807|\u4eff\u7167|\u6a21\u4eff|\u770b\u9f50|\u79fb\u690d\u81ea|\u6e90\u81ea))
@@ -119,7 +119,10 @@ def line_number(text: str, offset: int) -> int:
     return text.count("\n", 0, offset) + 1
 
 
-def c_like_comments(text: str, *, rust: bool = False):
+JS_REGEX = re.compile(r"/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n[])+/[a-z]*")
+
+
+def c_like_comments(text: str, *, rust: bool = False, javascript: bool = False):
     index = 0
     length = len(text)
     while index < length:
@@ -131,6 +134,13 @@ def c_like_comments(text: str, *, rust: bool = False):
             index = length if end < 0 else end + len(closing)
             continue
         char = text[index]
+        if javascript and char == "/" and not text.startswith(("//", "/*"), index):
+            preceding = text[:index].rstrip()
+            if not preceding or preceding.endswith(("(", "=", ",", ":", "[", "=>", "return")):
+                literal = JS_REGEX.match(text, index)
+                if literal:
+                    index = literal.end()
+                    continue
         # A Rust lifetime is an identifier, not the start of a character literal.
         if rust and char == "'" and (lifetime := re.match(r"'[a-zA-Z_][a-zA-Z_0-9]*", text[index:])):
             end = index + lifetime.end()
@@ -209,7 +219,7 @@ def comment_failures(path: pathlib.Path, text: str):
     suffix = path.suffix.lower()
     name = path.name.lower()
     if suffix in C_LIKE:
-        comments = c_like_comments(text, rust=suffix == ".rs")
+        comments = c_like_comments(text, rust=suffix == ".rs", javascript=suffix in {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs"})
     elif suffix == ".py":
         for token in tokenize.generate_tokens(io.StringIO(text).readline):
             if token.type == tokenize.COMMENT and HAN.search(token.string):

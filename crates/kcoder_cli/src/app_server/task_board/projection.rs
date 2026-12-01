@@ -13,55 +13,6 @@ use kcoder_types::{
     },
 };
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use kcoder_app_protocol::cross_session_messages::AgentMessageLastTurn;
-    use serde_json::{Value, json};
-
-    #[test]
-    fn task_board_state_matches_shared_studio_observations() {
-        let cases: Vec<Value> = serde_json::from_str(include_str!(
-            "../../../../../apps/kcoder-studio/shared/task-board-state-fixtures.json"
-        ))
-        .unwrap();
-        for case in cases {
-            let thread = AgentMessageTarget {
-                thread_id: "original-thread".into(),
-                address: None,
-                title: None,
-                status: serde_json::from_value(case["activity"].clone()).unwrap(),
-                active_turn_id: None,
-                presence: AgentMessageTargetPresence::Resident,
-                run_summary: None,
-                last_turn: Some(AgentMessageLastTurn {
-                    status: serde_json::from_value(case["latest"].clone()).unwrap(),
-                    turn_id: None,
-                    ended_at_ms: None,
-                }),
-                archived_at: None,
-                last_history_update_at_ms: None,
-                allowed_modes: Vec::new(),
-            };
-            let work: Option<ContinuousWorkView> =
-                serde_json::from_value(case["work"].clone()).unwrap();
-            let actual = item(
-                &thread,
-                serde_json::from_value(case["goal"].clone()).unwrap(),
-                work.as_ref(),
-                case["workPartial"].as_bool().unwrap_or(false),
-            );
-            assert_eq!(json!(actual.state), case["state"], "{}", case["name"]);
-            assert_eq!(
-                json!(actual.state_reason),
-                case["reason"],
-                "{}",
-                case["name"]
-            );
-        }
-    }
-}
-
 fn reason(
     thread: &AgentMessageTarget,
     latest: Option<TaskBoardTurnStatus>,
@@ -219,5 +170,54 @@ pub(super) fn item(
                     .cloned()
             }),
         }),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use kcoder_app_protocol::cross_session_messages::AgentMessageLastTurn;
+    use serde_json::{Value, json};
+
+    #[test]
+    fn task_board_state_matches_shared_studio_observations() {
+        let cases: Vec<Value> = serde_json::from_str(include_str!(
+            "../../../../../apps/kcoder-studio/shared/task-board-state-fixtures.json"
+        ))
+        .unwrap();
+        for case in cases {
+            let thread = AgentMessageTarget {
+                thread_id: "original-thread".into(),
+                address: None,
+                title: None,
+                status: serde_json::from_value(case["activity"].clone()).unwrap(),
+                active_turn_id: None,
+                presence: AgentMessageTargetPresence::Resident,
+                run_summary: None,
+                last_turn: Some(AgentMessageLastTurn {
+                    status: serde_json::from_value(case["latest"].clone()).unwrap(),
+                    turn_id: None,
+                    ended_at_ms: None,
+                }),
+                archived_at: None,
+                last_history_update_at_ms: None,
+                allowed_modes: Vec::new(),
+            };
+            let work: Option<ContinuousWorkView> =
+                serde_json::from_value(case["work"].clone()).unwrap();
+            let actual = item(
+                &thread,
+                serde_json::from_value(case["goal"].clone()).unwrap(),
+                work.as_ref(),
+                case["workPartial"].as_bool().unwrap_or(false),
+            );
+            assert_eq!(json!(actual.state), case["state"], "{}", case["name"]);
+            assert_eq!(
+                json!(actual.state_reason),
+                case["reason"],
+                "{}",
+                case["name"]
+            );
+        }
     }
 }

@@ -82,7 +82,7 @@ jobs:
     name: Multi-Gateway relay contracts
     if: github.event_name != 'workflow_dispatch' || inputs.tier == 'full'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       COREPACK_ENABLE_AUTO_PIN: '0'
     steps:
@@ -94,6 +94,12 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: apps/kcoder-relay/package-lock.json
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        with:
+          toolchain: '1.95'
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - name: Build native storage for real Gateway fixtures
+        run: cargo build --locked -p kcoder_native_storage --lib
       - name: Install locked relay and Gateway fixture dependencies
         run: |
           npm --prefix apps/kcoder-relay ci --no-audit --no-fund
@@ -263,6 +269,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libdbus-1-dev pkg-config
           cargo build --locked -p kcoder_cli --bin kcoder
+          cargo build --locked -p kcoder_native_storage --lib
           # These ephemeral runner paths must satisfy the same production trust guard.
           sudo chown root:root /usr/local /usr/local/bin
           sudo chmod 755 /usr/local /usr/local/bin
@@ -617,7 +624,9 @@ jobs:
         run: scripts/audit/audit_scripts_selftest.sh
 
       - name: Release packaging contract
-        run: scripts/release/test-packaging-contract.sh
+        run: |
+          cargo fetch --locked --target x86_64-unknown-linux-gnu
+          scripts/release/test-packaging-contract.sh
 
       - name: Generated public contract compatibility
         run: |
@@ -1201,6 +1210,8 @@ jobs:
               # The VM image starts on 7.9. Use the matching signed 8.0 package
               # repository after upgrading, where the Rust release meets the MSRV.
               test "$(uname -r)" = "8.0"
+              # sysupgrade replaces the base OS; upgrade the VM's existing curl and TLS packages too.
+              sudo pkg_add -I -u
               sudo pkg_add -I rust dbus
               pkg-config --print-errors --exists 'dbus-1 >= 1.6'
               ;;

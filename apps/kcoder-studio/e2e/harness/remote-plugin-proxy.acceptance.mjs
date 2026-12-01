@@ -44,8 +44,22 @@ await runE2E(import.meta.url, { testId: 'owned-target-plugin-proxy-owner-routing
     const remoteHome = context.pathInState('ssh-native-home'); await mkdir(remoteHome, { mode: 0o700 });
     const wrapper = context.pathInState('ssh-native-proxy.sh');
     const expected = `${binary} --settings-file ${settings} --cwd ${workspace} app-server`;
+    const peerParentPrefix = `${expected} --peer-router-parent-ssh-v1 `;
     const quote = value => "'" + value.replaceAll("'", "'\\''") + "'";
-    await writeFile(wrapper, `#!/bin/sh\nset -eu\n[ "$SSH_ORIGINAL_COMMAND" = ${quote(expected)} ] || exit 23\nexec env -i PATH=/usr/bin:/bin HOME=${quote(remoteHome)} USERPROFILE=${quote(remoteHome)} KCODER_CONFIG_DIR=${quote(profile)} XDG_CONFIG_HOME=${quote(remoteHome)} XDG_CACHE_HOME=${quote(remoteHome)} TMPDIR=${quote(remoteHome)} ${quote(binary)} --settings-file ${quote(settings)} --cwd ${quote(workspace)} app-server\n`, { mode: 0o700 });
+    await writeFile(wrapper, `#!/bin/sh
+set -eu
+case "$SSH_ORIGINAL_COMMAND" in
+  ${quote(expected)}) set -- ;;
+  ${quote(peerParentPrefix)}*)
+    nonce=\${SSH_ORIGINAL_COMMAND#${quote(peerParentPrefix)}}
+    [ "\${#nonce}" -eq 64 ] || exit 23
+    case "$nonce" in *[!0-9a-f]*) exit 23 ;; esac
+    set -- --peer-router-parent-ssh-v1 "$nonce"
+    ;;
+  *) exit 23 ;;
+esac
+exec env -i PATH=/usr/bin:/bin HOME=${quote(remoteHome)} USERPROFILE=${quote(remoteHome)} KCODER_CONFIG_DIR=${quote(profile)} XDG_CONFIG_HOME=${quote(remoteHome)} XDG_CACHE_HOME=${quote(remoteHome)} TMPDIR=${quote(remoteHome)} ${quote(binary)} --settings-file ${quote(settings)} --cwd ${quote(workspace)} app-server "$@"
+`, { mode: 0o700 });
     await chmod(wrapper, 0o700);
     ssh = await startSshFixture(context, { configDirectory: profile, forcedCommand: wrapper, strictKnownHost: true });
   }

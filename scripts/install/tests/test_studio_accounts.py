@@ -16,6 +16,20 @@ from studio_account_files import read_private_json, write_private_json
 PASSWORD = "synthetic-account-password"
 
 
+class WorkerIdTests(unittest.TestCase):
+    def test_unmapped_live_process_ids_are_not_available_to_workers(self):
+        from studio_account_runtime import available_worker_id
+
+        with tempfile.TemporaryDirectory() as temp:
+            status = Path(temp) / "status"
+            status.write_text("Uid: 1001 1001 1002 1003\nGid: 1000 1000 1000 1000\nGroups: 1004\n")
+            with (patch("pathlib.Path.glob", return_value=[status]),
+                  patch("pathlib.Path.read_text", return_value="UID_MIN 1000\nUID_MAX 1006\nGID_MIN 1000\nGID_MAX 1006"),
+                  patch("pwd.getpwuid", side_effect=KeyError),
+                  patch("grp.getgrgid", side_effect=KeyError)):
+                self.assertEqual(available_worker_id(), 1005)
+
+
 class PasswordTests(unittest.TestCase):
     def test_salted_password_hashes_and_wrong_password(self):
         first = password_hash(PASSWORD)

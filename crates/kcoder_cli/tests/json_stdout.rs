@@ -36,12 +36,17 @@ const DIRECT_TRANSPORT_LIMITS: &str =
 /// Direct-transport limits with the isolated summary provider disabled.
 const DIRECT_TRANSPORT_SETTINGS: &str = r#"{"summary_provider":null,"summary_model":null,"context_window_tokens":128000,"context_output_headroom":16000,"max_tokens":8192}"#;
 
-/// Create an isolated profile directory that can run direct-transport turns.
+/// Configure the ACP fixtures whose canned responses name the attached tools directly.
 #[cfg(unix)]
 fn write_direct_transport_settings(config: &std::path::Path) {
     std::fs::create_dir_all(config).expect("create isolated profile");
-    std::fs::write(config.join("settings.json"), DIRECT_TRANSPORT_LIMITS)
-        .expect("declare direct-transport context limits");
+    let mut settings: serde_json::Value = serde_json::from_str(DIRECT_TRANSPORT_LIMITS).unwrap();
+    settings["tools"] = serde_json::json!({"defer_extensions":false});
+    std::fs::write(
+        config.join("settings.json"),
+        serde_json::to_vec(&settings).unwrap(),
+    )
+    .expect("configure direct-transport turns with attached tools");
 }
 
 fn kcoder_binary() -> &'static str {

@@ -442,7 +442,9 @@ fn relay_source_metadata_requires_opaque_native_identity_and_exact_links() -> Re
     Ok(())
 }
 
-fn channel_files(path: &Path) -> Result<Vec<(String, String, std::time::SystemTime, Vec<u8>)>> {
+type ChannelFileSnapshot = (String, String, std::time::SystemTime, Vec<u8>);
+
+fn channel_files(path: &Path) -> Result<Vec<ChannelFileSnapshot>> {
     let directory = PrivateDirectory::open_existing(path)?;
     let mut rows = Vec::new();
     for suffix in ["", "-wal", "-shm"] {
@@ -517,16 +519,6 @@ async fn exercise_channel_wal_owner(retain_shm: bool) -> Result<()> {
         .as_ref()
         .context("channel source was not prepared")?;
     let source_read_path = read.path().to_owned();
-    let writer = rusqlite::Connection::open(channel.join("channels.sqlite3"))?;
-    writer.busy_timeout(Duration::ZERO)?;
-    let error = writer.execute_batch("BEGIN IMMEDIATE").unwrap_err();
-    assert!(
-        matches!(error, rusqlite::Error::SqliteFailure(code, _) if code.code == rusqlite::ErrorCode::DatabaseBusy)
-    );
-    // A peer reader may update its own SHM marks. Capture that separate effect
-    // before asserting the migration itself leaves every source file untouched.
-    writer.close().map_err(|(_, error)| error)?;
-    let before_copy = channel_files(&channel)?;
     coordinator.publish_component_checked(
         id,
         STORAGE_PERSISTENT_ROOT_DOMAIN,
@@ -552,8 +544,17 @@ async fn exercise_channel_wal_owner(retain_shm: bool) -> Result<()> {
         &published,
     )
     .await?;
-    assert_eq!(channel_files(&channel)?, before_copy);
+    assert_eq!(channel_files(&channel)?, before);
     assert_eq!(channel_files(&target_channel)?, target_before);
+    // Opening an independent SQLite writer can itself touch WAL metadata even
+    // when BEGIN is rejected. Probe the held lock after the storage proof.
+    let writer = rusqlite::Connection::open(channel.join("channels.sqlite3"))?;
+    writer.busy_timeout(Duration::ZERO)?;
+    let error = writer.execute_batch("BEGIN IMMEDIATE").unwrap_err();
+    assert!(
+        matches!(error, rusqlite::Error::SqliteFailure(code, _) if code.code == rusqlite::ErrorCode::DatabaseBusy)
+    );
+    writer.close().map_err(|(_, error)| error)?;
     drop(source);
     assert!(!source_read_path.exists());
     Ok(())

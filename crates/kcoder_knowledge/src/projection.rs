@@ -22,7 +22,7 @@ pub struct WikiMarkdownBundle {
 pub struct WikiMarkdownPage {
     pub page_id: String,
     pub base_revision: String,
-    /// Exactly <pageId>.md; never a user-supplied filesystem path.
+    /// The store derives the filename `<pageId>.md` from the page ID.
     pub name: String,
     pub title: String,
     pub body: String,

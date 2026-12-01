@@ -1,7 +1,9 @@
 use super::*;
 use crate::storage::{StorageInstance, StorageResolveInput, resolve_storage_paths};
 use kcoder_types::{StorageLaunchIntent, StorageMigrationComponent};
-use std::{collections::BTreeMap, fs, io::BufReader};
+#[cfg(target_os = "linux")]
+use std::io::BufReader;
+use std::{collections::BTreeMap, fs};
 
 fn plan(home: &Path) -> StorageMigrationPlan {
     let from = resolve_storage_paths(&StorageResolveInput {

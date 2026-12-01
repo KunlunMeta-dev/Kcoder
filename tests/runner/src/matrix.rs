@@ -444,21 +444,41 @@ mod tests {
             platforms.get("linux"),
             Some(&PlatformExpectedSkips::Exact(ignored))
         );
-        assert_eq!(policy("studio-unit").parser, SummaryParser::Node);
-        assert_eq!(
-            policy("studio-unit").expected_skips,
-            ExpectedSkips::Exact(3)
-        );
-        assert_eq!(
-            policy("studio-harness").expected_skips,
-            ExpectedSkips::Exact(3)
-        );
+        for id in ["studio-unit", "studio-harness"] {
+            assert_eq!(policy(id).parser, SummaryParser::Node);
+            assert!(
+                matches!(policy(id).expected_skips, ExpectedSkips::Named(ref names) if !names.is_empty())
+            );
+            assert!(matrix.suite.iter().any(|suite| {
+                suite.id == id
+                    && suite
+                        .depends_on
+                        .iter()
+                        .any(|dependency| dependency == "build-native-storage")
+            }));
+        }
         assert_eq!(
             policy("studio-renderer-unit").parser,
             SummaryParser::VitestJson
         );
         assert_eq!(policy("tui-startup").parser, SummaryParser::AssertionsJson);
         assert!(policy("studio-typecheck").allow_zero);
+    }
+
+    #[test]
+    fn named_skip_policies_require_test_names_and_a_supported_reporter() {
+        for (parser, names, valid) in [
+            ("node", "['known native prerequisite']", true),
+            ("vitest-json", "['known native prerequisite']", true),
+            ("node", "['', 'known native prerequisite']", false),
+            ("node", "['same', 'same']", false),
+            ("cargo", "['known native prerequisite']", false),
+        ] {
+            let matrix = toml::from_str::<TestMatrix>(&format!(
+                "schema_version=2\n[[suite]]\nid='sample'\ntiers=['pr']\ncommand=['true']\nsummary={{parser='{parser}',expected_skips={names}}}"
+            )).unwrap();
+            assert_eq!(matrix.validate().is_ok(), valid, "{parser} {names}");
+        }
     }
 
     #[test]

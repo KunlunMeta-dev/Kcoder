@@ -25,7 +25,7 @@ export async function loadGatewayPublicAccess(directory) {
   let state = saved;
   let queue = Promise.resolve();
   const connections = new Map();
-  const allows = surface => state.surfaces[surface] === true;
+  const allows = surface => state.surfaces[surface === 'mobileApp' ? 'terminal' : surface] === true;
   const track = (surface, connection) => {
     if (!allows(surface)) return false;
     connections.set(connection, surface);

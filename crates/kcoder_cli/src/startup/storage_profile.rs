@@ -297,14 +297,7 @@ pub(super) async fn copy_and_relocate_profile(
             &published,
         )
         .await?;
-        verify_gateway_domains(
-            coordinator,
-            id,
-            owner_command.as_deref_mut(),
-            gateway,
-            &published,
-        )
-        .await?;
+        verify_gateway_domains(coordinator, id, owner_command, gateway, &published).await?;
     }
     prepared_templates.relocate(&component.destination)?;
     prepared_credentials.verify_target(target, credentials_backend)?;

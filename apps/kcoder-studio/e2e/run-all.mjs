@@ -86,10 +86,11 @@ export async function prepareSuiteArtifacts(requested, options = {}) {
   if (pinnedStorage) return;
   const authCostOnly = requested.length > 0 && requested.every(source => source === '../integration/gateway/browser-session-read-cost.integration.mjs');
   if (authCostOnly && (options.environment || process.env).KCODER_E2E_KCODER_BIN) return;
-  const pinnedDesktopPerformance = requested.length > 0 && requested.every(source =>
-    ['suites/browser/desktop-request-cost.e2e.mjs', 'suites/browser/subagent-stream-rate.e2e.mjs'].includes(source)) &&
-    (options.environment || process.env).KCODER_E2E_KCODER_BIN && (options.environment || process.env).KCODER_E2E_RENDERER_ROOT;
-  if (pinnedDesktopPerformance) return;
+  const pinnedDesktop = requested.length > 0 && requested.every(source =>
+    ['suites/browser/desktop-request-cost.e2e.mjs', 'suites/browser/subagent-stream-rate.e2e.mjs',
+      'suites/browser/desktop-menu-branding.e2e.mjs', 'suites/browser/desktop-user-guide.e2e.mjs'].includes(source)) &&
+    environment.KCODER_E2E_KCODER_BIN && environment.KCODER_E2E_RENDERER_ROOT;
+  if (pinnedDesktop) return;
   if (requested.length && requested.every(source => source === "../integration/gateway/linux-headless-credentials.integration.mjs")) return;
   if (requested.length && requested.every(source => source === "../integration/gateway/windows-private-keyring.integration.mjs")) return;
   if (requested.length && requested.every(source => source === "../integration/gateway/windows-private-credentials.integration.mjs")) return;

@@ -83,6 +83,7 @@ pub enum SummaryParser {
 #[serde(untagged)]
 pub enum ExpectedSkips {
     Exact(u64),
+    Named(Vec<String>),
     Any(String),
     Platform(BTreeMap<String, PlatformExpectedSkips>),
 }
@@ -104,6 +105,7 @@ impl ExpectedSkips {
     pub fn accepts(&self, actual: u64) -> bool {
         match self {
             Self::Exact(expected) => *expected == actual,
+            Self::Named(_) => false,
             Self::Any(value) => value == "any",
             Self::Platform(expected) => expected.get(std::env::consts::OS).is_some_and(|value| {
                 matches!(value, PlatformExpectedSkips::Exact(count) if *count == actual)

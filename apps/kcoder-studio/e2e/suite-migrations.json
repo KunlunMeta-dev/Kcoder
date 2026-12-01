@@ -3,7 +3,6 @@
   "suites/browser/rich-structured-ui.e2e.mjs": "../integration/browser/rich-structured-ui.integration.mjs",
   "suites/browser/web-startup-baseline-zero-business.e2e.mjs": "../integration/browser/web-startup-baseline-zero-business.integration.mjs",
   "suites/browser/web-startup-current-zero-business.e2e.mjs": "../integration/browser/web-startup-current-zero-business.integration.mjs",
-  "suites/build/mobile-native-build.e2e.mjs": "../integration/build/mobile-native-build.integration.mjs",
   "suites/gateway/account-container-isolation.e2e.mjs": "../integration/gateway/account-container-isolation.integration.mjs",
   "suites/gateway/account-expiry-scope.e2e.mjs": "../integration/gateway/account-expiry-scope.integration.mjs",
   "suites/gateway/app-server-recovery.e2e.mjs": "../integration/gateway/app-server-recovery.integration.mjs",

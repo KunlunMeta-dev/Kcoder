@@ -143,7 +143,7 @@ fn studio_office_mode_requires_current_capabilities_and_persists_without_cli_inh
     // (77d47c8ca); see docs/tools.md. Wiki stays off until enabled.
     let office = [
         "Config", "GetSessionMessageReceipt", "ListSessionMessageReceipts", "ListSessions",
-        "ReadSession", "SendMessage", "SendSessionMessage", "Sleep", "TaskCreate", "TaskGet",
+        "ListTaskBoard", "ReadSession", "SendMessage", "SendSessionMessage", "Sleep", "TaskCreate", "TaskGet",
         "TaskList", "TaskOutput", "TaskStop", "TaskUpdate", "Workflow", "WorkflowDraft", "bash",
         "close_agent", "explore_agent", "memory_get", "memory_search", "read", "remember",
         "show_widget", "spawn_agent", "tool_execute", "tool_search", "wait",

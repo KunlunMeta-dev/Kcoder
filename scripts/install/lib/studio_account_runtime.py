@@ -1,6 +1,7 @@
 """Map authenticated principals to private, non-login Linux worker identities."""
 
 import ctypes
+import grp
 import hashlib
 import os
 from pathlib import Path
@@ -28,6 +29,37 @@ def validate_binding(binding, principal_id):
     return account
 
 
+def available_worker_id():
+    # An unmapped container UID can still own live processes in the host namespace.
+    limits = {"UID_MIN": 1000, "UID_MAX": 60000, "GID_MIN": 1000, "GID_MAX": 60000}
+    for line in Path("/etc/login.defs").read_text().splitlines():
+        fields = line.partition("#")[0].split()
+        if len(fields) == 2 and fields[0] in limits:
+            limits[fields[0]] = int(fields[1])
+    occupied = set()
+    for status in Path("/proc").glob("[0-9]*/status"):
+        try:
+            record = status.read_bytes()
+        except (FileNotFoundError, ProcessLookupError):
+            continue
+        for line in record.splitlines():
+            key, _, values = line.partition(b":")
+            if key in (b"Uid", b"Gid", b"Groups"):
+                occupied.update(map(int, values.split()))
+    for candidate in range(max(1000, limits["UID_MIN"], limits["GID_MIN"]),
+                           min(limits["UID_MAX"], limits["GID_MAX"]) + 1):
+        if candidate in occupied:
+            continue
+        try:
+            pwd.getpwuid(candidate)
+        except KeyError:
+            try:
+                grp.getgrgid(candidate)
+            except KeyError:
+                return candidate
+    raise AccountError("No unused worker UID and GID are available in the configured range")
+
+
 def ensure_binding(store, identity, homes_root=Path("/var/lib/kcoder-users")):
     homes = trusted_directory(homes_root)
     with locked(store.lock):
@@ -50,13 +82,26 @@ def ensure_binding(store, identity, homes_root=Path("/var/lib/kcoder-users")):
         home = instance_homes / identity["id"]
         if os.path.lexists(home):
             raise AccountError("Worker directory already exists without a binding")
-        subprocess.run(["/usr/sbin/useradd", "--user-group", "--no-create-home", "--no-log-init",
-                        "--home-dir", str(home), "--shell", "/usr/sbin/nologin", "--password", "*", name],
-                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # useradd owns the system database locks and rejects a concurrently claimed UID.
+        while True:
+            allocated_id = available_worker_id()
+            created = subprocess.run(["/usr/sbin/useradd", "--uid", str(allocated_id),
+                                      "--user-group", "--no-create-home", "--no-log-init",
+                                      "--home-dir", str(home), "--shell", "/usr/sbin/nologin",
+                                      "--password", "*", name],
+                                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if created.returncode != 4:
+                created.check_returncode()
+                break
+            # Retry only a confirmed UID collision, never a policy rejection.
+            try:
+                pwd.getpwuid(allocated_id)
+            except KeyError:
+                created.check_returncode()
         account = pwd.getpwnam(name)
         try:
-            if account.pw_uid < 1000 or account.pw_gid == 0:
-                raise AccountError("Worker allocation produced a privileged identity")
+            if account.pw_uid != allocated_id or account.pw_gid != allocated_id:
+                raise AccountError("Worker allocation did not reserve the selected UID and GID")
             for directory in [home, home / ".config", home / ".config/kcoder", home / "workspace", home / "tmp"]:
                 directory.mkdir()
                 os.chown(directory, account.pw_uid, account.pw_gid)

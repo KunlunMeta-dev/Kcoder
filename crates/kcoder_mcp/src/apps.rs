@@ -1,5 +1,5 @@
 //! Stable MCP Apps 2026-01-26 metadata and bounded resource observations.
-//! https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx
+//! <https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx>
 use anyhow::{Context, Result, ensure};
 use base64::{Engine as _, engine::general_purpose::STANDARD};
 use kcoder_types::mcp_apps::*;

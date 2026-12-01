@@ -1,6 +1,9 @@
 import { conversationFontLicenseUrl } from '@/features/appearance/conversationFonts'
-import { Bot, Download, ExternalLink, Loader2 } from 'lucide-react'
-import { useEffect, type ComponentType } from 'react'
+import studioIcon from '@/assets/studio-icon.png'
+import { BookOpen, Download, ExternalLink, Loader2 } from 'lucide-react'
+import { useEffect, useState, type ComponentType } from 'react'
+import { ModalDialog } from '@/components/ui/modal-dialog'
+import { getRuntimeConfig, joinAppPath } from '@/config/runtime'
 import { useOptionalAppUpdate } from '@/features/app-update/app-update-context'
 import { useTranslation } from '@/hooks/useTranslation'
 import { openExternalUrl } from '@/lib/external-links'
@@ -8,6 +11,7 @@ import { SettingsPage } from './settings-ui'
 
 const PROJECT_URL = 'https://github.com/KunlunMeta-dev/Kcoder'
 const LICENSE_URL = 'https://www.apache.org/licenses/LICENSE-2.0'
+const ABOUT_LINK_CLASS = 'inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-text-secondary hover:bg-muted hover:text-text-primary'
 
 function formatVersionTemplate(template: string, version: string): string {
   return template.replace('{{version}}', version)
@@ -39,7 +43,7 @@ function AboutLink({ label, url }: { label: string; url: string }) {
       onClick={() => {
         void openExternalUrl(url)
       }}
-      className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-text-secondary hover:bg-muted hover:text-text-primary"
+      className={ABOUT_LINK_CLASS}
     >
       <span>{label}</span>
       <ExternalLink className="h-3 w-3" />
@@ -76,6 +80,9 @@ function AboutActionButton({
 
 export function AboutSettingsPage() {
   const { t } = useTranslation('common')
+  const [guideOpen, setGuideOpen] = useState(false)
+  const guideTitle = t('workbench.about_settings_guide')
+  const guidePath = joinAppPath(getRuntimeConfig().appBasePath, '/guide/index.html')
   const appUpdate = useOptionalAppUpdate()
   const supported = Boolean(appUpdate) && appUpdate?.supported !== false
   const dismissError = appUpdate?.dismissError
@@ -130,9 +137,7 @@ export function AboutSettingsPage() {
       width="narrow"
       className="flex flex-col items-center px-4 pt-8 text-center md:pt-14"
     >
-      <div className="flex h-20 w-20 items-center justify-center rounded-[18px] border border-border bg-surface shadow-sm">
-        <Bot className="h-10 w-10 text-primary" />
-      </div>
+      <img src={studioIcon} alt="KCoder" width={80} height={80} className="h-20 w-20 object-contain" />
 
       <h1 className="heading-lg mt-6 tracking-normal text-text-primary">KCoder Studio</h1>
       <div className="mt-2 text-sm font-medium text-text-secondary">v{__KCODER_STUDIO_APP_VERSION__}</div>
@@ -202,12 +207,42 @@ export function AboutSettingsPage() {
       </div>
 
       <div className="mt-10 flex flex-wrap items-center justify-center gap-1 border-t border-border pt-4">
+        <a
+          href={guidePath}
+          className={ABOUT_LINK_CLASS}
+          onClick={event => {
+            event.preventDefault()
+            setGuideOpen(true)
+          }}
+        >
+          <BookOpen className="h-3 w-3" aria-hidden="true" />
+          {guideTitle}
+        </a>
+        <span className="text-text-muted">·</span>
         <AboutLink label="GitHub" url={PROJECT_URL} />
         <span className="text-text-muted">·</span>
         <AboutLink label="Apache-2.0" url={LICENSE_URL} />
         <span className="text-text-muted">·</span>
         <a href={conversationFontLicenseUrl} target="_blank" rel="noreferrer" className="rounded-md px-2 text-xs text-text-secondary hover:bg-muted">Noto Sans SC · OFL 1.1</a>
       </div>
+      {guideOpen && (
+        <ModalDialog
+          title={guideTitle}
+          testId="about-user-guide"
+          closeLabel={t('workbench.close')}
+          onClose={() => setGuideOpen(false)}
+          wide
+        >
+          <iframe
+            src={guidePath}
+            title={guideTitle}
+            tabIndex={0}
+            sandbox=""
+            referrerPolicy="no-referrer"
+            className="mt-2 h-[min(72dvh,48rem)] w-full shrink-0 rounded-md border border-border"
+          />
+        </ModalDialog>
+      )}
     </SettingsPage>
   )
 }

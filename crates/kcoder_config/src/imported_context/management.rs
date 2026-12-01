@@ -137,7 +137,7 @@ impl ImportedContextStore {
         ensure!(atom(request_id), "imported_context_invalid");
         let _lock = self
             .directory
-            .try_shared_lock(OsStr::new(".imported-context.lock"))?
+            .try_shared_lock_guard(OsStr::new(".imported-context.lock"))?
             .ok_or_else(|| anyhow::anyhow!("imported_context_busy"))?;
         Ok(self.read()?.memory_controls.get(request_id).cloned())
     }

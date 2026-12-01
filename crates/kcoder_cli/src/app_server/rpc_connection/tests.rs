@@ -395,6 +395,7 @@ async fn group_runtime_rpc_starts_pauses_and_resumes_the_original_native_room() 
         NativeBudgetStore,
     };
     use std::sync::atomic::AtomicUsize;
+    const INITIAL_MODEL_CALLS: u64 = 3;
 
     #[derive(Default)]
     struct HoldingGroupModel(AtomicUsize);
@@ -412,6 +413,9 @@ async fn group_runtime_rpc_starts_pauses_and_resumes_the_original_native_room() 
             assert_eq!(request.model, "fixture-model");
             assert!(request.suppress_debug_capture && request.debug_session_id.is_none());
             self.0.fetch_add(1, Ordering::SeqCst);
+            if request.tools.is_empty() {
+                return Ok(group_decisions::group_opening_fixture_reply(request.model));
+            }
             Ok(Box::pin(futures::stream::pending()))
         }
     }
@@ -478,12 +482,12 @@ async fn group_runtime_rpc_starts_pauses_and_resumes_the_original_native_room() 
     assert_eq!(started["result"]["room"]["phase"], "proposing", "{started}");
     assert!(!fixture.manager.project_is_idle());
     tokio::time::timeout(Duration::from_secs(5), async {
-        while provider.0.load(Ordering::SeqCst) < 2 {
+        while provider.0.load(Ordering::SeqCst) < INITIAL_MODEL_CALLS as usize {
             tokio::time::sleep(Duration::from_millis(10)).await;
         }
     })
     .await
-    .context("both member Provider calls must reach the real Native meter")?;
+    .context("the opening and both member Provider calls must reach the real Native meter")?;
 
     let mut peer = fixture.client_with_capabilities(capabilities)?;
     let caught_up = fixture
@@ -554,7 +558,7 @@ async fn group_runtime_rpc_starts_pauses_and_resumes_the_original_native_room() 
     let reserved = ledger
         .observe_policy(&policy(200000)?)?
         .context("missing active Native reservations")?;
-    assert_eq!(reserved.charged.model_calls, 2);
+    assert_eq!(reserved.charged.model_calls, INITIAL_MODEL_CALLS);
     let active_extension = fixture.call(&mut peer, method::GROUP_CHAT_BUDGET_EXTEND,
         json!({"roomId":room,"expectedSequence":sent_sequence,"discussionMessages":3,"totalTokens":25000})).await?;
     assert_eq!(
@@ -593,7 +597,7 @@ async fn group_runtime_rpc_starts_pauses_and_resumes_the_original_native_room() 
     let observed = ledger
         .observe_policy(&policy(225000)?)?
         .context("missing Native room charge")?;
-    assert_eq!(observed.charged.model_calls, 2);
+    assert_eq!(observed.charged.model_calls, INITIAL_MODEL_CALLS);
     assert!(observed.charged.tokens > 0);
     assert_eq!(std::fs::metadata(&path)?.len(), 0);
 
@@ -628,7 +632,7 @@ async fn group_runtime_rpc_starts_pauses_and_resumes_the_original_native_room() 
     assert!(resumed["result"]["room"]["paused"].is_null(), "{resumed}");
     assert!(resumed["result"]["room"]["lastSequence"].as_u64().unwrap() > expected);
     tokio::time::timeout(Duration::from_secs(5), async {
-        while provider.0.load(Ordering::SeqCst) <= 2 {
+        while provider.0.load(Ordering::SeqCst) <= INITIAL_MODEL_CALLS as usize {
             tokio::time::sleep(Duration::from_millis(10)).await;
         }
     })

@@ -35,14 +35,15 @@ fn tools_catalog_is_scoped_to_resident_thread_and_workspace() {
             .map(|tool| tool["name"].as_str().unwrap().to_owned())
             .collect::<Vec<_>>()
     };
-    // Cross-session tools are bound to a resident thread's host (8830fd6f6,
-    // docs/tools.md): the workspace view has no source session to bind them to.
+    // Cross-session tools and the task board need a resident thread's host
+    // to bind the request to its source session.
     let mut expected = names(&baseline);
     expected.extend(
         [
             "GetSessionMessageReceipt",
             "ListSessionMessageReceipts",
             "ListSessions",
+            "ListTaskBoard",
             "ReadSession",
             "SendSessionMessage",
         ]

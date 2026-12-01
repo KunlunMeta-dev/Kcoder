@@ -483,25 +483,13 @@ pub(super) async fn copy_legacy_clients(
             Ok(())
         })?;
         let published = coordinator.open_published_component(id, &component.domain)?;
-        if component.domain == "gateway" {
-            if let Some(gateway) = &gateway {
-                relocate_gateway_domains(
-                    coordinator,
-                    id,
-                    command.as_deref_mut(),
-                    gateway,
-                    &published,
-                )
+        if component.domain == "gateway"
+            && let Some(gateway) = &gateway
+        {
+            relocate_gateway_domains(coordinator, id, command.as_deref_mut(), gateway, &published)
                 .await?;
-                verify_gateway_domains(
-                    coordinator,
-                    id,
-                    command.as_deref_mut(),
-                    gateway,
-                    &published,
-                )
+            verify_gateway_domains(coordinator, id, command.as_deref_mut(), gateway, &published)
                 .await?;
-            }
         }
     }
     if let Some(owner) = &mut browser {

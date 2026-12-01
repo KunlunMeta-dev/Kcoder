@@ -256,29 +256,6 @@ pub(super) fn phase_reply_for_call(
     phase_reply(room, asked).map(str::to_owned)
 }
 
-#[cfg(test)]
-mod status_tests {
-    use super::only_requests_phase;
-
-    #[test]
-    fn only_a_complete_read_only_request_uses_the_snapshot() {
-        assert!(only_requests_phase(
-            "现在做到哪一步了？我只问进展，保持原计划。"
-        ));
-        assert!(only_requests_phase("What's the status?"));
-        assert!(only_requests_phase("当前进度是？"));
-        assert!(!only_requests_phase("当前进度是？接下来先改预算。"));
-        for mixed in [
-            "现在做到哪一步了？接下来先改预算。",
-            "进展如何，为什么？",
-            "他说“查进度”",
-            "what is the status of my refund?",
-        ] {
-            assert!(!only_requests_phase(mixed), "{mixed}");
-        }
-    }
-}
-
 /// Longest record an answer reads, before the question.
 pub(super) const INPUT_BYTES: usize = 192 * 1024;
 pub(super) const OUTPUT_TOKENS: u32 = 2048;
@@ -616,4 +593,27 @@ fn members(room: &GroupRoomState) -> Value {
         .map(|member| json!({"alias": member.profile.alias, "name": member.profile.display_name}))
         .collect::<Vec<_>>();
     json!({"kind": "members", "members": members})
+}
+
+#[cfg(test)]
+mod status_tests {
+    use super::only_requests_phase;
+
+    #[test]
+    fn only_a_complete_read_only_request_uses_the_snapshot() {
+        assert!(only_requests_phase(
+            "现在做到哪一步了？我只问进展，保持原计划。"
+        ));
+        assert!(only_requests_phase("What's the status?"));
+        assert!(only_requests_phase("当前进度是？"));
+        assert!(!only_requests_phase("当前进度是？接下来先改预算。"));
+        for mixed in [
+            "现在做到哪一步了？接下来先改预算。",
+            "进展如何，为什么？",
+            "他说“查进度”",
+            "what is the status of my refund?",
+        ] {
+            assert!(!only_requests_phase(mixed), "{mixed}");
+        }
+    }
 }

@@ -42,7 +42,7 @@ pub(super) struct NativeProfileDomainOwners {
 
 enum DomainOwner {
     Browser(NativeBrowserCatalogRelocation),
-    Knowledge(NativePublicationRelocation),
+    Knowledge(Box<NativePublicationRelocation>),
     Connectivity(NativeConnectivityLeaseFacade),
     Memory(MemoryReviewStore),
     Policy(NativeDelegationAuthority),
@@ -91,7 +91,7 @@ impl NativeProfileDomainOwners {
                         KnowledgeRelocationLimits::default(),
                     )?
                     .context("KNOWLEDGE_NATIVE_RELOCATION_OWNER_MISSING")?;
-                    DomainOwner::Knowledge(owner)
+                    DomainOwner::Knowledge(Box::new(owner))
                 }
                 NativeDomain::Connectivity => DomainOwner::Connectivity(
                     NativeConnectivityLeaseFacade::observe_for_relocation(

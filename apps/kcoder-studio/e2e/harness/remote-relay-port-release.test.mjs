@@ -37,9 +37,12 @@ listener=socket.socket(socket.AF_INET,socket.SOCK_STREAM)
 listener.bind(('127.0.0.1',0)); listener.listen(1); time_wait_port=listener.getsockname()[1]
 client=socket.socket(socket.AF_INET,socket.SOCK_STREAM); client.connect(('127.0.0.1',time_wait_port))
 accepted,_=listener.accept()
-accepted.shutdown(socket.SHUT_WR); accepted.close()
+accepted.settimeout(2.0); client.settimeout(2.0)
+accepted.shutdown(socket.SHUT_WR)
 assert client.recv(1)==b''
-client.close(); listener.close()
+client.shutdown(socket.SHUT_WR)
+assert accepted.recv(1)==b''
+accepted.close(); client.close(); listener.close()
 deadline=time.monotonic()+2.0
 observed=[]
 while time.monotonic()<deadline:

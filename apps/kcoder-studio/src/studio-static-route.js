@@ -3,9 +3,14 @@ import { resolve, sep, extname } from 'node:path';
 import { escapeHtml } from './gateway-login-presentation.js';
 import { createStudioAssetSender, matchesAssetEtag, studioCompiledAssetPath } from './studio-asset-response.js';
 
+export const studioGuidePath = '/guide/index.html';
+const guideContentSecurityPolicy = "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'";
+
 /** Static application HTML is credential-bearing; widget documents use their own route. */
-export function createStudioStaticRoute({ webRoot, gatewayToken, desktopHost, contentSecurityPolicy, requestPublicPrefix }) {
+export function createStudioStaticRoute({ webRoot, guideSourceRoot, gatewayToken, desktopHost, contentSecurityPolicy, requestPublicPrefix }) {
   const sendAsset = createStudioAssetSender();
+  const releaseGuide = resolve(webRoot, studioGuidePath.slice(1));
+  const isGuide = file => file.toLowerCase() === releaseGuide.toLowerCase();
   const mime = {
     ".html": "text/html; charset=utf-8",
     ".js": "text/javascript; charset=utf-8",
@@ -122,13 +127,18 @@ export function createStudioStaticRoute({ webRoot, gatewayToken, desktopHost, co
         } finally { await handle.close(); }
       } else body = await readFile(file);
     } catch (error) {
-      const requestedExtension = extname(relative).toLowerCase();
-      if (requestedExtension && mime[requestedExtension]) throw error;
-      file =
-        (await staticRouteFile(relative)) ?? resolve(webRoot, "index.html");
-      body = await readFile(file);
+      if (isGuide(file) && guideSourceRoot && error.code === 'ENOENT') {
+        body = await readFile(resolve(guideSourceRoot, studioGuidePath.slice(1)));
+      } else {
+        const requestedExtension = extname(relative).toLowerCase();
+        if (requestedExtension && mime[requestedExtension]) throw error;
+        file = (await staticRouteFile(relative)) ?? resolve(webRoot, "index.html");
+        body = await readFile(file);
+      }
     }
-    if (extname(file) === ".html") {
+    if (isGuide(file)) {
+      headers['content-security-policy'] = guideContentSecurityPolicy;
+    } else if (extname(file) === ".html") {
       const desktopMeta = desktopHost
         ? '<meta name="kcoder-desktop-host" content="1">\n'
         : "";

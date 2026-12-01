@@ -143,6 +143,127 @@ impl GroupEventSlot {
     }
 }
 
+struct EventSource {
+    root: PathBuf,
+    room: GroupRoomId,
+    native: NativeIntegrationContext,
+    audience: Audience,
+}
+
+async fn follow(
+    source: EventSource,
+    mut cursor: u64,
+    mut watermark: watch::Receiver<u64>,
+    stop: CancellationToken,
+    outbound: mpsc::Sender<Value>,
+) -> Result<()> {
+    let path = kcoder_state::session_dir_path(&source.root, source.room.as_str());
+    let mut reader = None;
+    loop {
+        if stop.is_cancelled() {
+            return Ok(());
+        }
+        let observed = *watermark.borrow_and_update();
+        if cursor >= observed {
+            tokio::select! {
+                biased;
+                _ = stop.cancelled() => return Ok(()),
+                result = watermark.changed() => if result.is_err() { return Ok(()) },
+            }
+            continue;
+        }
+        bind_history_owner(&source.root, &source.native, false)?;
+        if reader.is_none() {
+            match GroupProjectionReader::open(&path, source.room.clone()) {
+                Ok(opened) => reader = Some(opened),
+                Err(GroupProjectionRefreshError::Log(GroupLogError::Busy)) => {
+                    if retry(&stop).await {
+                        continue;
+                    } else {
+                        return Ok(());
+                    }
+                }
+                Err(error) => return Err(error.into()),
+            }
+        }
+        let reader = reader.as_mut().expect("confirmed event reader selected");
+        match reader.refresh() {
+            Ok(_) => {}
+            Err(GroupProjectionRefreshError::Log(GroupLogError::Busy)) => {
+                if retry(&stop).await {
+                    continue;
+                } else {
+                    return Ok(());
+                }
+            }
+            Err(error) => return Err(error.into()),
+        }
+        let public = match reader.projection().completeness() {
+            GroupProjectionCompleteness::Complete => observed,
+            GroupProjectionCompleteness::Incomplete(freeze) => observed.min(freeze.first_sequence),
+        };
+        if cursor >= public {
+            return Ok(());
+        }
+        let limit = usize::try_from(public - cursor)
+            .unwrap_or(usize::MAX)
+            .min(GROUP_CHAT_READ_MAX_EVENTS);
+        let events = match reader.read_confirmed_events(cursor, limit) {
+            Ok(events) => events,
+            Err(GroupProjectionRefreshError::Log(GroupLogError::Busy)) => {
+                if retry(&stop).await {
+                    continue;
+                } else {
+                    return Ok(());
+                }
+            }
+            Err(error) => return Err(error.into()),
+        };
+        ensure!(
+            !events.is_empty(),
+            "published group watermark is unavailable"
+        );
+        for event in events {
+            let sequence = event.sequence();
+            let params = GroupChatEventParams {
+                room_id: source.room.clone(),
+                event,
+            };
+            let permit = tokio::select! {
+                biased;
+                _ = stop.cancelled() => return Ok(()),
+                permit = outbound.reserve() => permit?,
+            };
+            source.native.verify()?;
+            if stop.is_cancelled() {
+                return Ok(());
+            }
+            let frame = match source.audience {
+                Audience::Direct => {
+                    notification(method::GROUP_CHAT_EVENT, serde_json::to_value(params)?)
+                }
+                Audience::Gateway(peer_id) => notification(
+                    method::GROUP_CHAT_GATEWAY_EVENT,
+                    serde_json::to_value(GroupChatGatewayEventParams {
+                        peer_id,
+                        notification: params,
+                    })?,
+                ),
+            };
+            permit.send(frame);
+            cursor = sequence;
+        }
+    }
+}
+
+async fn retry(stop: &CancellationToken) -> bool {
+    tokio::select! {
+        biased;
+        _ = stop.cancelled() => false,
+        _ = tokio::time::sleep(BUSY_RETRY) => true,
+    }
+}
+
 #[cfg(test)]
 mod retained_reader_tests {
     use super::*;
@@ -269,126 +390,5 @@ mod retained_reader_tests {
         assert!(!retained);
         assert_eq!(calls.load(Ordering::SeqCst), 4);
         slot.close().await;
-    }
-}
-
-struct EventSource {
-    root: PathBuf,
-    room: GroupRoomId,
-    native: NativeIntegrationContext,
-    audience: Audience,
-}
-
-async fn follow(
-    source: EventSource,
-    mut cursor: u64,
-    mut watermark: watch::Receiver<u64>,
-    stop: CancellationToken,
-    outbound: mpsc::Sender<Value>,
-) -> Result<()> {
-    let path = kcoder_state::session_dir_path(&source.root, source.room.as_str());
-    let mut reader = None;
-    loop {
-        if stop.is_cancelled() {
-            return Ok(());
-        }
-        let observed = *watermark.borrow_and_update();
-        if cursor >= observed {
-            tokio::select! {
-                biased;
-                _ = stop.cancelled() => return Ok(()),
-                result = watermark.changed() => if result.is_err() { return Ok(()) },
-            }
-            continue;
-        }
-        bind_history_owner(&source.root, &source.native, false)?;
-        if reader.is_none() {
-            match GroupProjectionReader::open(&path, source.room.clone()) {
-                Ok(opened) => reader = Some(opened),
-                Err(GroupProjectionRefreshError::Log(GroupLogError::Busy)) => {
-                    if retry(&stop).await {
-                        continue;
-                    } else {
-                        return Ok(());
-                    }
-                }
-                Err(error) => return Err(error.into()),
-            }
-        }
-        let reader = reader.as_mut().expect("confirmed event reader selected");
-        match reader.refresh() {
-            Ok(_) => {}
-            Err(GroupProjectionRefreshError::Log(GroupLogError::Busy)) => {
-                if retry(&stop).await {
-                    continue;
-                } else {
-                    return Ok(());
-                }
-            }
-            Err(error) => return Err(error.into()),
-        }
-        let public = match reader.projection().completeness() {
-            GroupProjectionCompleteness::Complete => observed,
-            GroupProjectionCompleteness::Incomplete(freeze) => observed.min(freeze.first_sequence),
-        };
-        if cursor >= public {
-            return Ok(());
-        }
-        let limit = usize::try_from(public - cursor)
-            .unwrap_or(usize::MAX)
-            .min(GROUP_CHAT_READ_MAX_EVENTS);
-        let events = match reader.read_confirmed_events(cursor, limit) {
-            Ok(events) => events,
-            Err(GroupProjectionRefreshError::Log(GroupLogError::Busy)) => {
-                if retry(&stop).await {
-                    continue;
-                } else {
-                    return Ok(());
-                }
-            }
-            Err(error) => return Err(error.into()),
-        };
-        ensure!(
-            !events.is_empty(),
-            "published group watermark is unavailable"
-        );
-        for event in events {
-            let sequence = event.sequence();
-            let params = GroupChatEventParams {
-                room_id: source.room.clone(),
-                event,
-            };
-            let permit = tokio::select! {
-                biased;
-                _ = stop.cancelled() => return Ok(()),
-                permit = outbound.reserve() => permit?,
-            };
-            source.native.verify()?;
-            if stop.is_cancelled() {
-                return Ok(());
-            }
-            let frame = match source.audience {
-                Audience::Direct => {
-                    notification(method::GROUP_CHAT_EVENT, serde_json::to_value(params)?)
-                }
-                Audience::Gateway(peer_id) => notification(
-                    method::GROUP_CHAT_GATEWAY_EVENT,
-                    serde_json::to_value(GroupChatGatewayEventParams {
-                        peer_id,
-                        notification: params,
-                    })?,
-                ),
-            };
-            permit.send(frame);
-            cursor = sequence;
-        }
-    }
-}
-
-async fn retry(stop: &CancellationToken) -> bool {
-    tokio::select! {
-        biased;
-        _ = stop.cancelled() => false,
-        _ = tokio::time::sleep(BUSY_RETRY) => true,
     }
 }

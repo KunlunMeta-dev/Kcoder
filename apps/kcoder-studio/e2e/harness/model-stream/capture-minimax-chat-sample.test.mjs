@@ -47,6 +47,22 @@ test("sanitizes a captured Chat Completions stream without losing decoder struct
   assert.ok(!joined.includes("1795000000"));
 });
 
+test("provider extensions cannot leak credential-shaped keys into published frames or metadata", () => {
+  const syntheticCredential = "synthetic-secret-in-provider-key";
+  const frame = {
+    object: "chat.completion.chunk",
+    choices: [{
+      index: 0,
+      delta: { content: "hello", [syntheticCredential]: { api_key: syntheticCredential } },
+      finish_reason: "stop",
+    }],
+  };
+  const capture = sanitizeCapturedFrames([JSON.stringify(frame), "[DONE]"], "MiniMax-M3");
+  assert.deepEqual(capture.summary.observedDeltaFields, ["content"]);
+  assert.equal(JSON.stringify(capture).includes(syntheticCredential), false);
+  assert.equal(JSON.stringify(capture).includes("api_key"), false);
+});
+
 test("parses multiple data lines and rejects non Chat Completions payloads", () => {
   assert.deepEqual(parseSseDataFrames("event: chunk\r\ndata: first\r\ndata: second\r\n\r\n"), ["first\nsecond"]);
   assert.throws(() => sanitizeCapturedFrames([JSON.stringify({ object: "response", choices: [] })], "MiniMax-M3"), /unexpected Chat Completions frame type/);

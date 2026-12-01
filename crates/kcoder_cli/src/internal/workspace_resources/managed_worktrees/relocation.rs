@@ -26,7 +26,7 @@ pub struct ProfileManagedWorktreeRelocation {
     pub snapshot: ManagedWorktreeRelocationSnapshot,
 }
 
-/// Collect only Native's immediate projects/<key>/managed-worktrees.json
+/// Collect only Native's immediate `projects/<key>/managed-worktrees.json`
 /// namespace. Missing profiles/registries remain missing; unrelated same-name
 /// files elsewhere are neither searched nor adopted.
 pub async fn profile_relocation_snapshots(

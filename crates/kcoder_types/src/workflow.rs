@@ -450,7 +450,7 @@ pub struct WorkflowNodeConfig {
     /// Enables additional collaboration invariants; never grants permissions.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub collaboration_role: Option<WorkflowCollaborationRoleContract>,
-    /// Required named inputs resolved from /input or /nodes/<direct dependency>.
+    /// Required named inputs resolved from `/input` or `/nodes/<direct dependency>`.
     /// Missing pointers fail before execution. Agents and Code receive context.bindings.
     #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
     pub input_bindings: std::collections::BTreeMap<String, String>,
@@ -491,7 +491,7 @@ pub struct WorkflowNodeConfig {
     pub r#loop: Option<WorkflowLoopConfig>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     /// Schema for this node output. type/properties/required belong inside this field, not beside it in config. On Loop, validates EACH iteration response, not the aggregate.
-    /// Loop returns {iterations: [responses], count: number, exitReason: string} to downstream nodes.
+    /// Loop returns `{iterations: [responses], count: number, exitReason: string}` to downstream nodes.
     pub output_schema: Option<serde_json::Value>,
     #[serde(default, skip_serializing_if = "is_zero_retry")]
     /// Malformed-JSON repair attempts (0-2); valid JSON that violates its schema fails without rewriting values. Set config.validationRetries BESIDE outputSchema, never inside it.

@@ -829,7 +829,10 @@ fn capture_directory(
         depth <= MAX_DEPTH,
         "local_attachment_relocation_depth_limit"
     );
-    ensure!(budget.remaining > 0, "local_attachment_relocation_entry_limit");
+    ensure!(
+        budget.remaining > 0,
+        "local_attachment_relocation_entry_limit"
+    );
     budget.remaining -= 1;
     let path = prefix.to_owned();
     let source_directory_identity = directory.directory_identity()?;
@@ -911,7 +914,8 @@ fn capture_directory(
                 )?;
             let portable_identity = PortableLeaseIdentity::from_private_regular_handle(&file)?;
             let bytes = file.metadata()?.len();
-            budget.total_bytes = budget.total_bytes
+            budget.total_bytes = budget
+                .total_bytes
                 .checked_add(bytes)
                 .context("local_attachment_relocation_budget")?;
             ensure!(
@@ -970,7 +974,8 @@ fn capture_directory(
                     && recorded_portable_identities.len() <= MAX_ALIASES,
                 "local_attachment_relocation_alias_limit"
             );
-            budget.remaining = budget.remaining
+            budget.remaining = budget
+                .remaining
                 .checked_sub(1)
                 .context("local_attachment_relocation_entry_limit")?;
             entries.push(EntrySnapshot {

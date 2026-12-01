@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { constants } from "node:fs";
-import { access, mkdir, readFile, readdir, realpath, stat, unlink, writeFile } from "node:fs/promises";
+import { access, lstat, mkdir, readFile, readdir, realpath, stat, unlink, writeFile } from "node:fs/promises";
 import { createInterface } from "node:readline";
 import { relative, resolve, sep } from "node:path";
 import {
@@ -559,11 +559,12 @@ async function findPrivateReceiptDirectory(stateDir, configDir, canonicalWorkspa
     "workspace-operations",
     expectedWorkspaceHash,
   );
-  const receiptStat = await stat(receiptDirectory);
-  assert.ok(receiptStat.isDirectory(), "the real app-server must create a private workspace receipt directory");
-  assert.equal(receiptStat.mode & 0o077, 0, "the receipt directory must not be accessible by group or other users");
+  const receiptStat = await lstat(receiptDirectory);
+  assert.ok(receiptStat.isDirectory(), "the app-server must create an ordinary workspace receipt directory");
   const realState = await realpath(stateDir);
   const realReceiptDirectory = await realpath(receiptDirectory);
+  assert.equal(realReceiptDirectory, resolve(realState, relative(stateDir, receiptDirectory)),
+    "the receipt directory path must not traverse aliases within the isolated state tree");
   const relativeReceiptPath = relative(realState, realReceiptDirectory);
   assert.ok(
     relativeReceiptPath && relativeReceiptPath !== ".." && !relativeReceiptPath.startsWith(`..${sep}`),

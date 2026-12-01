@@ -14,8 +14,7 @@ import { fetchGatewayPairing } from './pair.mjs';
 import { resolveGatewayPresentation } from './gateway-presentation.mjs';
 import { readClientIdentitySnapshot } from './client-identity.mjs';
 import { resolveRelayRouteMode } from '../deploy/config.mjs';
-import { absolutePath, atomicWrite, binaryDigest, createDirectory, directory, privateDirectory, regularFile, sha256, systemdQuote } from './local-update-files.mjs';
-import { createMobileWebOfflineArtifacts, injectMobileWebOfflineRegistration, MOBILE_OFFLINE_WORKER_PATH } from '../../kcoder-studio/src/mobile-web-offline.js';
+import { absolutePath, atomicWrite, binaryDigest, createDirectory, directory, regularFile, sha256, systemdQuote } from './local-update-files.mjs';
 
 const execute = promisify(execFile);
 const preservedInput = (path, options) => path===options.identityFile

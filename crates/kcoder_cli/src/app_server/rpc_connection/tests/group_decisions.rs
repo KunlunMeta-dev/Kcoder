@@ -38,15 +38,19 @@ impl kcoder_api::Provider for OfflineRoom {
         let call = projection
             .unresolved_calls()
             .filter(|call| {
-                !started.contains(&call.start.call_id)
-                    && GroupSubmissionToolName::for_purpose(&call.start.purpose)
+                let offered = |tool: &GroupSubmissionToolName| {
+                    request
+                        .tools
                         .iter()
-                        .any(|tool| {
-                            request
-                                .tools
-                                .iter()
-                                .any(|definition| definition.name == tool.as_str())
-                        })
+                        .any(|definition| definition.name == tool.as_str())
+                };
+                let tools = GroupSubmissionToolName::for_purpose(&call.start.purpose);
+                !started.contains(&call.start.call_id)
+                    && if tools.is_empty() {
+                        !GroupSubmissionToolName::ALL.iter().any(offered)
+                    } else {
+                        tools.iter().any(offered)
+                    }
             })
             .min_by_key(|call| call.started_sequence)
             .expect("the Provider needs a durable start");
@@ -54,6 +58,9 @@ impl kcoder_api::Provider for OfflineRoom {
         drop(started);
         let room = projection.room().unwrap();
         let (tool, args) = match &call.start.purpose {
+            GroupCallPurpose::ConsultAnswer { .. } => {
+                return Ok(group_opening_fixture_reply(request.model));
+            }
             GroupCallPurpose::Proposal {} => (
                 "SubmitProposal",
                 json!({
@@ -117,52 +124,76 @@ impl kcoder_api::Provider for OfflineRoom {
             GroupCallPurpose::Audit { .. } => ("SubmitAudit", json!({"faithful":true,"issues":[]})),
             purpose => panic!("unexpected group fixture purpose {purpose:?}"),
         };
-        let usage = Usage {
-            input_tokens: 24,
-            output_tokens: 8,
-            total_tokens: Some(32),
-            cache_creation_input_tokens: None,
-            cache_read_input_tokens: None,
-            iterations: None,
-        };
-        let events = [
-            StreamEvent::MessageStart {
-                message: StreamingMessage {
-                    id: "offline-group".into(),
-                    role: "assistant".into(),
-                    content: Vec::new(),
-                    model: request.model,
-                    stop_reason: None,
-                    stop_sequence: None,
-                    usage: None,
-                },
+        Ok(group_fixture_stream(
+            request.model,
+            ContentBlock::ToolUse {
+                id: "group-tool".into(),
+                name: tool.into(),
+                input: json!({}),
             },
-            StreamEvent::ContentBlockStart {
-                index: 0,
-                content_block: ContentBlock::ToolUse {
-                    id: "group-tool".into(),
-                    name: tool.into(),
-                    input: json!({}),
-                },
+            ContentDelta::InputJsonDelta {
+                partial_json: args.to_string(),
             },
-            StreamEvent::ContentBlockDelta {
-                index: 0,
-                delta: ContentDelta::InputJsonDelta {
-                    partial_json: args.to_string(),
-                },
-            },
-            StreamEvent::ContentBlockStop { index: 0 },
-            StreamEvent::MessageDelta {
-                delta: MessageDeltaFields {
-                    stop_reason: Some("tool_use".into()),
-                    stop_sequence: None,
-                    usage: Some(usage),
-                },
-            },
-            StreamEvent::MessageStop,
-        ];
-        Ok(Box::pin(futures::stream::iter(events.into_iter().map(Ok))))
+            "tool_use",
+        ))
     }
+}
+
+pub(super) fn group_opening_fixture_reply(model: String) -> kcoder_api::ProviderStream {
+    group_fixture_stream(
+        model,
+        ContentBlock::Text {
+            text: String::new(),
+        },
+        ContentDelta::TextDelta {
+            text: "We will first identify the safest option.".into(),
+        },
+        "end_turn",
+    )
+}
+
+fn group_fixture_stream(
+    model: String,
+    content_block: ContentBlock,
+    delta: ContentDelta,
+    stop_reason: &str,
+) -> kcoder_api::ProviderStream {
+    let usage = Usage {
+        input_tokens: 24,
+        output_tokens: 8,
+        total_tokens: Some(32),
+        cache_creation_input_tokens: None,
+        cache_read_input_tokens: None,
+        iterations: None,
+    };
+    let events = [
+        StreamEvent::MessageStart {
+            message: StreamingMessage {
+                id: "offline-group".into(),
+                role: "assistant".into(),
+                content: Vec::new(),
+                model,
+                stop_reason: None,
+                stop_sequence: None,
+                usage: None,
+            },
+        },
+        StreamEvent::ContentBlockStart {
+            index: 0,
+            content_block,
+        },
+        StreamEvent::ContentBlockDelta { index: 0, delta },
+        StreamEvent::ContentBlockStop { index: 0 },
+        StreamEvent::MessageDelta {
+            delta: MessageDeltaFields {
+                stop_reason: Some(stop_reason.into()),
+                stop_sequence: None,
+                usage: Some(usage),
+            },
+        },
+        StreamEvent::MessageStop,
+    ];
+    Box::pin(futures::stream::iter(events.into_iter().map(Ok)))
 }
 
 async fn wait_room(

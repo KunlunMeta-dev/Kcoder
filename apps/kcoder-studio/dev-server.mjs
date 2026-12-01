@@ -12,7 +12,7 @@ import { createServerInventoryRoutes } from "./src/server-inventory-routes.js";
 import { createRuntimeServerInventory } from './src/server-runtime-inventory.mjs';
 import { createGatewayMigrationSourceSessions } from './src/migration-source-session-gateway.js';
 import { terminateMigrationSourceSessionChild as terminateOwnedAppServer } from './src/migration-source-session-launch.js';
-import { createStudioStaticRoute } from './src/studio-static-route.js';
+import { createStudioStaticRoute, studioGuidePath } from './src/studio-static-route.js';
 import { sendGatewayLoginStorageError, sendGatewayRequestError, serveStudioStaticRequest } from './src/gateway-request-errors.mjs';
 import { sourceAppServerBinary } from './src/source-app-server-binary.js';
 import { createStudioViteRenderer, studioRendererMode } from './src/studio-vite-renderer.js';
@@ -874,7 +874,8 @@ const serveWidgetSandbox = createWidgetSandboxRoute({
 });
 const servePublicStudioAsset = createStudioPublicAssets({ webRoot });
 const serveStudioStatic = createStudioStaticRoute({
-  webRoot, gatewayToken, desktopHost, contentSecurityPolicy, requestPublicPrefix,
+  webRoot, guideSourceRoot: studioRendererMode() === 'vite' ? resolve(root, 'renderer/public') : undefined,
+  gatewayToken, desktopHost, contentSecurityPolicy, requestPublicPrefix,
 });
 const initialPublicUrl = publicAccessUrl;
 const makeVite = (url, cache) => createStudioViteRenderer({ rendererRoot: resolve(root, 'renderer'),
@@ -1544,7 +1545,7 @@ const server = createServer(async (request, response) => {
       return;
     }
     const viteRenderer = viteFor(request);
-    if (viteRenderer) {
+    if (viteRenderer && pathname !== studioGuidePath) {
       if (!isGatewayBrowserAdminRequest(request, authSession, servers, authRequired)) { jsonResponse(response, 403, { error: 'Gateway browser authorization required' }); return; }
       await viteRenderer.handle(request, response, pathname);
     } else await serveStudioStaticRequest(serveStudioStatic, request, response, pathname);

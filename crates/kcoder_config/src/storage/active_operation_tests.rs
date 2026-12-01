@@ -9,7 +9,7 @@ use kcoder_types::{
     StorageLaunchIntent, StorageMigrationComponent, StorageMigrationPhase as Phase,
     StorageMigrationPlan, StorageTargetBinding,
 };
-use std::{collections::BTreeMap, fs, path::PathBuf};
+use std::{collections::BTreeMap, fs};
 
 struct Fixture {
     owned: tempfile::TempDir,
@@ -388,6 +388,8 @@ fn cache_only_active_scope_closes_the_persistent_root_without_retiring_it() {
 #[cfg(unix)]
 #[test]
 fn node_admission_observes_a_real_rust_active_receipt_after_coordinator_exit() {
+    use std::path::PathBuf;
+
     let f = Fixture::new(true);
     let mut coordinator = f.stopped();
     f.prepare(&mut coordinator);

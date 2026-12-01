@@ -39,17 +39,22 @@ export function sanitizeCapturedFrames(dataFrames, model) {
   });
   const finishReasons = events.flatMap(event => event.choices.map(choice => choice.finish_reason).filter(Boolean));
   assert.ok(finishReasons.length > 0, "sample has no completion finish_reason");
+  const observedDeltaFields = new Set();
   const sanitized = events.map(event => {
     const chunk = {
       id: "chatcmpl-captured-redacted",
       object: "chat.completion.chunk",
       created: 1,
       model,
-      choices: event.choices.map(choice => ({
-        index: Number.isInteger(choice.index) ? choice.index : 0,
-        delta: sanitizeDelta(choice.delta ?? {}),
-        finish_reason: safeFinishReason(choice.finish_reason),
-      })),
+      choices: event.choices.map(choice => {
+        const delta = sanitizeDelta(choice.delta ?? {});
+        for (const name of Object.keys(delta)) observedDeltaFields.add(name);
+        return {
+          index: Number.isInteger(choice.index) ? choice.index : 0,
+          delta,
+          finish_reason: safeFinishReason(choice.finish_reason),
+        };
+      }),
     };
     const usage = sanitizeUsage(event.usage);
     if (usage) chunk.usage = usage;
@@ -60,7 +65,7 @@ export function sanitizeCapturedFrames(dataFrames, model) {
     frames: sanitized,
     summary: {
       frameCount: sanitized.length,
-      observedDeltaFields: [...new Set(events.flatMap(event => event.choices.flatMap(choice => Object.keys(choice.delta ?? {}))))].sort(),
+      observedDeltaFields: [...observedDeltaFields].sort(),
       finishReasons: [...new Set(finishReasons.map(safeFinishReason))].sort(),
       usagePresent: events.some(event => sanitizeUsage(event.usage) !== null),
       doneSentinelPresent: sawDone,
@@ -96,18 +101,9 @@ function sanitizeDelta(delta) {
         ...(value.name ? { name: "[REDACTED_TOOL_NAME]" } : {}),
         ...(value.arguments !== undefined ? { arguments: "[REDACTED_TOOL_ARGUMENTS]" } : {}),
       };
-    } else {
-      output[key] = sanitizeUnknown(value);
     }
   }
   return output;
-}
-
-function sanitizeUnknown(value) {
-  if (typeof value === "string") return "[REDACTED_SAMPLE_VALUE]";
-  if (Array.isArray(value)) return value.map(sanitizeUnknown);
-  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, sanitizeUnknown(child)]));
-  return value;
 }
 
 function safeFinishReason(value) {

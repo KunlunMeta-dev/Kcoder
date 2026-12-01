@@ -227,7 +227,10 @@ impl Operation<'_> {
             if (!leaf.starts_with('.') || proof.temporary_name == leaf)
                 && self.maps_portable_identity(name, &proof.identity, &identity)?
             {
-                ensure!(expected.is_none(), "local_upload_collection_content_changed");
+                ensure!(
+                    expected.is_none(),
+                    "local_upload_collection_content_changed"
+                );
                 expected = Some(proof);
             }
         }

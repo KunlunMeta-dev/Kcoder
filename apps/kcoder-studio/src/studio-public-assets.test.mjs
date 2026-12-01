@@ -11,6 +11,37 @@ import { once } from 'node:events';
 import { finished } from 'node:stream/promises';
 import { gunzipSync } from 'node:zlib';
 import { createStudioPublicAssets, stageStudioPublicAssets, verifyStudioPublicAssets, readStudioPackageMetadata } from './studio-public-assets.js';
+import { createStudioStaticRoute, studioGuidePath } from './studio-static-route.js';
+
+test('the bundled guide is a credential-free document that Studio can embed', async t => {
+  const root = await mkdtemp(resolve(tmpdir(), 'kcoder-studio-guide-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const webRoot = resolve(root, 'release');
+  const guideSourceRoot = resolve(root, 'public');
+  const guide = '<!doctype html><html><head><title>Owned guide</title></head><body>Instructions</body></html>';
+  await mkdir(resolve(webRoot, 'guide'), { recursive: true });
+  await mkdir(resolve(guideSourceRoot, 'guide'), { recursive: true });
+  await writeFile(resolve(webRoot, 'index.html'), '<html><head></head><body>App</body></html>');
+  await writeFile(resolve(guideSourceRoot, 'guide/index.html'), guide);
+  const route = createStudioStaticRoute({ webRoot, guideSourceRoot, gatewayToken: 'private-owned-token',
+    desktopHost: true, contentSecurityPolicy: "frame-ancestors 'none'", requestPublicPrefix: () => '/g/owned' });
+  async function read(path) {
+    const result = {};
+    await route({ method: 'GET', headers: {} }, {
+      writeHead(status, headers) { Object.assign(result, { status, headers }); },
+      end(body) { result.body = body.toString(); },
+    }, path);
+    return result;
+  }
+  const sourceResponse = await read(studioGuidePath);
+  await writeFile(resolve(webRoot, 'guide/index.html'), guide);
+  for (const response of [sourceResponse, await read(studioGuidePath), await read('/guide/')]) {
+    assert.equal(response.status, 200);
+    assert.equal(response.body, guide);
+    assert.match(response.headers['content-security-policy'], /default-src 'none';.*frame-ancestors 'self'/);
+  }
+  assert.match((await read('/')).body, /private-owned-token/);
+});
 
 async function fixture(t, { source = 'export const value=1;' } = {}) {
   const root=await mkdtemp(resolve(tmpdir(),'kcoder-public-code-'));t.after(()=>rm(root,{recursive:true,force:true}));

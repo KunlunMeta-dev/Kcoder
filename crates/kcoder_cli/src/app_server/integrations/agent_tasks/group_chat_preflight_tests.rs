@@ -106,6 +106,7 @@ fn engine_in(
 ) -> Result<QueryEngine> {
     let settings = kcoder_config::Settings {
         training_mode: true,
+        active_provider: Some(PROVIDER.into()),
         model: MODEL.into(),
         ..Default::default()
     };

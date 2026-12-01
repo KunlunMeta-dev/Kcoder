@@ -50,7 +50,7 @@ fn storage_context_preserves_selected_native_scope_and_thread_across_restart() {
             .env("HOME", &home)
             .env("USERPROFILE", &home)
             .env("APPDATA", &platform_config)
-            .env("LOCALAPPDATA", &home.join(".local/share"))
+            .env("LOCALAPPDATA", home.join(".local/share"))
             .env("XDG_CONFIG_HOME", &platform_config)
             .env("KCODER_CACHE_DIR", &cache_root)
             .env(STORAGE_STARTUP_ENV, &startup_context)

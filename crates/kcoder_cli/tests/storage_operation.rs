@@ -21,8 +21,9 @@ use kcoder_types::{
 };
 use serde_json::{Value, json};
 use std::{
+    ffi::OsStr,
     fs,
-    io::{BufRead, BufReader, Read, Write},
+    io::{BufRead, BufReader, PipeWriter, Read, Write},
     path::{Path, PathBuf},
     process::{ChildStderr, Command, ExitStatus, Output, Stdio},
     sync::mpsc::{self, Receiver},
@@ -345,7 +346,13 @@ fn roots(base: &Path) -> Roots {
 }
 
 fn command(home: &Path, args: &[&str]) -> Command {
-    let mut command = Command::new(env!("CARGO_BIN_EXE_kcoder"));
+    let mut command = isolated_command(home, env!("CARGO_BIN_EXE_kcoder"));
+    command.args(args);
+    command
+}
+
+fn isolated_command(home: &Path, program: impl AsRef<OsStr>) -> Command {
+    let mut command = Command::new(program);
     command
         .env_clear()
         .env("HOME", home)
@@ -354,8 +361,7 @@ fn command(home: &Path, args: &[&str]) -> Command {
         .env("LOCALAPPDATA", home.join("AppData/Local"))
         .env("XDG_CONFIG_HOME", home.join(".config"))
         .stdin(Stdio::null())
-        .current_dir(home)
-        .args(args);
+        .current_dir(home);
     command
 }
 
@@ -377,6 +383,7 @@ fn run_command_with_input(mut command: Command, home: &Path, input: &[u8]) -> Ou
 
 fn start_handoff(
     home: &Path,
+    node: &Path,
     input: &[u8],
     relaunch: Option<&Value>,
 ) -> (
@@ -384,10 +391,18 @@ fn start_handoff(
     Receiver<String>,
     JoinHandle<Vec<u8>>,
     JoinHandle<()>,
+    PipeWriter,
 ) {
     let input_path = home.join("storage-operation-handoff.json");
     fs::write(&input_path, input).unwrap();
-    let mut command = command(home, &["--internal-storage-operation-v1", "handoff"]);
+    let parent_fixture = kcoder_test_harness::workspace_root()
+        .expect("owned workspace root")
+        .join("crates/kcoder_cli/tests/fixtures/storage-handoff-parent.mjs");
+    let mut command = isolated_command(home, node);
+    command
+        .arg(parent_fixture)
+        .arg(env!("CARGO_BIN_EXE_kcoder"))
+        .arg(input_path);
     if let Some(relaunch) = relaunch {
         command.env(
             "KCODER_STORAGE_DESKTOP_RELAUNCH_V1",
@@ -395,8 +410,9 @@ fn start_handoff(
         );
         command.env("ELECTRON_RUN_AS_NODE", "1");
     }
+    let (parent_input, parent_shutdown) = std::io::pipe().unwrap();
     command
-        .stdin(Stdio::from(fs::File::open(input_path).unwrap()))
+        .stdin(parent_input)
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
     let mut process = OwnedProcess::spawn_exact_environment(&mut command).unwrap();
@@ -419,7 +435,13 @@ fn start_handoff(
         stderr.read_to_end(&mut bytes).unwrap();
         bytes
     });
-    (process, lines, stderr_reader, stdout_reader)
+    (
+        process,
+        lines,
+        stderr_reader,
+        stdout_reader,
+        parent_shutdown,
+    )
 }
 
 fn bounded(mut command: Command) -> Output {
@@ -955,8 +977,9 @@ fn run_owned_profile_handoff(
         ],
         "cwd": roots.home
     });
-    let (mut process, lines, stderr_reader, stdout_reader) = start_handoff(
+    let (mut process, lines, stderr_reader, stdout_reader, parent_shutdown) = start_handoff(
         &roots.home,
+        &node,
         &serde_json::to_vec(plan).unwrap(),
         Some(&relaunch),
     );
@@ -998,6 +1021,7 @@ fn run_owned_profile_handoff(
         "readiness must not launch the new application"
     );
 
+    drop(parent_shutdown);
     drop(writer);
     let completed_line = lines
         .recv_timeout(Duration::from_secs(60))
@@ -1183,8 +1207,9 @@ fn cli_handoff_waits_for_writers_then_verifies_and_relaunches_after_releasing_mi
     let relaunch = json!({"program": node,
         "args": [fixture, PathBuf::from(env!("CARGO_BIN_EXE_kcoder")), roots.home,
             PathBuf::from(operation_id), proof, roots.cache], "cwd": roots.home});
-    let (mut process, lines, stderr_reader, stdout_reader) = start_handoff(
+    let (mut process, lines, stderr_reader, stdout_reader, parent_shutdown) = start_handoff(
         &roots.home,
+        &node,
         &serde_json::to_vec(&plan).unwrap(),
         Some(&relaunch),
     );
@@ -1212,6 +1237,7 @@ fn cli_handoff_waits_for_writers_then_verifies_and_relaunches_after_releasing_mi
         "readiness must not launch the application before writer exit"
     );
 
+    drop(parent_shutdown);
     drop(writer);
     let completed_line = lines
         .recv_timeout(Duration::from_secs(30))

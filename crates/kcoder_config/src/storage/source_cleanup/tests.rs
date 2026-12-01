@@ -421,7 +421,14 @@ fn in_place_native_root_never_requires_copy_or_becomes_cleanup_authority() {
 #[test]
 fn subsequent_selection_protects_cache_subtree_and_leaves_current_receipt_unchanged() {
     let fixture = Fixture::new(false);
+    #[cfg(unix)]
+    let inherited_control_file = {
+        let coordinator = fixture.coordinator();
+        coordinator.lease.file().try_clone().unwrap()
+    };
     fixture.select_cache_under_source("nested");
+    #[cfg(unix)]
+    drop(inherited_control_file);
     let coordinator = fixture.coordinator();
     let current = coordinator.current().unwrap().unwrap();
     let preview = coordinator.preview_source_cleanup(ID).unwrap();

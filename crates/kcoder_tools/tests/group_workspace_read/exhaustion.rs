@@ -2,14 +2,11 @@
 //! permanent across later calls, clones and threads.
 use super::support::*;
 use kcoder_tools::group_chat::workspace_read::{
-    MAX_WORKSPACE_OBSERVED_DENY_TARGETS, ReadControl, ReadLimits, ScanLimits,
+    MAX_WORKSPACE_OBSERVED_DENY_TARGETS, ReadCheckpoint, ReadControl, ReadLimits, ScanLimits,
     WorkspaceReadCapability, WorkspaceReadError, WorkspaceRelativePath,
 };
 use std::fs;
-use std::time::{Duration, Instant};
-
-/// Time spent outside the operation between the two `Instant` samples of the test.
-const MEASUREMENT_MARGIN: Duration = Duration::from_micros(500);
+use std::time::Duration;
 
 #[test]
 fn large_reads_and_scans_never_succeed_after_their_deadline() {
@@ -22,45 +19,35 @@ fn large_reads_and_scans_never_succeed_after_their_deadline() {
     }
     let capability = fixture.open(&[]);
     let limits = ReadLimits::new(size as u64).unwrap();
-    for millis in [5, 10, 25, 50] {
-        let timeout = Duration::from_millis(millis);
-        let started = Instant::now();
-        let result = capability.read_file(
+    let timeout = Duration::from_millis(100);
+    let mut expire_before_verification = |point| {
+        if point == ReadCheckpoint::BeforeFinalVerification {
+            std::thread::sleep(timeout);
+        }
+    };
+    let error = capability
+        .read_file(
             &rel("large.bin"),
             limits,
-            &mut ReadControl::new().with_timeout(timeout).unwrap(),
-        );
-        let elapsed = started.elapsed();
-        match &result {
-            Ok(snapshot) => {
-                assert!(
-                    elapsed < timeout + MEASUREMENT_MARGIN,
-                    "read Ok after {elapsed:?} with {timeout:?}"
-                );
-                assert_eq!(snapshot.bytes().len(), size);
-            }
-            Err(error) => assert_eq!(*error, WorkspaceReadError::TimedOut, "{timeout:?}"),
-        }
-        eprintln!("read {timeout:?}: {elapsed:?} ok={}", result.is_ok());
-        let started = Instant::now();
-        let result = capability.scan(
+            &mut ReadControl::new()
+                .with_timeout(timeout)
+                .unwrap()
+                .with_observer(&mut expire_before_verification),
+        )
+        .unwrap_err();
+    assert_eq!(error, WorkspaceReadError::TimedOut);
+    let scan_limits = ScanLimits::new(5_000, 1).unwrap();
+    let error = capability
+        .scan(
             &rel("many"),
-            ScanLimits::new(5_000, 1).unwrap(),
-            &mut ReadControl::new().with_timeout(timeout).unwrap(),
-        );
-        let elapsed = started.elapsed();
-        match &result {
-            Ok(scan) => {
-                assert!(
-                    elapsed < timeout + MEASUREMENT_MARGIN,
-                    "scan Ok after {elapsed:?} with {timeout:?}"
-                );
-                assert_eq!(scan.entries().len(), 3_000);
-            }
-            Err(error) => assert_eq!(*error, WorkspaceReadError::TimedOut, "{timeout:?}"),
-        }
-        eprintln!("scan {timeout:?}: {elapsed:?} ok={}", result.is_ok());
-    }
+            scan_limits,
+            &mut ReadControl::new()
+                .with_timeout(timeout)
+                .unwrap()
+                .with_observer(&mut expire_before_verification),
+        )
+        .unwrap_err();
+    assert_eq!(error, WorkspaceReadError::TimedOut);
     // With an ample deadline the same operations still succeed.
     assert_eq!(
         capability
@@ -69,6 +56,14 @@ fn large_reads_and_scans_never_succeed_after_their_deadline() {
             .bytes()
             .len(),
         size
+    );
+    assert_eq!(
+        capability
+            .scan(&rel("many"), scan_limits, &mut ReadControl::new())
+            .unwrap()
+            .entries()
+            .len(),
+        3_000,
     );
 }
 

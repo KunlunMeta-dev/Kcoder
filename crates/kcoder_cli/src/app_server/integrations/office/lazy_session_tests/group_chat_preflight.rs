@@ -296,6 +296,7 @@ impl Harness {
         )
         .unwrap()
         .with_settings_persistence_path(profile.join("settings.json"))
+        .with_studio_work_mode(Some(StudioWorkMode::Kworker))
         .with_client_presentation(Some(ClientPresentationV1 {
             version: 1,
             studio_work_mode: Some(StudioWorkMode::Kworker),

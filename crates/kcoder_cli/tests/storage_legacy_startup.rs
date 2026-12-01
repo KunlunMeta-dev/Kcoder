@@ -762,7 +762,9 @@ fn legacy_host_startup_uses_actual_context_paths_then_requires_a_fresh_business_
     let unknown = desktop.join("unregistered-owned-payload");
     fs::write(&unknown, b"owned desktop data").unwrap();
     let mut startup = fixture.command(&["--internal-storage-operation-v1", "startup"]);
-    startup.env(kcoder_types::STORAGE_STARTUP_ENV, &context);
+    startup
+        .env(kcoder_types::STORAGE_STARTUP_ENV, &context)
+        .env("KCODER_STORAGE_OWNER_RUNTIME_V1", gateway_owner_runtime());
     let receipt = successful_json(bounded(startup));
     assert_eq!(receipt["disposition"], "complete");
     assert_eq!(

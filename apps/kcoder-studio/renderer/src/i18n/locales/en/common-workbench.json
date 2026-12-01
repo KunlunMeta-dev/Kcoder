@@ -1382,6 +1382,7 @@
     "about_settings_title": "About",
     "about_settings_subtitle": "View KCoder version and product information",
     "about_settings_description": "An AI workbench for office and coding workflows.",
+    "about_settings_guide": "User guide",
     "general_settings_title": "General",
     "general_settings_subtitle": "Set language, conversation display, app behavior and data preferences for this client.",
     "general_settings_language_title": "Language",

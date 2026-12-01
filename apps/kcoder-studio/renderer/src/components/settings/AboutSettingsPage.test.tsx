@@ -5,6 +5,7 @@ import {
   AppUpdateContext,
   type AppUpdateContextValue,
 } from '@/features/app-update/app-update-context'
+import studioIcon from '@/assets/studio-icon.png'
 import '@/i18n'
 import { AboutSettingsPage } from './AboutSettingsPage'
 
@@ -14,6 +15,7 @@ vi.mock('@/lib/external-links', () => ({ openExternalUrl }))
 test('About links identify the real KCoder repository and license, without upstream community links', async () => {
   render(<AboutSettingsPage />)
   expect(screen.getByRole('heading')).toHaveTextContent('KCoder Studio')
+  expect(screen.getByRole('img', { name: 'KCoder' })).toHaveAttribute('src', studioIcon)
   expect(screen.queryByTestId('about-link-discord')).not.toBeInTheDocument()
   await userEvent.click(screen.getByTestId('about-link-github'))
   expect(openExternalUrl).toHaveBeenLastCalledWith(
@@ -21,6 +23,28 @@ test('About links identify the real KCoder repository and license, without upstr
   )
   await userEvent.click(screen.getByTestId('about-link-apache-2.0'))
   expect(openExternalUrl).toHaveBeenLastCalledWith('https://www.apache.org/licenses/LICENSE-2.0')
+})
+
+test('opens the bundled guide within the current Gateway mount and keeps About open', async () => {
+  const base = document.createElement('meta')
+  base.name = 'kcoder-app-base-path'
+  base.content = '/g/owned'
+  document.head.append(base)
+  try {
+    render(<AboutSettingsPage />)
+    const guide = screen.getByRole('link', { name: '使用指南' })
+    expect(guide).toHaveAttribute('href', '/g/owned/guide/index.html')
+    await userEvent.click(guide)
+    expect(screen.getByRole('dialog', { name: '使用指南' })).toBeInTheDocument()
+    const documentFrame = screen.getByTitle('使用指南')
+    expect(documentFrame).toHaveAttribute('src', '/g/owned/guide/index.html')
+    expect(documentFrame).toHaveAttribute('sandbox', '')
+    await userEvent.click(screen.getByTestId('about-user-guide-close'))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(screen.getByTestId('about-settings-page')).toBeInTheDocument()
+  } finally {
+    base.remove()
+  }
 })
 
 function updateState(overrides: Partial<AppUpdateContextValue> = {}): AppUpdateContextValue {

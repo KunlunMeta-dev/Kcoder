@@ -1,4 +1,4 @@
-use crate::matrix::{SummaryParser, SummaryPolicy};
+use crate::matrix::{ExpectedSkips, SummaryParser, SummaryPolicy};
 use anyhow::{Context, Result};
 use serde::Serialize;
 use serde_json::Value;
@@ -22,8 +22,17 @@ pub fn verify_summary(
 ) -> Result<TestSummary> {
     let summary = match policy.parser {
         SummaryParser::Cargo => parse_cargo(&read_combined(stdout, stderr)?),
-        SummaryParser::Node => parse_node(&read_combined(stdout, stderr)?),
-        SummaryParser::VitestJson => parse_vitest_json(&read_combined(stdout, stderr)?),
+        SummaryParser::Node => {
+            let text = read_combined(stdout, stderr)?;
+            let summary = parse_node(&text)?;
+            if let ExpectedSkips::Named(names) = &policy.expected_skips {
+                verify_node_skips(&text, summary.skipped, names)?;
+            }
+            Ok(summary)
+        }
+        SummaryParser::VitestJson => {
+            parse_vitest_json(&read_combined(stdout, stderr)?, &policy.expected_skips)
+        }
         SummaryParser::AssertionsJson => parse_assertions_json(
             &fs::read_to_string(find_unique_artifact(
                 artifacts.context("assertions summary 缺少 artifact 目录")?,
@@ -52,12 +61,21 @@ pub fn verify_summary(
         policy.allow_zero || summary.total > 0,
         "测试 summary 没有有效 leaf"
     );
-    anyhow::ensure!(
-        policy.expected_skips.accepts(summary.skipped),
-        "测试 summary 出现 unexpected skip: 实际 {}，策略 {:?}",
-        summary.skipped,
-        policy.expected_skips
-    );
+    match &policy.expected_skips {
+        ExpectedSkips::Named(_) => anyhow::ensure!(
+            matches!(
+                policy.parser,
+                SummaryParser::Node | SummaryParser::VitestJson
+            ),
+            "具名 expected_skips 需要 Node TAP 或 Vitest summary"
+        ),
+        policy => anyhow::ensure!(
+            policy.accepts(summary.skipped),
+            "测试 summary 出现 unexpected skip: 实际 {}，策略 {:?}",
+            summary.skipped,
+            policy
+        ),
+    }
     Ok(summary)
 }
 
@@ -186,7 +204,50 @@ fn parse_node(text: &str) -> Result<TestSummary> {
     })
 }
 
-fn parse_vitest_json(source: &str) -> Result<TestSummary> {
+fn verify_node_skips(text: &str, expected_count: u64, allowed: &[String]) -> Result<()> {
+    let tests = text.lines().filter_map(|line| {
+        let (number, report) = line.trim().strip_prefix("ok ")?.split_once(" - ")?;
+        number.parse::<u64>().ok()?;
+        Some(
+            report
+                .split_once(" # SKIP")
+                .filter(|(_, reason)| reason.is_empty() || reason.starts_with(' '))
+                .map_or((report, false), |(name, _)| (name, true)),
+        )
+    });
+    verify_named_skips(tests, expected_count, allowed)
+}
+
+fn verify_named_skips<'a>(
+    tests: impl IntoIterator<Item = (&'a str, bool)>,
+    expected_count: u64,
+    allowed: &[String],
+) -> Result<()> {
+    let mut seen = std::collections::BTreeSet::new();
+    let mut skipped_count = 0;
+    for (name, skipped) in tests {
+        let known = allowed.iter().any(|allowed_name| allowed_name == name);
+        if skipped {
+            anyhow::ensure!(known, "出现未登记跳过的用例: {name}");
+            skipped_count += 1;
+        }
+        if known {
+            anyhow::ensure!(seen.insert(name), "重复报告具名用例: {name}");
+        }
+    }
+    let missing: Vec<_> = allowed
+        .iter()
+        .filter(|name| !seen.contains(name.as_str()))
+        .collect();
+    anyhow::ensure!(missing.is_empty(), "缺少具名用例结果: {missing:?}");
+    anyhow::ensure!(
+        skipped_count == expected_count,
+        "Node TAP skip 计数与具名记录不一致: 预期 {expected_count}，实际 {skipped_count}"
+    );
+    Ok(())
+}
+
+fn parse_vitest_json(source: &str, policy: &ExpectedSkips) -> Result<TestSummary> {
     let values = source
         .lines()
         .filter_map(|line| serde_json::from_str::<Value>(line).ok())
@@ -200,6 +261,31 @@ fn parse_vitest_json(source: &str) -> Result<TestSummary> {
     let skipped = json_count(value, "numPendingTests")?
         .checked_add(json_count(value, "numTodoTests")?)
         .context("Vitest skip 计数溢出")?;
+    if let ExpectedSkips::Named(names) = policy {
+        anyhow::ensure!(
+            json_count(value, "numTodoTests")? == 0,
+            "Vitest 报告了 TODO 用例"
+        );
+        let suites = value["testResults"]
+            .as_array()
+            .context("缺少 Vitest testResults")?;
+        let mut cases = Vec::new();
+        for suite in suites {
+            for case in suite["assertionResults"]
+                .as_array()
+                .context("缺少 Vitest assertionResults")?
+            {
+                let name = case["fullName"].as_str().context("缺少 Vitest 用例名")?;
+                let status = case["status"].as_str().context("缺少 Vitest 用例状态")?;
+                anyhow::ensure!(
+                    matches!(status, "passed" | "skipped" | "pending" | "failed"),
+                    "未知 Vitest 用例状态"
+                );
+                cases.push((name, matches!(status, "skipped" | "pending")));
+            }
+        }
+        verify_named_skips(cases, skipped, names)?;
+    }
     Ok(TestSummary {
         parser: "vitest-json",
         total,
@@ -277,8 +363,6 @@ fn json_count(value: &Value, field: &str) -> Result<u64> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::matrix::ExpectedSkips;
-
     fn policy(parser: SummaryParser) -> SummaryPolicy {
         SummaryPolicy {
             parser,
@@ -353,7 +437,7 @@ mod tests {
             .unwrap();
             assert_eq!(node.total, 2);
         }
-        let vitest = parse_vitest_json(r#"{"numTotalTests":2,"numPassedTests":2,"numFailedTests":0,"numPendingTests":0,"numTodoTests":0}"#).unwrap();
+        let vitest = parse_vitest_json(r#"{"numTotalTests":2,"numPassedTests":2,"numFailedTests":0,"numPendingTests":0,"numTodoTests":0}"#, &ExpectedSkips::Exact(0)).unwrap();
         assert_eq!(
             vitest,
             TestSummary {
@@ -364,6 +448,45 @@ mod tests {
                 skipped: 0
             }
         );
+    }
+
+    #[test]
+    fn node_accepts_only_declared_skip_names_and_reconciles_the_tap_count() {
+        let allowed = [
+            "native Windows probe".to_string(),
+            "explicit browser probe".to_string(),
+        ];
+        let native = "ok 2 - native Windows probe # SKIP native prerequisite";
+        let browser = "ok 3 - explicit browser probe";
+        let known = format!("{native}\n{browser}");
+        assert!(verify_node_skips(&known, 1, &allowed).is_ok());
+        assert!(
+            verify_node_skips(
+                &format!("ok 2 - native Windows probe\n{browser}"),
+                0,
+                &allowed
+            )
+            .is_ok()
+        );
+        assert!(
+            verify_node_skips(
+                &format!("{known}\nok 4 - ordinary regression # SKIP"),
+                2,
+                &allowed
+            )
+            .is_err()
+        );
+        assert!(
+            verify_node_skips(
+                &format!("ok 2 - native Windows probe # TODO\n{browser}"),
+                1,
+                &allowed
+            )
+            .is_err()
+        );
+        assert!(verify_node_skips(&format!("{known}\n{native}"), 2, &allowed).is_err());
+        assert!(verify_node_skips(native, 1, &allowed).is_err());
+        assert!(verify_node_skips(&known, 2, &allowed).is_err());
     }
 
     #[test]

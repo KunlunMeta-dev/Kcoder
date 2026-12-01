@@ -461,14 +461,16 @@ mod source_tests {
 
     #[test]
     fn app_source_identity_changes_with_profile_and_credential_backend() {
-        let mut settings = kcoder_config::Settings::default();
-        settings.mcp_servers = vec![
-            serde_json::from_value(json!({
-                "name":"fixture", "transport":"http", "url":"https://example.test/mcp"
-            }))
-            .unwrap(),
-        ];
-        settings.credential_store = kcoder_config::CredentialStoreMode::File;
+        let mut settings = kcoder_config::Settings {
+            mcp_servers: vec![
+                serde_json::from_value(json!({
+                    "name":"fixture", "transport":"http", "url":"https://example.test/mcp"
+                }))
+                .unwrap(),
+            ],
+            credential_store: kcoder_config::CredentialStoreMode::File,
+            ..Default::default()
+        };
         let sources = |profile| {
             configured_app_sources(&settings, Default::default(), std::path::Path::new(profile))
                 .unwrap()

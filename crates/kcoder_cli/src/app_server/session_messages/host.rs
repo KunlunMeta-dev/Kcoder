@@ -306,21 +306,6 @@ fn partial_discovery_cursor(cursor: &str, routed: bool) -> Option<&str> {
         (routed && id.len() == 32 && id.bytes().all(|b| b.is_ascii_hexdigit())).then_some(cursor)
     })
 }
-#[cfg(test)]
-mod partial_cursor_tests {
-    use super::*;
-    #[test]
-    fn keeps_partial_cursors_with_their_reader_even_after_the_gateway_returns() {
-        let native = "abcdef0123456789abcdef0123456789:12:5";
-        assert_eq!(partial_discovery_cursor(native, true), Some(native));
-        assert_eq!(partial_discovery_cursor(native, false), None);
-        let marked = format!("local:{native}");
-        for routed in [true, false] {
-            assert_eq!(partial_discovery_cursor(&marked, routed), Some(native));
-            assert_eq!(partial_discovery_cursor("gateway-opaque", routed), None);
-        }
-    }
-}
 pub(crate) fn channel(
     bridge: Arc<PeerRouterBackchannel>,
     local: Arc<dyn kcoder_tools::session_discovery::SessionDiscoveryHost>,
@@ -546,6 +531,22 @@ pub(in crate::app_server) fn dispatch(
                 )
             })();
             let _ = reply.send(result);
+        }
+    }
+}
+
+#[cfg(test)]
+mod partial_cursor_tests {
+    use super::*;
+    #[test]
+    fn keeps_partial_cursors_with_their_reader_even_after_the_gateway_returns() {
+        let native = "abcdef0123456789abcdef0123456789:12:5";
+        assert_eq!(partial_discovery_cursor(native, true), Some(native));
+        assert_eq!(partial_discovery_cursor(native, false), None);
+        let marked = format!("local:{native}");
+        for routed in [true, false] {
+            assert_eq!(partial_discovery_cursor(&marked, routed), Some(native));
+            assert_eq!(partial_discovery_cursor("gateway-opaque", routed), None);
         }
     }
 }

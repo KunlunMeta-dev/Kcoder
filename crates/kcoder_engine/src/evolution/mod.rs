@@ -1,23 +1,22 @@
 //! Self-evolution integration of the Engine (plan phases 1 and 3).
 //!
-//! One [`EvolutionRuntime`] is owned per engine (one thread). It
+//! One `EvolutionRuntime` is owned per engine (one thread). It
 //!
 //! - records skill usages at activation and serves overlays into the
-//!   activation result ([`recording`]);
+//!   activation result (`recording`);
 //! - turns the settled transcript into procedure, artifact and task-terminal
-//!   observations and tracks observation windows ([`turns`],
-//!   [`artifacts`]);
+//!   observations and tracks observation windows (`turns`, `artifacts`);
 //! - classifies the user's next message in batches with the classifier stage
-//!   model ([`classify`]);
-//! - distills evidence into proposals in a restricted fork ([`distill`]);
+//!   model (`classify`);
+//! - distills evidence into proposals in a restricted fork (`distill`);
 //! - implements the management service hooks for accepting proposals and
-//!   cancelling jobs ([`hooks`]).
-//! - evaluates proposals offline ([`eval`], [`eval_cases`]), runs canaries
-//!   and promotes or rolls them back ([`canary`], including skill-file
-//!   targets in [`skill_file`]) and maintains storage ([`maintenance`]);
+//!   cancelling jobs (`hooks`).
+//! - evaluates proposals offline (`eval`, `eval_cases`), runs canaries
+//!   and promotes or rolls them back (`canary`, including skill-file
+//!   targets in `skill_file`) and maintains storage (`maintenance`);
 //! - records `tool_usage` targets and serves their hints inside tool
-//!   results ([`target_tool`]), and records `workflow_template` runs and
-//!   applies their guidance to newly started runs ([`target_workflow`]).
+//!   results (`target_tool`), and records `workflow_template` runs and
+//!   applies their guidance to newly started runs (`target_workflow`).
 //!
 //! Model work runs only from the idle poll
 //! ([`crate::QueryEngine::poll_idle_maintenance`]), under a per-(job,

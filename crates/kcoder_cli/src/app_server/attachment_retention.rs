@@ -92,6 +92,12 @@ pub struct OwnerLease {
     lease: VerifiedPrivateEntry,
     operation: std::sync::Mutex<()>,
 }
+impl Drop for OwnerLease {
+    fn drop(&mut self) {
+        // A fork or duplicate can keep the same open-file description alive.
+        let _ = fs2::FileExt::unlock(self.lease.file());
+    }
+}
 /// Private adapter for authoritative turn facts. The future dispatch layer must
 /// obtain this from the existing durable turn receipt domain, never RPC fields.
 /// Implementations compare immutable, lock-external proof capabilities only.

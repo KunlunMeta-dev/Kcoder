@@ -99,7 +99,7 @@ impl ImportedContextStore {
     pub fn list(&self) -> Result<Vec<ImportedContext>> {
         let _lock = self
             .directory
-            .try_shared_lock(OsStr::new(".imported-context.lock"))?
+            .try_shared_lock_guard(OsStr::new(".imported-context.lock"))?
             .ok_or_else(|| anyhow::anyhow!("imported_context_busy"))?;
         Ok(self.read()?.records.into_values().collect())
     }
@@ -107,7 +107,7 @@ impl ImportedContextStore {
     pub fn check_additions(&self, records: &[ImportedContext]) -> Result<()> {
         let _lock = self
             .directory
-            .try_shared_lock(OsStr::new(".imported-context.lock"))?
+            .try_shared_lock_guard(OsStr::new(".imported-context.lock"))?
             .ok_or_else(|| anyhow::anyhow!("imported_context_busy"))?;
         let mut state = self.read()?;
         for record in records {
@@ -239,7 +239,7 @@ impl ImportedContextStore {
     fn update<T>(&self, change: impl FnOnce(&mut State) -> Result<T>) -> Result<T> {
         let _lock = self
             .directory
-            .try_exclusive_lock(OsStr::new(".imported-context.lock"))?
+            .try_exclusive_lock_guard(OsStr::new(".imported-context.lock"))?
             .ok_or_else(|| anyhow::anyhow!("imported_context_busy"))?;
         let mut state = self.read()?;
         let result = change(&mut state)?;

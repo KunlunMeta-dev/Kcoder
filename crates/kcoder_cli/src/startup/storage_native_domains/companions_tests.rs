@@ -341,7 +341,7 @@ async fn memory_operation_receipts_and_current_business_stores_move_twice_withou
         },
     };
     let reservation = budget
-        .reserve(&budget_request, &[budget_policy.clone()], 100)?
+        .reserve(&budget_request, std::slice::from_ref(&budget_policy), 100)?
         .receipt()
         .clone();
     let (remote_domain, remote) = NativeDomainGuard::initialize(

@@ -441,10 +441,14 @@ fn retention_owner_v2_upgrade_keeps_v1_active_layout_and_retires_without_shared_
     let root = temp.path().join("account/attachment-retention-v1");
     let header: Header = serde_json::from_slice(&std::fs::read(root.join("retention-root.json"))?)?;
     assert_eq!(header.version, 2);
+    #[cfg(unix)]
+    let inherited_lease_file = legacy.lease.file().try_clone()?;
     drop(legacy);
     let recovered = service
         .recover_owner(&scope, &old.id)?
         .context("v1 lease recovery")?;
+    #[cfg(unix)]
+    drop(inherited_lease_file);
     service.owner_data(&old)?;
     service.retire_owner(&scope, &recovered)?;
     service.verified_owner_manifest(

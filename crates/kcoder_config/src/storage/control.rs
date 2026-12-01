@@ -1,7 +1,7 @@
 //! Kernel coordination and bounded, handle-relative journals for one offline operation.
 //! The caller owns stopping writers and domain verification; a phase is not a stop API.
 use super::validate_storage_location_record;
-use crate::PrivateDirectory;
+use crate::{PrivateDirectory, PrivateFileLock};
 use anyhow::{Context, Result, ensure};
 use kcoder_types::{
     STORAGE_LOCATION_MAX_BYTES, STORAGE_LOCATION_MAX_REVISION, StorageLocationRecord,
@@ -54,7 +54,7 @@ pub struct StorageStartupLease {
 /// It must release it before starting a normal instance.
 pub struct StorageCoordinator {
     directory: PrivateDirectory,
-    lease: File,
+    lease: PrivateFileLock,
     path: PathBuf,
     instances: File,
     stopped_operation: Option<String>,
@@ -922,7 +922,7 @@ impl StorageCoordinator {
     pub fn acquire(home: &Path) -> Result<Self> {
         let directory = config_directory(home, true)?.context("STORAGE_CONTROL_UNAVAILABLE")?;
         let lease = directory
-            .try_exclusive_lock(OsStr::new(LOCK))
+            .try_exclusive_lock_guard(OsStr::new(LOCK))
             .map_err(|error| {
                 super::writers::permission_context(
                     error,

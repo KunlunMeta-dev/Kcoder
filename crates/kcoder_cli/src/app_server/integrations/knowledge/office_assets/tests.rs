@@ -102,8 +102,13 @@ impl Fixture {
             "Pinned evidence with citation.\n{}\nTAIL_BEYOND_PREVIEW",
             "Complete source content must remain part of the hash. ".repeat(150)
         );
-        let source =
-            store.import_text(&legacy, &library.id, "owned-source", "Evidence.md", &text)?;
+        let source = store.import_text(
+            &legacy,
+            &library.id,
+            "owned-source",
+            "Evidence.md",
+            &format!("Original source\n\n{text}"),
+        )?;
         let pages = store.commit_generated_pages(
             &legacy,
             &library.id,

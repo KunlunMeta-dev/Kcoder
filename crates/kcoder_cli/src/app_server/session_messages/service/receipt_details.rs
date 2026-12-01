@@ -183,7 +183,7 @@ impl PeerMessageService {
                 "peer_message_original_receipt_unconfirmed"
             );
         }
-        Ok(OutgoingReceiptRead::Local(Some(receipt)))
+        Ok(OutgoingReceiptRead::Local(Some(Box::new(receipt))))
     }
 }
 
@@ -191,7 +191,7 @@ impl PeerMessageService {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum OutgoingReceiptRead {
     /// Observed in this host's destination mailbox (or never dispatched).
-    Local(Option<AgentMessageReceipt>),
+    Local(Option<Box<AgentMessageReceipt>>),
     /// Only the authenticated parent route can confirm it.
     RequiresRoute,
 }

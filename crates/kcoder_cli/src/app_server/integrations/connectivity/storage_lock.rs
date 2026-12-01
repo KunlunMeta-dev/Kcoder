@@ -125,7 +125,7 @@ pub(crate) fn relocate_or_verify(
         observed == expected || coordinator.is_some() && observed == original,
         "STORAGE_TASK_METADATA_TARGET_CHANGED"
     );
-    if let Some(coordinator) = coordinator.as_deref_mut() {
+    if let Some(coordinator) = coordinator {
         assert_publication(coordinator, published)?;
         published.verify()?;
         verify_lock(&source, lock, source_lease.file())?;

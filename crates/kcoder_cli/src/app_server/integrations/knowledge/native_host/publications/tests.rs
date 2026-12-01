@@ -82,7 +82,13 @@ fn seed(
     wal.execute_batch("PRAGMA wal_autocheckpoint=0;")?;
     let library = source.create(&legacy, "original-library", "Real original Wiki", "")?;
     let text = "Revision one from the actual existing Wiki.";
-    let input = source.import_text(&legacy, &library.id, "original-source", "source.md", text)?;
+    let input = source.import_text(
+        &legacy,
+        &library.id,
+        "original-source",
+        "source.md",
+        &format!("Original source\n\n{text}"),
+    )?;
     let page = source.commit_generated_pages(
         &legacy,
         &library.id,

@@ -92,13 +92,17 @@ mod tests {
     #[test]
     fn bounded_project_key_migrates_existing_64_bit_key() {
         let temp = TempDir::new().unwrap();
-        let cwd = temp.path().join("x".repeat(175));
+        // The fixture crosses the current key bound and still fits the legacy
+        // filesystem component, even when TMPDIR has a longer path.
+        let parent_length = unbounded_project_key(temp.path()).len();
+        let cwd = temp
+            .path()
+            .join("x".repeat(239usize.saturating_sub(parent_length).max(1)));
         std::fs::create_dir_all(&cwd).unwrap();
         let base = temp.path().join("memory-base");
-        let old = base
-            .join("projects")
-            .join(unbounded_project_key(&cwd))
-            .join("memory");
+        let old_key = unbounded_project_key(&cwd);
+        assert!((218..=255).contains(&old_key.len()));
+        let old = base.join("projects").join(old_key).join("memory");
         std::fs::create_dir_all(&old).unwrap();
         std::fs::write(old.join("note.md"), "previous").unwrap();
         let memory = project_memory_dir(&cwd, &base).unwrap();

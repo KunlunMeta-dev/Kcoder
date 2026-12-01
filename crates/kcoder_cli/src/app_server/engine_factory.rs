@@ -1511,10 +1511,10 @@ mod tests {
                 .create_new_thread(Arc::new(DenyAllUserQuestioner))
                 .unwrap();
             assert_eq!(engine.tools.source("mcp__docs__read"), Some(&expected));
-            assert_eq!(
-                engine.active_tool_registry().source("mcp__docs__read"),
-                Some(&expected)
-            );
+            let attached = engine.active_tool_registry();
+            assert!(attached.get("mcp__docs__read").is_none());
+            assert!(attached.get("tool_search").is_some());
+            assert!(attached.get("tool_execute").is_some());
         }
     }
 

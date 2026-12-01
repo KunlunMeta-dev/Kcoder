@@ -10,6 +10,8 @@ test('closing one public surface disconnects only that surface and survives rest
   const directory = await mkdtemp(join(tmpdir(), 'kcoder-public-access-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
   const access = await loadGatewayPublicAccess(directory);
+  assert.equal(access.allows('mobileApp'), true);
+  assert.equal(access.allows('mobileWeb'), false);
   const sockets = Object.fromEntries(Object.keys(access.state.surfaces).map(surface => {
     const socket = new EventEmitter();
     socket.destroy = () => { socket.destroyed = true; socket.emit('close'); };
@@ -22,6 +24,7 @@ test('closing one public surface disconnects only that surface and survives rest
   assert.equal(sockets.terminal.destroyed, true);
   assert.equal(sockets.desktopWeb.destroyed, undefined);
   assert.equal(access.track('terminal', new EventEmitter()), false);
+  assert.equal(access.allows('mobileApp'), false);
   assert.deepEqual((await loadGatewayPublicAccess(directory)).state, { revision: 1, surfaces });
   assert.equal(publicRequestSurface('/rpc', { deviceId: 'old' }, true), 'terminal');
   assert.equal(publicRequestSurface('/rpc', { deviceId: 'web', surface: 'mobileWeb' }, true), null);

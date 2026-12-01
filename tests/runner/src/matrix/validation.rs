@@ -19,6 +19,21 @@ impl TestMatrix {
                     "suite {} 的 expected_skips 字符串只允许 any",
                     suite.id
                 );
+                if let ExpectedSkips::Named(names) = &summary.expected_skips {
+                    let unique = names.iter().collect::<std::collections::BTreeSet<_>>();
+                    anyhow::ensure!(
+                        matches!(
+                            summary.parser,
+                            SummaryParser::Node | SummaryParser::VitestJson
+                        ) && !names.is_empty()
+                            && names
+                                .iter()
+                                .all(|name| !name.trim().is_empty() && !name.contains(['\r', '\n']))
+                            && unique.len() == names.len(),
+                        "suite {} 的具名 expected_skips 只支持 Node TAP 或 Vitest，且每个用例名不能为空或重复",
+                        suite.id
+                    );
+                }
                 if let ExpectedSkips::Platform(expected) = &summary.expected_skips {
                     anyhow::ensure!(
                         !expected.is_empty()

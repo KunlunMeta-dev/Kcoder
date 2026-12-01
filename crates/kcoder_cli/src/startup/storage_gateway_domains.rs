@@ -718,12 +718,13 @@ fn check_node_identity(directory: &PrivateDirectory, expected: &Value) -> Result
 
 fn check_node_file(file: &File, expected: &Value) -> Result<()> {
     let (identity, links) = observed_file(file)?;
+    let links = links.to_string();
     ensure!(
         expected.as_object().is_some_and(|fields| fields.len() == 2
             && fields.contains_key("identity")
             && fields.contains_key("links"))
             && expected["identity"] == identity
-            && expected["links"] == links.to_string(),
+            && expected["links"].as_str() == Some(links.as_str()),
         "STORAGE_GATEWAY_RELAY_SOURCE_CHANGED"
     );
     Ok(())

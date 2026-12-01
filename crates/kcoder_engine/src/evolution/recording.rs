@@ -91,7 +91,7 @@ pub(crate) fn usage_turn(state: &AppState, messages: &[Message]) -> UsageTurn {
 }
 
 /// The turn id `/rate` addresses for the latest turn of `state`: the same
-/// identity [`usage_turn`] records once no turn is running.
+/// identity `usage_turn` records once no turn is running.
 pub fn latest_rating_turn_id(state: &AppState) -> Option<String> {
     let messages = state.messages();
     if turn_index(&messages) == 0 {

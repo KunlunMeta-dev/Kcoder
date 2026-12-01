@@ -27,6 +27,7 @@ await runE2E(import.meta.url, {
   ]);
   const desktop = await startSourceDesktop(context, {
     label: 'electron-menu-branding', profile, servers: serversFile, workspace: workspace.path, kcoderBin: binary,
+    env: { KCODER_STUDIO_CSP_FRAME_ORIGINS: new URL(externalSite.url).origin },
   });
   const { child, page, browser } = desktop;
   const checks = {};
@@ -279,7 +280,8 @@ await runE2E(import.meta.url, {
         const e = process.getBuiltinModule('module').createRequire(process.cwd() + '/package.json')('electron');
         const item = e.Menu.getApplicationMenu().items[0].submenu.items.find(item => item.label === ${JSON.stringify(label)});
         if (!item?.enabled) throw new Error('File action is unavailable');
-        item.click(item, e.BrowserWindow.fromId(${windowId})); return true;
+        const target = e.BrowserWindow.fromId(${windowId});
+        item.click({ triggeredByAccelerator: false }, target, target.webContents); return true;
       })()`);
       assert.equal(result.result?.value, true, JSON.stringify(result));
     };
@@ -329,10 +331,10 @@ await runE2E(import.meta.url, {
     await expect(secondary).toHaveURL(`${origin}/`);
     await expect(page.getByTestId('chat-message-input').first()).toHaveText('primary-window-draft');
     await secondary.evaluate(() => window.kcoderDesktopHost.setTaskActivity(0));
-    const secondaryClosed = secondary.waitForEvent('close');
     await clickFile('关闭', secondaryId);
-    await secondaryClosed;
-    await page.bringToFront();
+    await waitFor(async () => (await evaluateInMain(`
+      !process.getBuiltinModule('module').createRequire(process.cwd() + '/package.json')('electron').BrowserWindow.fromId(${secondaryId})
+    `)).result?.value === true, 10_000, 'native additional window closed', 100, context.abortSignal);
     assert.equal(child.exitCode, null);
     assert.deepEqual(await page.evaluate(() => window.kcoderDesktopMenu.list()), checks.hostItems);
     checks.additionalWindowOpenedAndClosedWithoutAffectingPrimary = true;
@@ -389,7 +391,9 @@ await runE2E(import.meta.url, {
     })()`)).result?.value, 5000, 'native window is hidden before restore', 50, context.abortSignal);
     assert.equal(child.exitCode, null);
     await evaluateInMain(`process.getBuiltinModule('module').createRequire(process.cwd() + '/package.json')('electron').app.emit('second-instance')`);
-    await page.bringToFront();
+    await waitFor(async () => (await evaluateInMain(`
+      process.getBuiltinModule('module').createRequire(process.cwd() + '/package.json')('electron').BrowserWindow.fromId(${primaryId})?.isVisible()
+    `)).result?.value === true, 5000, 'native window visible after restore', 50, context.abortSignal);
     checks.nativePopupDismissedOnCloseToTray = true;
     checks.restoredWindowState = (await evaluateInMain(`process.getBuiltinModule('module').createRequire(process.cwd() + '/package.json')('electron').BrowserWindow.getAllWindows().map(window => ({id:window.id, visible:window.isVisible(), focused:window.isFocused()}))`)).result.value;
 

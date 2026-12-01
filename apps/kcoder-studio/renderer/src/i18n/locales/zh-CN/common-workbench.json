@@ -1382,6 +1382,7 @@
     "about_settings_title": "关于",
     "about_settings_subtitle": "了解 KCoder 的版本和产品信息",
     "about_settings_description": "面向办公和编码场景的 AI 工作台。",
+    "about_settings_guide": "使用指南",
     "general_settings_title": "通用",
     "general_settings_subtitle": "调整当前客户端的语言、对话显示、应用行为和数据偏好。",
     "general_settings_language_title": "语言",

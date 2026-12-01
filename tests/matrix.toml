@@ -3,6 +3,7 @@ schema_version = 2
 [[suite]]
 id = "relay-unit"
 tiers = ["pr", "full"]
+depends_on = ["build-native-storage"]
 cwd = "apps/kcoder-relay"
 command = ["npm", "test"]
 summary = { parser = "node", expected_skips = 0 }
@@ -51,7 +52,7 @@ pass_env = ["CARGO_HOME", "RUSTUP_HOME", "RUSTC_WRAPPER", "CC", "CXX", "PKG_CONF
 id = "continuous-work-unit"
 tiers = ["full"]
 # Continuous-work behavior is verified by plain Rust tests.
-command = ["cargo", "test", "-p", "kcoder_cli", "--bin", "kcoder", "--", "continuous_work", "background"]
+command = ["cargo", "test", "-p", "kcoder_cli_runtime", "--lib", "--", "continuous_work", "background"]
 summary = { parser = "cargo", expected_skips = 0 }
 timeout_seconds = 1800
 requires_commands = ["cargo"]
@@ -93,18 +94,65 @@ pass_env = ["PLAYWRIGHT_BROWSERS_PATH", "CARGO_HOME", "RUSTUP_HOME", "RUSTC_WRAP
 [[suite]]
 id = "studio-unit"
 tiers = ["pr", "full"]
+depends_on = ["build-debug-cli", "build-native-storage"]
 cwd = "apps/kcoder-studio"
 command = ["npm", "test"]
-# Linux package, Windows remote package, and Windows full package need explicit artifacts.
-summary = { parser = "node", expected_skips = 3 }
-requires_commands = ["node", "npm"]
+# Known optional host, platform, and artifact prerequisites on the Linux CI runner.
+summary.parser = "node"
+summary.expected_skips = [
+  "Darwin peer inode pins do not invalidate one another",
+  "LocalOs durable revocation traverses actual Gateway and Rust stdio; pending original jobs survive restart",
+  "Windows accepts Node-created files with the token default owner and preserves identity and bytes",
+  "Windows administrator ownership never grants the Administrators group access",
+  "Windows assigns a newly elevated Administrators-owned empty root to the current user",
+  "Windows busy store lease times out without ACL changes and allows an explicit retry",
+  "Windows default cache child remains independent of retained LocalAppData/kcoder siblings",
+  "Windows default child ownership never permits a broader child ACL",
+  "Windows fresh and existing installation reject deep Desktop paths before initialization or preview",
+  "Windows full desktop package contains native runtime, Gateway, renderer and no development credentials",
+  "Windows guard follows its exact Node parent on normal-exit",
+  "Windows guard follows its exact Node parent on parent-crash",
+  "Windows native exclusive bind blocks a Node listener on the same store lease",
+  "Windows preflights unsafe children before initialize can repair an inherited root ACL",
+  "Windows preserves a previously private Administrators-owned child",
+  "Windows private storage supports Unicode paths through UTF-8 stdin",
+  "Windows refuses a foreign-owned child before changing the root",
+  "Windows refuses a shared Administrators-owned child before changing the root",
+  "Windows refuses to initialize a nonempty Administrators-owned root",
+  "Windows rejects a deep browser root before opening an instance or creating its folders",
+  "Windows rejects a directory at a reserved child path before repairing the root",
+  "Windows rejects a hard-linked child without changing the external file",
+  "Windows rejects a hard-linked device JSON temp before root repair",
+  "Windows rejects a junction before initialization can modify its target ACL",
+  "Windows rejects a reparse-point device JSON temp before root repair",
+  "Windows rejects an explicitly shared stale device JSON temp before root repair",
+  "Windows rejects an unknown-owner root without changing its inherited ACL",
+  "Windows rejects explicit shared root ACLs without changing the root",
+  "Windows rejects unknown direct children before repairing the inherited root ACL",
+  "Windows repairs inherited broad grants on owned storage and isolates the parent ACL",
+  "Windows storage repair waits for the Node lease before opening child handles",
+  "actual Windows Known Folders survive missing or empty SystemDrive without changing caller environment",
+  "actual Windows Unicode and long selected paths retain their bytes and remain query-only",
+  "actual Windows process token and Known Folders are readable",
+  "actual dedicated Native lifecycle preserves refs, owns cleanup, and target recovery never bootstraps identity",
+  "native ad-hoc seals reject changed resources and a changed host image",
+  "packaged Linux directory contains its renderer, executable sidecar, and complete third-party notices",
+  "packaged Windows remote client contains a PE executable, ASAR entry, and attribution",
+  "real legacy TOML and working JSON under a .toml filename are distinguished",
+  "storage choices compile with the real NSIS compiler in installer and uninstaller contexts",
+  "the packaged lark-cli resolves by name through the composed PATH only",
+]
+requires_commands = ["node", "npm", "cargo", "rustc"]
+pass_env = ["CARGO_HOME", "RUSTUP_HOME", "RUSTC_WRAPPER", "CC", "CXX", "PKG_CONFIG_PATH"]
 
 [[suite]]
 id = "studio-renderer-unit"
 tiers = ["pr", "full"]
 cwd = "apps/kcoder-studio"
 command = ["pnpm", "--dir", "renderer", "exec", "vitest", "run", "--maxWorkers=2", "--reporter=json"]
-summary = { parser = "vitest-json", expected_skips = 0 }
+# The native plugin chain has a separate registered acceptance run with a real CLI.
+summary = { parser = "vitest-json", expected_skips = ["actual target plugin proxy API uses production initialization and finite management RPCs"] }
+timeout_seconds = 3600
 requires_commands = ["node", "pnpm"]
 # Tests may report dependency drift, but must never install or replace dependencies.
 env = { TZ = "Asia/Shanghai", pnpm_config_verify_deps_before_run = "warn" }
@@ -121,12 +169,43 @@ env = { pnpm_config_verify_deps_before_run = "warn" }
 [[suite]]
 id = "studio-harness"
 tiers = ["pr", "full"]
-depends_on = ["build-debug-cli"]
+depends_on = ["build-debug-cli", "build-native-storage"]
 cwd = "apps/kcoder-studio"
 command = ["npm", "run", "test:e2e:harness"]
-# Unit tier: two opt-in real-Chromium probes and one Windows-only cleanup probe.
-# Real browser flows run separately in consent-gated full/platform suites.
-summary = { parser = "node", expected_skips = 3 }
+# Known optional host, platform, and artifact prerequisites on the Linux CI runner.
+summary.parser = "node"
+summary.expected_skips = [
+  "Linux actual Electron: remote entry and login contracts preserve secure HttpOnly session cookies",
+  "PowerShell outer cleanup retains the entire original directory for inner or outer recovery evidence",
+  "PowerShell recovery attempts independent steps and retains unknown IME receipts",
+  "RunContext finalization receives the real account cleanup receipt without an explicit early close",
+  "Windows mutex observation retains private files and reports only bounded port facts",
+  "Windows owned cleanup terminates a nested child after its leader exits",
+  "actual PS5 native streams preserve bytes and nonzero exit, bound output and settle timeout",
+  "actual PowerShell matches whole Windows path arguments and preserves adjacent scopes",
+  "actual Windows Chromium profiles retain isolation, handoff and original cleanup receipts",
+  "actual Windows PowerShell BOM reaches the bounded native worker bootstrap",
+  "actual Windows PowerShell atomically publishes consecutive private desktop receipts",
+  "actual Windows cleanup rejects a wrong owner and removes only owned readonly files",
+  "actual Windows fixture resolves only matching package bytes and rejects directory aliases without registry changes",
+  "actual Windows original supervisor cleanup receipts use exact handles and Job termination",
+  "actual Windows owned input reaches a child and preserves stdout and stderr",
+  "actual Windows parser accepts versioned Office source in owned temporary files",
+  "actual Windows private state setup does not require audit privilege",
+  "actual Windows state directory has a verified current-user-only inheritable ACL",
+  "actual ordinary Windows account consumes managed Chromium profiles on its private desktop",
+  "actual owned user manager and account are removed only after their original cleanup receipt",
+  "actual packaged Native import persists settings without a filesystem permission contract",
+  "an actual older Native initializes over ordinary SSH without being granted a Peer parent",
+  "authorized Windows SSH carries owned input without using the supervisor control pipe",
+  "installer desktop rejects zero and wrong interactive sessions before owning resources",
+  "operator SSH credentials are opt-in references without changing fixture data profiles",
+  "pinned packaged Windows Native captures and reads a real long-path mutation",
+  "post-navigation readyState probe captures the routed app socket and fail-closed send gate",
+  "system Chromium accepts a bounded windowSize without changing mobile viewport settings",
+  "system Chromium uses a run-owned profile, OS-selected CDP port and owned process group",
+  "the pinned packaged Windows CLI can normalize and read the isolated private config",
+]
 requires_commands = ["node", "npm", "cargo"]
 pass_env = ["CARGO_HOME", "RUSTUP_HOME", "RUSTC_WRAPPER", "CC", "CXX", "PKG_CONFIG_PATH"]
 
@@ -289,6 +368,16 @@ pass_env = ["CARGO_HOME", "RUSTUP_HOME", "RUSTC_WRAPPER", "CC", "CXX", "PKG_CONF
 setup = true
 
 [[suite]]
+id = "build-native-storage"
+tiers = ["pr", "full"]
+command = ["cargo", "build", "--locked", "-p", "kcoder_native_storage", "--lib"]
+summary = { parser = "exit-code", allow_zero = true, expected_skips = 0 }
+timeout_seconds = 1800
+requires_commands = ["cargo"]
+pass_env = ["CARGO_HOME", "RUSTUP_HOME", "RUSTC_WRAPPER", "CC", "CXX", "PKG_CONFIG_PATH"]
+setup = true
+
+[[suite]]
 id = "build-model-stream-stdio-driver"
 tiers = ["full"]
 command = ["cargo", "build", "--locked", "-p", "kcoder_cli", "--bin", "kcoder-e2e-stdio-driver", "--features", "e2e-http-transport"]
@@ -331,6 +420,7 @@ pass_env = ["KCODER_E2E_KCODER_BIN", "KCODER_E2E_KCODER_BIN_SHA256"]
 [[suite]]
 id = "studio-desktop-request-cost"
 tiers = ["full"]
+depends_on = ["build-debug-cli", "build-native-storage"]
 platforms = ["linux"]
 command = ["node", "apps/kcoder-studio/e2e/run-all.mjs", "--model-independent", "--suite", "desktop-request-cost"]
 summary = { parser = "exit-code", allow_zero = true, expected_skips = 0 }
@@ -358,7 +448,7 @@ timeout_seconds = 1200
 requires_commands = ["node", "npm", "pnpm", "cargo"]
 requires_any_env = [["KCODER_E2E_REQUIRE_CHROMIUM_SANDBOX", "KCODER_E2E_CHROMIUM_NO_SANDBOX"]]
 pass_env = ["KCODER_E2E_REQUIRE_CHROMIUM_SANDBOX", "KCODER_E2E_CHROMIUM_NO_SANDBOX", "KCODER_E2E_CHROMIUM_BIN", "CARGO_HOME", "RUSTUP_HOME"]
-depends_on = ["build-debug-cli"]
+depends_on = ["build-debug-cli", "build-native-storage"]
 
 [[suite]]
 id = "studio-manual-model-stream-reconnect"
@@ -369,7 +459,7 @@ timeout_seconds = 1200
 requires_commands = ["node", "npm", "pnpm", "cargo"]
 requires_any_env = [["KCODER_E2E_REQUIRE_CHROMIUM_SANDBOX", "KCODER_E2E_CHROMIUM_NO_SANDBOX"]]
 pass_env = ["KCODER_E2E_REQUIRE_CHROMIUM_SANDBOX", "KCODER_E2E_CHROMIUM_NO_SANDBOX", "KCODER_E2E_CHROMIUM_BIN", "CARGO_HOME", "RUSTUP_HOME"]
-depends_on = ["build-debug-cli"]
+depends_on = ["build-debug-cli", "build-native-storage"]
 
 [[suite]]
 id = "studio-desktop-package-build"

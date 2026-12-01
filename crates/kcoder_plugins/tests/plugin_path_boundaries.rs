@@ -1,6 +1,8 @@
 use kcoder_plugins::load_plugin_manifest;
+#[cfg(unix)]
 use std::path::Path;
 
+#[cfg(unix)]
 fn write_manifest(root: &Path, contents: &str) {
     let manifest = root.join(".codex-plugin/plugin.json");
     std::fs::create_dir_all(manifest.parent().unwrap()).unwrap();

@@ -307,7 +307,7 @@ export function suiteEnvironmentNames(suiteId, env = process.env) {
   if (suiteId === "suites/browser/packaged-desktop-smoke.e2e.mjs") names.push("KCODER_E2E_PACKAGED_DIR", "KCODER_E2E_PROCESS_SUPERVISOR_BIN", "KCODER_E2E_PACKAGED_WIDGET_LIFECYCLE", "KCODER_RELEASE_EXPECTED_COMMIT");
   if (suiteId === "suites/browser/macos-packaged-exit-diagnostic.e2e.mjs")
     names.push("KCODER_E2E_MAC_EXIT_DIAGNOSTIC", "KCODER_E2E_MAC_DMG", "KCODER_E2E_MAC_DMG_SHA256");
-  if (suiteId.startsWith("suites/browser/electron-"))
+  if (suiteId.startsWith("suites/browser/electron-") || suiteId === "suites/browser/desktop-user-guide.e2e.mjs")
     names.push("KCODER_E2E_ELECTRON_BIN", "KCODER_E2E_RENDERER_ROOT");
   if (suiteId === "../integration/gateway/windows-wine-resources.integration.mjs")
     names.push("KCODER_E2E_PACKAGED_DIR");
