@@ -29,6 +29,10 @@ jobs:
       - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
         with:
           toolchain: '1.95'
+      - name: Install Linux credential-store build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libdbus-1-dev pkg-config
       - name: Verify marketplace feeds and release history
         env:
           COMMUNITY_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
@@ -79,6 +83,11 @@ jobs:
         with:
           toolchain: '1.95'
           targets: ${{ matrix.target }}
+      - name: Install Linux credential-store build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libdbus-1-dev pkg-config
       - name: Generate, build, and package the Rust template
         shell: bash
         env:
