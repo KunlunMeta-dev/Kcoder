@@ -1,0 +1,571 @@
+{
+  "localModels": {
+    "title": "本地模型",
+    "beta": "Beta",
+    "subtitle": "下载并管理本地运行的 AI 模型",
+    "loading": "正在读取本地模型…",
+    "loadFailed": "无法读取本地模型状态。",
+    "empty": "目录中暂无模型。",
+    "remoteTargetNotice": "本地模型只在本机目标上可用。切换到“当前电脑”以管理本地模型。",
+    "deleteReferencedNote": "只移除记录，文件保留在原位置。",
+    "firstDownloadConfirm": "将下载到 {{path}}（可用 {{free}}，需要 {{need}}）",
+    "agentUnsuitable": "上下文较小，不建议用于 Agent 任务。",
+    "progressBytes": "{{done}} / {{total}}",
+    "progressSource": "来源 {{source}}",
+    "progressLabel": "{{name}} 的进度",
+    "unsupported": {
+      "platform": "此操作系统暂不支持本地模型。",
+      "arch": "此处理器架构暂不支持本地模型。"
+    },
+    "readOnly": {
+      "locked": "另一个 KCoder 正在使用此模型目录，本卡片暂为只读。",
+      "blocked": "模型目录当前不可写入。"
+    },
+    "host": {
+      "system": "系统",
+      "cpu": "CPU",
+      "cpuThreads": "{{count}} 个逻辑处理器",
+      "memory": "内存",
+      "systemMemory": "系统内存",
+      "unifiedMemory": "统一内存",
+      "gpuSharedMemory": "GPU 共享内存",
+      "vram": "显存",
+      "engine": "推理引擎",
+      "directory": "模型目录",
+      "unknown": "未知",
+      "gpuUnknown": "未检测到受支持的 GPU",
+      "integrated": "集成显卡",
+      "recommendation": "推荐"
+    },
+    "requirement": {
+      "atLeast": "至少 {{value}}",
+      "ram": "内存至少 {{value}}",
+      "vram": "显存需要 {{value}}",
+      "unified": "统一内存需要 {{value}}",
+      "disk": "磁盘需要 {{value}}",
+      "unmet": "（本机 {{actual}}，不满足）",
+      "actualUnknown": "（本机未知）",
+      "unknown": "未知",
+      "estimated": "估算"
+    },
+    "fit": {
+      "full": "可完全放入显存",
+      "partial": "部分卸载到内存",
+      "cpu": "使用 CPU 运行",
+      "unlikely": "可能无法运行",
+      "unknown": "无法判断能否运行"
+    },
+    "architecture": {
+      "dense": "稠密",
+      "moe": "MoE"
+    },
+    "capability": {
+      "text": "文本",
+      "tools": "工具调用",
+      "vision": "图像输入",
+      "reasoning": "推理",
+      "structured_output": "结构化输出",
+      "toolsUnverified": "工具调用未验证",
+      "toolsEnabledUnverified": "工具调用（未验证）"
+    },
+    "table": {
+      "name": "模型名",
+      "description": "说明",
+      "status": "状态",
+      "actions": "操作",
+      "actionsFor": "{{name}} 的操作"
+    },
+    "source": {
+      "auto": "自动选择",
+      "autoOrder": "按 Hugging Face 官方、HF Mirror、魔搭 ModelScope 的顺序尝试。",
+      "huggingface": "Hugging Face",
+      "modelscope": "ModelScope",
+      "model": {
+        "custom": "自定义",
+        "imported": "本地导入"
+      }
+    },
+    "status": {
+      "notDownloaded": "未下载",
+      "waitingRuntime": "等待引擎安装 {{percent}}%",
+      "downloading": "下载中",
+      "paused": "已暂停 {{percent}}%",
+      "verifying": "正在校验",
+      "downloaded": "已下载 · 未加载",
+      "startingPlain": "正在加载…",
+      "starting": "正在加载 · {{seconds}} s",
+      "running": "运行中 · {{backend}} · {{context}} 上下文",
+      "stopping": "正在停止",
+      "failed": "失败",
+      "fileChanged": "文件已变化",
+      "missing": "文件缺失",
+      "conflict": "登记冲突",
+      "withReason": "{{status}}：{{reason}}"
+    },
+    "registration": {
+      "registered": "已注册到 Provider",
+      "registeredDefault": "已注册 · 目标默认模型",
+      "registering": "正在注册到 Provider…",
+      "unregistered": "未注册",
+      "conflict": "Provider 中已有同名声明（非本功能创建）",
+      "staleEndpoint": "Provider 中的端点已过期。",
+      "unsupported": "目标 KCoder 不支持注册本地模型，请升级目标。下载和运行不受影响。",
+      "readFailed": "无法读取目标的 Provider 配置。",
+      "outcomeUnknown": "无法确认 Provider 配置是否已保存，已重新读取目标配置。",
+      "refused_conflict": "Provider 中已有同名声明（非本功能创建），未作修改。",
+      "refused_unsupported": "目标 KCoder 不支持注册本地模型，请升级目标。",
+      "refused_endpoint-unavailable": "本地端点尚未就绪，请稍后重试。"
+    },
+    "endpoint": {
+      "failed": "本地端点启动失败。",
+      "starting": "本地端点正在启动…"
+    },
+    "engine": {
+      "summary": "{{backend}}（llama.cpp {{build}}）· {{state}}",
+      "none": "没有可用的推理引擎",
+      "state": {
+        "installed": "已安装",
+        "notInstalled": "未安装",
+        "needsReinstall": "需要重新安装"
+      },
+      "actions": "推理引擎操作",
+      "install": "安装 {{backend}}（{{size}}）",
+      "installSelected": "安装 {{backend}}",
+      "use": "使用 {{backend}}",
+      "optionWithNote": "{{label}}（{{note}}）",
+      "recommended": "推荐",
+      "experimental": "实验性",
+      "cancelInstall": "取消安装",
+      "checkUpdate": "检查官方稳定版",
+      "installUpdate": "安装 {{version}}（{{build}} · {{size}}）",
+      "stableCurrent": "当前构建 {{build}} 对应官方稳定版 {{version}}。",
+      "useVersion": "使用已安装的 {{build}}",
+      "remove": "删除推理引擎",
+      "removeBlocked": "删除推理引擎（请先停止运行中的模型）",
+      "progressLabel": "推理引擎安装进度",
+      "phase": {
+        "downloading": "正在下载 {{backend}}",
+        "verifying": "正在校验 {{backend}}",
+        "extracting": "正在解压 {{backend}}",
+        "probing": "正在检测 {{backend}} 设备"
+      },
+      "warning": {
+        "gpu-unused": "{{backend}} 不会使用本机 GPU，模型将在 CPU 上运行。",
+        "vendor-mismatch": "{{backend}} 与本机 GPU 厂商不匹配。",
+        "no-devices": "{{backend}} 没有检测到可用设备。",
+        "rocm-runtime-missing": "{{backend}} 需要 ROCm 运行时，但本机未检测到。",
+        "rocm-kfd-missing": "{{backend}} 需要 /dev/kfd，但本机未找到（amdgpu 内核驱动未提供 ROCm 接口）。",
+        "rocm-no-permission": "当前用户无权访问 /dev/kfd，{{backend}} 无法使用 GPU。请把用户加入 render 和 video 组，然后重新登录。",
+        "rocm-gfx-unsupported": "本机 GPU 架构不在 {{backend}} 的支持列表中，建议改用 Vulkan。",
+        "vulkan-loader-missing": "未检测到 Vulkan 加载器，{{backend}} 可能无法使用 GPU。请安装显卡驱动的 Vulkan 支持（Linux 需要 libvulkan1 和对应的 ICD）。"
+      }
+    },
+    "backend": {
+      "rocmLabel": "ROCm {{version}}",
+      "hipDriverLabel": "HIP {{major}}（显卡驱动）",
+      "rocm": {
+        "supported": "{{label}} · {{gfx}} · 支持",
+        "partial": "{{label}} · {{gfx}} · 部分 GPU 支持",
+        "runtime-missing": "未检测到 ROCm 运行时",
+        "kfd-missing": "{{label}} · 未找到 /dev/kfd（amdgpu 内核驱动未提供 ROCm 接口）",
+        "no-permission": "{{label}} · 当前用户无权访问 /dev/kfd（需要加入 render 和 video 组）",
+        "gfx-unsupported": "{{label}} · {{gfx}} 不在此版本支持列表",
+        "gfx-unconfirmed": "{{label}} · 未能确认 GPU 架构（gfx）"
+      },
+      "cuda": {
+        "detected": "驱动支持 CUDA {{version}}",
+        "unconfirmed": "CUDA · 驱动支持版本未确认"
+      },
+      "vulkan": {
+        "devices": "Vulkan · {{devices}}",
+        "detected": "Vulkan · 已检测到加载器",
+        "loader-missing": "Vulkan · 未检测到加载器（{{file}}）",
+        "no-gpu-device": "Vulkan · 只检测到软件渲染设备"
+      },
+      "readiness": {
+        "ready": "就绪",
+        "verified": "已检测到设备",
+        "host-unknown": "尚未检测硬件",
+        "no-devices": "未检测到设备",
+        "cuda-no-nvidia-gpu": "未检测到 NVIDIA GPU",
+        "cuda-version-unconfirmed": "CUDA 支持版本未确认",
+        "cuda-driver-too-old": "NVIDIA 驱动版本过低",
+        "cuda-driver-compatible": "驱动版本兼容",
+        "rocm-no-amd-gpu": "未检测到 AMD GPU",
+        "rocm-runtime-missing": "未检测到 ROCm 运行时",
+        "rocm-kfd-missing": "未找到 /dev/kfd",
+        "rocm-no-permission": "无权访问 /dev/kfd",
+        "rocm-gfx-unsupported": "GPU 架构不在支持列表",
+        "rocm-gfx-unconfirmed": "GPU 架构未确认",
+        "rocm-gfx-partial": "部分 GPU 受支持",
+        "vulkan-loader-missing": "未检测到 Vulkan 加载器",
+        "vulkan-no-gpu-device": "只有软件渲染设备"
+      },
+      "details": "检测详情",
+      "detail": {
+        "cudaDriver": "NVIDIA 驱动 {{version}}（nvidia-smi）",
+        "rocmSource": "ROCm 来源：{{source}}（{{root}}）",
+        "hipMajor": "HIP 运行时主版本：{{major}}",
+        "kfd": {
+          "ok": "/dev/kfd：可访问",
+          "missing": "/dev/kfd：不存在",
+          "no-permission": "/dev/kfd：无访问权限"
+        },
+        "gfx": "GPU 架构（{{source}}）：{{gfx}}",
+        "support": {
+          "supported": "支持",
+          "unsupported": "不支持",
+          "unconfirmed": "未确认"
+        },
+        "targets": "{{backend}} 构建支持：{{targets}}",
+        "vulkanLoader": "Vulkan 加载器：{{loader}}",
+        "vulkanIcds": "Vulkan ICD：{{icds}}",
+        "vulkanDevices": "Vulkan 设备：{{devices}}",
+        "hintOnly": "以上为本机探测结果，仅供参考；安装推理引擎后以其检测到的设备为准。"
+      }
+    },
+    "runtimeRequirement": {
+      "system-vulkan": "需要系统 Vulkan 驱动",
+      "system-cuda": "需要支持该 CUDA 版本的 NVIDIA 驱动",
+      "system-rocm": "需要系统已安装 ROCm",
+      "amd-rocm-gpu": "需要受 ROCm 支持的 AMD GPU",
+      "other": "需要额外的系统组件"
+    },
+    "directory": {
+      "usage": "已用 {{used}} · 可用 {{free}}",
+      "runtimeCache": "推理引擎 {{size}}",
+      "locked": "另一个 KCoder 正在使用此模型目录。",
+      "unwritable": "模型目录不可写入，下载和导入不可用。",
+      "pathTooLong": "路径过长，部分文件可能无法写入。请选择更短的位置。",
+      "outsideDefault": "模型目录不在当前缓存位置内，迁移存储位置时不会一起移动。",
+      "residue": "旧位置仍保留 {{size}}：{{path}}",
+      "deleteResidue": "删除旧文件…"
+    },
+    "directoryDialog": {
+      "title": "更改模型目录",
+      "move": "移动到新位置",
+      "moveHelp": "可在当前目录同级新建文件夹。复制已下载的模型后，切换到新位置。",
+      "repoint": "使用已有的模型文件夹",
+      "repointHelp": "指向已包含这些模型文件的文件夹，不复制文件。",
+      "choose": "选择文件夹…",
+      "from": "当前位置",
+      "to": "新位置",
+      "space": "空间",
+      "spaceValue": "需要 {{need}} · 可用 {{free}}",
+      "matchedMove": "将复制 {{n}} 个文件。",
+      "matchedRepoint": "新位置中匹配到 {{n}} 个文件。",
+      "missing": "新位置缺少 {{n}} 个文件：{{names}}",
+      "conflicts": "新位置已有 {{n}} 个同名文件：{{names}}",
+      "diskShort": "新位置可用空间不足。",
+      "residueNote": "移动完成后，旧位置的文件会保留，需要单独确认删除。",
+      "applyMove": "移动",
+      "applyRepoint": "使用此文件夹"
+    },
+    "residueDialog": {
+      "title": "删除旧位置中的模型文件？",
+      "description": "将删除 {{path}} 中由 KCoder 下载的模型文件（{{size}}）。此操作不能撤销。"
+    },
+    "advanced": {
+      "title": "高级设置",
+      "idleUnload": "空闲后卸载",
+      "idleOff": "不自动卸载",
+      "idleMinutes": "{{n}} 分钟",
+      "downloadSource": "模型下载源"
+    },
+    "mirrors": {
+      "title": "推理引擎下载镜像",
+      "help": "按顺序优先尝试这些 https 地址，最后使用 GitHub。文件均按 sha256 校验。",
+      "entry": "镜像 {{index}}",
+      "remove": "删除镜像 {{index}}",
+      "add": "添加镜像",
+      "invalid": "镜像必须是 https 地址，且不含账号、查询参数或片段。",
+      "duplicate": "镜像地址不能重复。"
+    },
+    "download": {
+      "title": "下载 {{name}}",
+      "target": "将下载到 {{path}}（可用 {{free}}，需要 {{need}}）",
+      "firstPinned": "首次下载后会固定使用此位置，之后可以在“模型目录”中更改。",
+      "diskShort": "可用空间不足（可用 {{free}}，需要 {{need}}）。",
+      "runtimeNeeded": "还将下载推理引擎 {{backend}}（{{size}}）。",
+      "requirementsUnmet": "此电脑不满足该模型的建议配置，可能运行缓慢或无法运行。",
+      "acknowledge": "我了解风险，仍要下载"
+    },
+    "delete": {
+      "title": "删除 {{name}}",
+      "ownedFiles": "将从磁盘删除以下文件（共 {{total}}）。",
+      "running": "模型正在运行，删除前会先停止。",
+      "providerNote": "同时从 Provider「kcoder-local」中移除该模型。",
+      "defaultBlocked": "该模型是目标默认模型。请先更换默认模型。",
+      "replacementLabel": "kcoder-local 的默认模型改为",
+      "replacementPlaceholder": "请选择"
+    },
+    "list": {
+      "more": "另有 {{n}} 项"
+    },
+    "market": {
+      "title": "模型市场",
+      "searchLabel": "搜索模型",
+      "searchPlaceholder": "模型关键词或作者/仓库",
+      "search": "搜索",
+      "results": "模型列表",
+      "sortedByDownloads": "Hugging Face · 按下载量排序",
+      "mirror": "镜像来源",
+      "loading": "正在读取模型市场…",
+      "empty": "此页没有匹配的公开 GGUF 模型。",
+      "more": "加载更多",
+      "files": "模型文件",
+      "chooseRepo": "选择一个模型查看可下载的量化文件。",
+      "resolving": "正在读取模型文件…",
+      "license": "许可证 {{license}}",
+      "downloadCount": "{{n}} 次下载",
+      "installed": "这个模型已在本地模型列表中。",
+      "downloading": "正在下载，可在本地模型列表查看进度。"
+    },
+    "custom": {
+      "title": "添加自定义模型",
+      "url": "模型地址",
+      "urlHelp": "支持 huggingface.co 或 modelscope.cn 的公开仓库或 .gguf 文件地址。",
+      "resolve": "解析",
+      "repo": "{{repo}} @ {{revision}}",
+      "noFiles": "该地址中没有可用的 GGUF 模型文件。",
+      "file": "模型文件",
+      "shards": "{{n}} 个分片",
+      "mmproj": "视觉投影文件（可选）",
+      "noMmproj": "不附加",
+      "add": "添加并下载…"
+    },
+    "import": {
+      "title": "导入本地 GGUF",
+      "file": "文件",
+      "architecture": "架构",
+      "contextLength": "训练上下文",
+      "mmproj": "视觉投影文件",
+      "referenceNote": "导入按引用登记，文件保留在原位置，不会复制。",
+      "noChatTemplate": "文件中没有聊天模板，对话可能无法正常工作。",
+      "attachMmproj": "附加 mmproj…",
+      "confirm": "导入"
+    },
+    "form": {
+      "modelId": "模型 ID",
+      "modelIdHelp": "用于 Provider 和模型选择器，只能包含字母、数字、点、下划线和连字符。",
+      "contextTokens": "上下文窗口（token）",
+      "useAutomaticContext": "按硬件估算上下文",
+      "contextAutomatic": "下载后自动估算",
+      "contextSuggestion": "按硬件估算建议 {{context}}。保存后在下次启动模型时生效。",
+      "useContextSuggestion": "填入建议值",
+      "maxOutputTokens": "最大输出（token）",
+      "limitsInvalid": "上下文至少 1024，最大输出必须大于 0 且小于上下文。",
+      "idInvalid": "模型 ID 格式无效。",
+      "idExists": "已有同名模型 ID。",
+      "fileRequired": "请选择一个模型文件。",
+      "capabilities": "模型能力",
+      "toolsHelp": "工具调用默认关闭；本地模型的工具调用未经验证，请确认后再开启。",
+      "toolsSuggested": "聊天模板提到了工具调用，但尚未验证，请确认后再开启。",
+      "visionNeedsMmproj": "图像输入需要附加视觉投影文件。"
+    },
+    "launch": {
+      "default": "随运行计划",
+      "auto": "自动",
+      "allLayers": "全部层",
+      "layerCount": "指定层数",
+      "threads": "CPU 线程数（--threads）",
+      "gpuLayers": "GPU 层数（-ngl）",
+      "nCpuMoe": "留在 CPU 的 MoE 层（--n-cpu-moe）",
+      "fit": "自动适配显存（--fit）",
+      "flashAttn": "Flash Attention（--flash-attn）",
+      "speculativeDecoding": "投机解码",
+      "speculativeMode": {
+        "none": "关闭",
+        "ngram-simple": "N-gram 文本查找",
+        "draft-mtp": "内置 MTP 预测头"
+      },
+      "speculativeHint": "N-gram 适合有重复片段的文本。MTP 需要主 GGUF 自带预测头，并增加内存占用。保存后重新启动模型生效。",
+      "on": "开启",
+      "off": "关闭",
+      "invalid": "线程数和层数需要填写有效的整数。"
+    },
+    "details": {
+      "launchEditor": "启动参数",
+      "enableTools": "启用工具调用",
+      "toolsVerified": "工具调用已通过验收。",
+      "toolsUnverified": "工具调用联调验收待完成。",
+      "toolProfileHint": "推荐使用 core 或 nano 工具配置档。",
+      "queueNote": "本地模型一次处理一个请求，其他请求会排队。",
+      "provider": "Provider",
+      "origin": "来源",
+      "file": {
+        "model": "模型文件",
+        "mmproj": "视觉投影文件"
+      },
+      "fileMissing": "缺失",
+      "limits": "上下文与能力",
+      "diagnostics": "诊断",
+      "launchArgs": "最近一次启动参数",
+      "runningSpeculativeMode": "当前进程的投机解码为 {{mode}}",
+      "draftAcceptance": "最近记录的候选 token 采纳数为 {{accepted}} / {{generated}}",
+      "lastExit": "上次退出：代码 {{code}}，信号 {{signal}}，{{at}}",
+      "logTail": "日志尾部",
+      "none": "无"
+    },
+    "recovery": {
+      "retry": "重试",
+      "redownload": "重新下载",
+      "reinstall-runtime": "重新安装推理引擎",
+      "relocate": "重新定位…",
+      "verify": "重新校验",
+      "choose-directory": "更改位置…",
+      "free-space": "打开模型目录",
+      "view-log": "查看日志"
+    },
+    "action": {
+      "download": "下载",
+      "pause": "暂停",
+      "resume": "继续",
+      "cancel": "取消",
+      "close": "关闭",
+      "back": "返回",
+      "start": "启动",
+      "stop": "停止",
+      "retry": "重试",
+      "delete": "删除",
+      "removeRecord": "移除记录",
+      "openFolder": "打开文件夹",
+      "openContainingFolder": "打开所在文件夹",
+      "openRuntimeFolder": "打开推理引擎文件夹",
+      "openLogs": "打开日志文件夹",
+      "changeLocation": "更改位置…",
+      "relocate": "重新定位…",
+      "verify": "重新校验",
+      "setDefault": "设为默认",
+      "addCustom": "添加自定义模型…",
+      "importLocal": "导入本地 GGUF…",
+      "register": "注册",
+      "reregister": "重新注册",
+      "updateRegistration": "更新注册",
+      "details": "详情",
+      "hideDetails": "收起详情",
+      "refresh": "刷新",
+      "refreshHardware": "重新检测硬件",
+      "save": "保存",
+      "saveRestart": "保存并重启",
+      "discard": "放弃更改"
+    },
+    "error": {
+      "unknown": "操作失败，请重试。",
+      "LOCAL_MODEL_INVALID_REQUEST": "请求无效。",
+      "LOCAL_MODEL_LOCAL_TARGET_REQUIRED": "本地模型只能在本机目标上管理。",
+      "LOCAL_MODEL_UNSUPPORTED_PLATFORM": "此平台不支持本地模型。",
+      "LOCAL_MODEL_BUSY": "另一个操作正在进行，请稍后再试。",
+      "LOCAL_MODEL_NOT_FOUND": "找不到该模型。",
+      "LOCAL_MODEL_TOKEN_EXPIRED": "确认已过期，请重新操作。",
+      "LOCAL_MODEL_REVISION_CONFLICT": "设置已在其他地方更改，请刷新后重试。",
+      "LOCAL_MODEL_DISK_SPACE": "磁盘空间不足。",
+      "LOCAL_MODEL_CHECKSUM_MISMATCH": "文件校验失败，请重新下载。",
+      "LOCAL_MODEL_SOURCE_UNAVAILABLE": "下载源暂时不可用。",
+      "LOCAL_MODEL_SOURCE_CHANGED": "下载源中的文件已变化。",
+      "LOCAL_MODEL_SOURCE_UNAUTHORIZED": "暂不支持需要授权的仓库。",
+      "LOCAL_MODEL_MARKET_FILE_CONFLICT": "此文件路径已用于另一个模型。请在本地模型列表检查已有条目，或选择其他文件。",
+      "LOCAL_MODEL_URL_UNSUPPORTED": "只支持 huggingface.co 或 modelscope.cn 的地址。",
+      "LOCAL_MODEL_NOT_GGUF": "该文件不是有效的 GGUF 模型。",
+      "LOCAL_MODEL_PATH_TOO_LONG": "路径过长。",
+      "LOCAL_MODEL_PATH_UNSAFE": "该路径不安全，已拒绝。",
+      "LOCAL_MODEL_FOLDER_NOT_FOUND": "找不到该文件夹，请确认路径仍可访问。",
+      "LOCAL_MODEL_FOLDER_OPEN_FAILED": "无法打开文件夹，请检查访问权限后重试。",
+      "LOCAL_MODEL_DIRECTORY_OVERLAP": "新目录与当前模型目录重叠。请在同级位置新建文件夹，或选择另一个磁盘。",
+      "LOCAL_MODEL_DIRECTORY_LOCKED": "另一个 KCoder 正在使用模型目录。",
+      "LOCAL_MODEL_DIRECTORY_UNWRITABLE": "模型目录不可写入。",
+      "LOCAL_MODEL_RUNTIME_MISSING": "推理引擎未安装。",
+      "LOCAL_MODEL_RUNTIME_CORRUPT": "推理引擎文件已损坏，请重新安装。",
+      "LOCAL_MODEL_RUNTIME_IN_USE": "推理引擎正在使用，请先停止模型。",
+      "LOCAL_MODEL_RUNTIME_INSTALL_FAILED": "推理引擎安装失败。",
+      "LOCAL_MODEL_RUNTIME_UPDATE_UNAVAILABLE": "无法确认此后端的官方稳定版更新。请重试检查版本。",
+      "LOCAL_MODEL_RUNTIME_BACKEND_MISMATCH": "推理引擎与本机硬件不匹配。",
+      "LOCAL_MODEL_RUNTIME_NO_DEVICES": "推理引擎没有检测到可用设备。",
+      "LOCAL_MODEL_FILE_CHANGED": "模型文件已变化。",
+      "LOCAL_MODEL_FILE_MISSING": "模型文件缺失。",
+      "LOCAL_MODEL_GPU_OOM": "显存不足。",
+      "LOCAL_MODEL_RAM_OOM": "内存不足。",
+      "LOCAL_MODEL_MISSING_LIBRARY": "缺少运行所需的系统库。",
+      "LOCAL_MODEL_DRIVER_TOO_OLD": "显卡驱动版本过低。",
+      "LOCAL_MODEL_UNSUPPORTED_ARCHITECTURE": "推理引擎不支持该模型架构。",
+      "LOCAL_MODEL_MTP_UNAVAILABLE": "无法为此模型加载内置 MTP 预测头。请选择含 MTP 权重的主 GGUF，或切换投机解码模式。",
+      "LOCAL_MODEL_SPECULATIVE_UNAVAILABLE": "推理引擎未确认投机解码已启用。请查看诊断，或关闭投机解码后重试。",
+      "LOCAL_MODEL_LOAD_TIMEOUT": "模型加载超时。",
+      "LOCAL_MODEL_CRASHED": "模型进程意外退出。",
+      "LOCAL_MODEL_CRASH_LOOP": "模型多次崩溃，已停止自动重启。",
+      "LOCAL_MODEL_CONTEXT_MISMATCH": "实际上下文与声明值不一致。",
+      "LOCAL_MODEL_START_FAILED": "模型启动失败。",
+      "LOCAL_MODEL_ENDPOINT_UNAVAILABLE": "本地端点不可用。",
+      "LOCAL_MODEL_REGISTRATION_CONFLICT": "Provider 中已有同名声明（非本功能创建）。",
+      "LOCAL_MODEL_STOP_UNCONFIRMED": "无法确认模型进程已停止，请查看日志后重试。",
+      "LOCAL_MODEL_MEDIA_URL_REJECTED": "本地模型只接受内嵌图片数据，已拒绝外部图片地址。",
+      "LOCAL_MODEL_SUPERVISOR_UNAVAILABLE": "本地模型管理器不可用，请重启 KCoder Studio。"
+    },
+    "plan": {
+      "badge": {
+        "recommended": "推荐",
+        "runnable": "可运行",
+        "slow": "较慢",
+        "insufficient": "内存预算不足"
+      },
+      "placement": {
+        "full-gpu": "全部放入显存",
+        "full-unified": "全部放入统一内存",
+        "moe-offload": "MoE 专家放内存",
+        "layer-offload": "部分层放内存",
+        "cpu": "仅 CPU",
+        "none": "放不下"
+      },
+      "speed": {
+        "fast": "速度快",
+        "good": "速度较好",
+        "slow": "较慢",
+        "very-slow": "很慢"
+      },
+      "line": "{{placement}} · 约 {{context}} 上下文 · {{speed}}",
+      "lineNone": "{{memory}}不足，还差约 {{shortfall}}",
+      "lineNoneUnknown": "{{memory}}不足",
+      "budget": {
+        "discrete": "显存",
+        "unified": "统一内存",
+        "cpu": "系统内存"
+      },
+      "memory": {
+        "discrete": "显存 {{vram}}",
+        "unified": "统一内存 {{memory}}",
+        "cpu": "内存 {{ram}}"
+      },
+      "summary": {
+        "recommended": "按 {{memory}} 推荐：{{name}}（{{plan}}，约 {{context}} 上下文）",
+        "vramUnconfirmed": "GPU 可用内存未确认，暂无推荐模型。",
+        "cpuOnly": "{{memory}} · 当前使用 CPU 推理，可手动选择可运行模型。",
+        "none": "按 {{memory}}，目录中的模型都放不下（最小的 {{name}} 还差约 {{shortfall}}）。可以导入更小的 GGUF 模型。",
+        "noFullFit": "{{memory}} · 暂无能完整放入的推荐模型。",
+        "estimate": "根据硬件估算，实际占用和速度可能不同。"
+      },
+      "details": {
+        "title": "运行方案（估算）",
+        "placement": "方案",
+        "speed": "速度",
+        "context": "上下文",
+        "gpu": "预计显存占用",
+        "unified": "预计统一内存占用",
+        "ram": "预计内存占用",
+        "shortfall": "容量缺口",
+        "gpuLayers": "GPU 层数（-ngl）",
+        "nCpuMoe": "专家放内存的层数（--n-cpu-moe）",
+        "confidence": "可信度",
+        "layout": "模型结构",
+        "layoutMeasured": "已从 GGUF 头读取",
+        "layoutEstimated": "按文件大小估算",
+        "autoLayers": "自动（--fit）",
+        "allLayers": "全部"
+      },
+      "confidence": {
+        "known": "较高",
+        "estimated": "估算",
+        "unknown": "低（缺少显存信息）"
+      }
+    }
+  }
+}
