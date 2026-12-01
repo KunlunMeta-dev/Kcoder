@@ -1,0 +1,99 @@
+name: Community plugins
+
+on:
+  pull_request:
+    paths:
+      - 'crates/kcoder_plugins/**'
+      - 'crates/kcoder_plugin_sdk/**'
+      - '.github/workflows/community-plugins.yml'
+      - 'Cargo.lock'
+  push:
+    branches: [main]
+    paths:
+      - 'crates/kcoder_plugins/**'
+      - 'crates/kcoder_plugin_sdk/**'
+      - '.github/workflows/community-plugins.yml'
+      - 'Cargo.lock'
+
+permissions:
+  contents: read
+
+jobs:
+  catalog:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        with:
+          toolchain: '1.95'
+      - name: Verify marketplace feeds and release history
+        env:
+          COMMUNITY_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          cargo test --locked -p kcoder_plugins --features authoring --lib authoring::tests
+          cargo build --locked -p kcoder_plugins --features authoring --bin kcoder-plugin
+          community=crates/kcoder_plugins/community
+          generated="$(mktemp -d)"
+          registry="$community/registry.json"
+          previous=()
+          if [[ -n "$COMMUNITY_BASE" && "$COMMUNITY_BASE" != 0000000000000000000000000000000000000000 ]]; then
+            git cat-file -e "$COMMUNITY_BASE^{commit}"
+            if git cat-file -e "$COMMUNITY_BASE:$registry" 2>/dev/null; then
+              git show "$COMMUNITY_BASE:$registry" > "$generated/previous.json"
+              previous=(--previous "$generated/previous.json")
+            fi
+          fi
+          target/debug/kcoder-plugin catalog check "$registry" "${previous[@]}"
+          for platform in linux-x64 windows-x64 macos-arm64; do
+            target/debug/kcoder-plugin catalog export "$registry" --platform "$platform" --output-dir "$generated/$platform"
+            cmp "$community/$platform/.agents/plugins/marketplace.json" "$generated/$platform/.agents/plugins/marketplace.json"
+          done
+
+  package-example:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            platform: linux-x64
+            target: x86_64-unknown-linux-gnu
+            suffix: ''
+          - runner: windows-2025
+            platform: windows-x64
+            target: x86_64-pc-windows-msvc
+            suffix: '.exe'
+          - runner: macos-15
+            platform: macos-arm64
+            target: aarch64-apple-darwin
+            suffix: ''
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        with:
+          toolchain: '1.95'
+          targets: ${{ matrix.target }}
+      - name: Generate, build, and package the Rust template
+        shell: bash
+        env:
+          PLUGIN_PLATFORM: ${{ matrix.platform }}
+          PLUGIN_TARGET: ${{ matrix.target }}
+          PLUGIN_SUFFIX: ${{ matrix.suffix }}
+        run: |
+          set -euo pipefail
+          cargo build --locked -p kcoder_plugins --features authoring --bin kcoder-plugin
+          author="target/debug/kcoder-plugin$PLUGIN_SUFFIX"
+          work="$(mktemp -d)"
+          "$author" new "$work/sample" --name example-echo --sdk-path crates/kcoder_plugin_sdk
+          cargo generate-lockfile --manifest-path "$work/sample/Cargo.toml"
+          cargo build --locked --release --manifest-path "$work/sample/Cargo.toml" --target "$PLUGIN_TARGET"
+          "$author" check "$work/sample/plugin"
+          "$author" pack "$work/sample/plugin" --platform "$PLUGIN_PLATFORM" \
+            --binary "$work/sample/target/$PLUGIN_TARGET/release/kcoder-plugin-tool$PLUGIN_SUFFIX" \
+            --output "$work/example-echo.zip"

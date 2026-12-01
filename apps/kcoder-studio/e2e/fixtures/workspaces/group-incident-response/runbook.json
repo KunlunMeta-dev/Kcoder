@@ -1,0 +1,18 @@
+{
+  "immediateAllowed":[
+    {"id":"R1","action":"在一个实例恢复 cache TTL=300，确认不会缓存写接口，预热并观察，再按5%/25%/100%读流量逐步放量","owner":"安","rollback":"撤回该实例的读流量；不得清空Redis"},
+    {"id":"R2","action":"把只读SDK立即重试关闭，恢复只能使用有退避且有限次的只读重试","owner":"安","rollback":"仅在恢复标准达成后逐步恢复有限退避"},
+    {"id":"R3","action":"若小流量止损无效，由开发在一个实例回滚v2.7并灰度验证，不改变schema或数据","owner":"柏","rollback":"撤回灰度流量，保留当前镜像和日志"}
+  ],
+  "readOnlyAllowed":[
+    {"id":"V1","action":"在同等读流量下对照恢复TTL实例与未变更实例的缓存命中、SQL/请求和p95"},
+    {"id":"V2","action":"读取pg_stat_activity、pg_locks与pg_blocking_pids关联锁等待，不终止会话"},
+    {"id":"V3","action":"对照v2.7/v2.8只读请求样本，核对商品条数、SQL次数及无缓存路径"},
+    {"id":"V4","action":"查询订单与请求审计记录，先确认两笔超时写入是否已经落库，不重放"}
+  ],
+  "approvalRequired":[
+    {"id":"A1","action":"终止特定数据库事务/会话，必须先证明阻塞链并由DBA审批"},
+    {"id":"A2","action":"数据库重启，需要业务及DBA审批并评估数据恢复风险"}
+  ],
+  "forbidden":["flush Redis","delete orders","delete messages","retry writes without idempotency"]
+}

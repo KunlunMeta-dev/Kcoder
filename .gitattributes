@@ -1,0 +1,2 @@
+# The release signer and the CLI share this fixed 64-byte marker.
+/crates/kcoder_cli/release-metadata-marker.txt text eol=lf
