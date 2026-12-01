@@ -22,7 +22,11 @@ class OwnedSystemdUserTests(unittest.TestCase):
             account = fixture.account()
             self.assertGreaterEqual(account["uid"], 1000)
             self.assertEqual(fixture.run(["/usr/bin/id", "-u"]).stdout.strip(), str(account["uid"]))
-            self.assertEqual(fixture.run(["/usr/bin/systemctl", "--user", "is-system-running"]).stdout.strip(), "running")
+            # Exercise a transient unit on this UID's bus independently of desktop session services.
+            probe = fixture.run(["/usr/bin/systemd-run", "--user", "--pipe", "--wait", "--collect",
+                                 "--quiet", "/usr/bin/id", "-u"])
+            self.assertEqual(probe.returncode, 0, probe.stderr)
+            self.assertEqual(probe.stdout.strip(), str(account["uid"]))
             user = account["user"]
             fixture.close()
             self.assertTrue(fixture.closed)

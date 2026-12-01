@@ -403,6 +403,8 @@ pub fn materialize_transfer_package(
                     Ok(())
                 },
                 |file| {
+                    #[cfg(not(unix))]
+                    let _ = file;
                     #[cfg(unix)]
                     if executable {
                         use std::os::unix::fs::PermissionsExt;

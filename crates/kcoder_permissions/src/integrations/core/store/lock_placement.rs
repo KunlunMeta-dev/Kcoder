@@ -154,9 +154,7 @@ impl NativeDelegationAuthority {
         verify(&target, current.as_ref())?;
         if current_bytes != Some(expected.as_slice()) {
             assert_operation(
-                coordinator
-                    .as_deref_mut()
-                    .context("DELEGATION_RELOCATION_READ_ONLY")?,
+                coordinator.context("DELEGATION_RELOCATION_READ_ONLY")?,
                 published,
             )?;
             target.atomic_replace(OsStr::new(FILE), &expected)?;

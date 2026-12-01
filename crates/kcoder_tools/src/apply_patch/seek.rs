@@ -1,9 +1,6 @@
 /// Find `pattern` in `lines` starting at or after `start`, matching with
 /// decreasing strictness: exact → trailing-whitespace-insensitive →
-/// fully-trimmed. With `eof`, ONLY the end-of-file position is tried
-/// (修订 D4：codex NormalizeToLf 语义——`*** End of File` 是约束不是提示，
-/// 末尾匹配失败必须让 patch 失败，不得回退到文件中部应用). Mirrors codex
-/// `seek_sequence` minus the Unicode-normalization pass (v1 scope).
+/// fully-trimmed. An EOF marker restricts every pass to the final position.
 pub(crate) fn seek_sequence(
     lines: &[String],
     pattern: &[String],
@@ -41,8 +38,7 @@ pub(crate) fn seek_sequence(
         None
     };
     if eof {
-        // 修订 D4：只试末尾位置（codex：search_start = eof_start，三个 pass
-        // 都只检查该位置）。回退搜索会把标记了 EOF 的块静默应用到文件中部。
+        // A marked hunk must end at EOF, including on the whitespace-tolerant passes.
         return try_from(last);
     }
     try_from(start)
@@ -85,8 +81,7 @@ mod tests {
 
     #[test]
     fn eof_pattern_that_cannot_match_at_file_end_fails() {
-        // 修订 D4：EOF 是约束——末尾匹配失败必须返回 None（patch 报错），
-        // 不得回退到文件中部应用。
+        // A matching sequence in the middle cannot satisfy an EOF marker.
         let hay = lines(&["dup", "mid", "other"]);
         assert_eq!(seek_sequence(&hay, &lines(&["dup"]), 0, true), None);
     }

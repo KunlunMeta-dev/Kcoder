@@ -88,7 +88,6 @@ async fn held_directory_guard_must_not_write_a_replacement_namespace() -> Result
     let replacement = root.path().join("replacement");
     std::fs::create_dir_all(profile.join("knowledge"))?;
     std::fs::create_dir_all(&replacement)?;
-    for directory in [&profile, &profile.join("knowledge"), &replacement] {}
     let settings = profile.join("settings.json");
     std::fs::write(
         &settings,

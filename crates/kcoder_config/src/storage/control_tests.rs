@@ -3,7 +3,7 @@ use kcoder_types::{
     StorageLaunchIntent, StorageMigrationDisposition as Disposition,
     StorageMigrationPhase as Phase, StorageMigrationPlan,
 };
-use std::{fs, process::Command};
+use std::{fs, path::Path, process::Command};
 
 fn plan(
     home: &std::path::Path,
@@ -594,7 +594,7 @@ fn owner_inventory_rejection_precedes_manifest_and_payload_publication() {
             let entry = inventory
                 .entries
                 .iter()
-                .find(|entry| entry.relative_path == PathBuf::from("cache-leaf"))
+                .find(|entry| entry.relative_path == Path::new("cache-leaf"))
                 .unwrap();
             assert!(entry.excluded);
             assert!(!entry.identity.is_empty());

@@ -1116,7 +1116,7 @@ describe('App plugins route', () => {
     expect(screen.queryByTestId('plugins-marketplace-selector')).not.toBeInTheDocument()
   })
 
-  test('opens plugins from the mobile settings menu', async () => {
+  test('returns from shared settings to the narrow plugins page', async () => {
     mockViewport.isMobile = true
     window.history.pushState({}, '', '/plugins')
 
@@ -1127,8 +1127,9 @@ describe('App plugins route', () => {
     await userEvent.click(screen.getByTestId('open-mobile-drawer-button'))
     await userEvent.click(screen.getByTestId('mobile-settings-button'))
 
-    expect(screen.getByTestId('mobile-settings-page')).toBeInTheDocument()
-    expect(screen.getByTestId('mobile-settings-plugins-button')).toBeInTheDocument()
+    expect(screen.getByTestId('studio-settings-page')).toBeInTheDocument()
+    await userEvent.click(screen.getByTestId('settings-compact-back'))
+    expect(await screen.findByTestId('plugins-workspace')).toBeInTheDocument()
     expect(window.location.pathname).toBe('/plugins')
   })
 

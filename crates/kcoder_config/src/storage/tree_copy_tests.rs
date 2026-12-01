@@ -95,14 +95,16 @@ impl Fixture {
     ) -> Result<StorageTreeCopyReceipt> {
         let expected = binding.borrow().clone();
         copy_tree(
-            &self.source,
-            &self.staging,
-            &self.operation,
-            OPERATION_ID,
-            DOMAIN,
-            inventory,
-            &BTreeSet::new(),
-            expected.as_ref(),
+            TreeCopyInput {
+                source: &self.source,
+                staging: &self.staging,
+                operation: &self.operation,
+                operation_id: OPERATION_ID,
+                domain: DOMAIN,
+                inventory,
+                target_fences: &BTreeSet::new(),
+                expected: expected.as_ref(),
+            },
             |next| {
                 *binding.borrow_mut() = Some(next.clone());
                 Ok(())
@@ -118,14 +120,16 @@ impl Fixture {
     ) -> Result<StorageTreeCopyReceipt> {
         let expected = binding.borrow().clone();
         copy_tree_with_hook(
-            &self.source,
-            &self.staging,
-            &self.operation,
-            OPERATION_ID,
-            DOMAIN,
-            inventory,
-            &BTreeSet::new(),
-            expected.as_ref(),
+            TreeCopyInput {
+                source: &self.source,
+                staging: &self.staging,
+                operation: &self.operation,
+                operation_id: OPERATION_ID,
+                domain: DOMAIN,
+                inventory,
+                target_fences: &BTreeSet::new(),
+                expected: expected.as_ref(),
+            },
             &mut |next| {
                 *binding.borrow_mut() = Some(next.clone());
                 Ok(())
@@ -309,14 +313,16 @@ fn file_mtime_is_preserved_before_prepared_identity_is_recorded() {
     let observed = Cell::new(false);
 
     copy_tree(
-        &fixture.source,
-        &fixture.staging,
-        &fixture.operation,
-        OPERATION_ID,
-        DOMAIN,
-        &inventory,
-        &BTreeSet::new(),
-        None,
+        TreeCopyInput {
+            source: &fixture.source,
+            staging: &fixture.staging,
+            operation: &fixture.operation,
+            operation_id: OPERATION_ID,
+            domain: DOMAIN,
+            inventory: &inventory,
+            target_fences: &BTreeSet::new(),
+            expected: None,
+        },
         |next| {
             if let Some(pending) = &next.pending_append {
                 let delta: ManifestDelta = serde_json::from_str(pending.frame.trim_end())?;
@@ -512,14 +518,16 @@ fn binding_publication_can_be_lost_before_initial_manifest_publication() {
     let inventory = fixture.inventory();
     let binding = RefCell::new(None);
     let result = copy_tree(
-        &fixture.source,
-        &fixture.staging,
-        &fixture.operation,
-        OPERATION_ID,
-        DOMAIN,
-        &inventory,
-        &BTreeSet::new(),
-        None,
+        TreeCopyInput {
+            source: &fixture.source,
+            staging: &fixture.staging,
+            operation: &fixture.operation,
+            operation_id: OPERATION_ID,
+            domain: DOMAIN,
+            inventory: &inventory,
+            target_fences: &BTreeSet::new(),
+            expected: None,
+        },
         |next| {
             *binding.borrow_mut() = Some(next.clone());
             anyhow::bail!("durable binding reply lost");
@@ -542,14 +550,16 @@ fn prior_manifest_remains_authorized_when_the_next_binding_was_saved_before_fail
     let binding = RefCell::new(None);
     let writes = Cell::new(0);
     let result = copy_tree(
-        &fixture.source,
-        &fixture.staging,
-        &fixture.operation,
-        OPERATION_ID,
-        DOMAIN,
-        &inventory,
-        &BTreeSet::new(),
-        None,
+        TreeCopyInput {
+            source: &fixture.source,
+            staging: &fixture.staging,
+            operation: &fixture.operation,
+            operation_id: OPERATION_ID,
+            domain: DOMAIN,
+            inventory: &inventory,
+            target_fences: &BTreeSet::new(),
+            expected: None,
+        },
         |next| {
             *binding.borrow_mut() = Some(next.clone());
             writes.set(writes.get() + 1);
@@ -616,14 +626,16 @@ fn target_fences_are_excluded_only_by_the_actual_held_identity() {
     let inventory = fixture.inventory();
     let binding = RefCell::new(None);
     copy_tree(
-        &fixture.source,
-        &fixture.staging,
-        &fixture.operation,
-        OPERATION_ID,
-        DOMAIN,
-        &inventory,
-        &fences,
-        None,
+        TreeCopyInput {
+            source: &fixture.source,
+            staging: &fixture.staging,
+            operation: &fixture.operation,
+            operation_id: OPERATION_ID,
+            domain: DOMAIN,
+            inventory: &inventory,
+            target_fences: &fences,
+            expected: None,
+        },
         |next| {
             *binding.borrow_mut() = Some(next.clone());
             Ok(())
@@ -649,14 +661,16 @@ fn target_fences_are_excluded_only_by_the_actual_held_identity() {
     let expected = binding.borrow().clone().unwrap();
     assert!(
         copy_tree(
-            &fixture.source,
-            &fixture.staging,
-            &fixture.operation,
-            OPERATION_ID,
-            DOMAIN,
-            &inventory,
-            &fences,
-            Some(&expected),
+            TreeCopyInput {
+                source: &fixture.source,
+                staging: &fixture.staging,
+                operation: &fixture.operation,
+                operation_id: OPERATION_ID,
+                domain: DOMAIN,
+                inventory: &inventory,
+                target_fences: &fences,
+                expected: Some(&expected),
+            },
             |_| Ok(())
         )
         .unwrap_err()
@@ -695,14 +709,16 @@ fn an_external_manifest_replacement_during_binding_cas_is_not_overwritten() {
     let binding = RefCell::new(None);
     let writes = Cell::new(0);
     let result = copy_tree(
-        &fixture.source,
-        &fixture.staging,
-        &fixture.operation,
-        OPERATION_ID,
-        DOMAIN,
-        &inventory,
-        &BTreeSet::new(),
-        None,
+        TreeCopyInput {
+            source: &fixture.source,
+            staging: &fixture.staging,
+            operation: &fixture.operation,
+            operation_id: OPERATION_ID,
+            domain: DOMAIN,
+            inventory: &inventory,
+            target_fences: &BTreeSet::new(),
+            expected: None,
+        },
         |next| {
             *binding.borrow_mut() = Some(next.clone());
             writes.set(writes.get() + 1);
@@ -898,14 +914,16 @@ fn original_operation_and_staging_native_identities_are_required_on_resume() {
     let expected = binding.borrow().clone().unwrap();
     for (staging, operation) in [(&other, &fixture.operation), (&fixture.staging, &other)] {
         let result = copy_tree(
-            &fixture.source,
-            staging,
-            operation,
-            OPERATION_ID,
-            DOMAIN,
-            &inventory,
-            &BTreeSet::new(),
-            Some(&expected),
+            TreeCopyInput {
+                source: &fixture.source,
+                staging,
+                operation,
+                operation_id: OPERATION_ID,
+                domain: DOMAIN,
+                inventory: &inventory,
+                target_fences: &BTreeSet::new(),
+                expected: Some(&expected),
+            },
             |_| anyhow::bail!("must not write a new binding"),
         );
         assert!(
@@ -1256,14 +1274,16 @@ fn a_recorded_partial_append_is_completed_before_adopting_its_directory_fact() {
     let inventory = fixture.inventory();
     let binding = RefCell::new(None);
     let result = copy_tree(
-        &fixture.source,
-        &fixture.staging,
-        &fixture.operation,
-        OPERATION_ID,
-        DOMAIN,
-        &inventory,
-        &BTreeSet::new(),
-        None,
+        TreeCopyInput {
+            source: &fixture.source,
+            staging: &fixture.staging,
+            operation: &fixture.operation,
+            operation_id: OPERATION_ID,
+            domain: DOMAIN,
+            inventory: &inventory,
+            target_fences: &BTreeSet::new(),
+            expected: None,
+        },
         |next| {
             *binding.borrow_mut() = Some(next.clone());
             if let Some(pending) = &next.pending_append {
@@ -1352,14 +1372,16 @@ fn a_mismatching_partial_append_remains_unknown_instead_of_being_overwritten() {
     let binding = RefCell::new(None);
     assert!(
         copy_tree(
-            &fixture.source,
-            &fixture.staging,
-            &fixture.operation,
-            OPERATION_ID,
-            DOMAIN,
-            &inventory,
-            &BTreeSet::new(),
-            None,
+            TreeCopyInput {
+                source: &fixture.source,
+                staging: &fixture.staging,
+                operation: &fixture.operation,
+                operation_id: OPERATION_ID,
+                domain: DOMAIN,
+                inventory: &inventory,
+                target_fences: &BTreeSet::new(),
+                expected: None,
+            },
             |next| {
                 *binding.borrow_mut() = Some(next.clone());
                 if next.pending_append.is_some() {
@@ -1525,14 +1547,16 @@ fn append_manifest_metadata_writes_scale_linearly() {
     let manifest_identity = RefCell::new(None::<String>);
     let before = write_bytes();
     copy_tree(
-        &fixture.source,
-        &fixture.staging,
-        &fixture.operation,
-        OPERATION_ID,
-        DOMAIN,
-        &inventory,
-        &BTreeSet::new(),
-        None,
+        TreeCopyInput {
+            source: &fixture.source,
+            staging: &fixture.staging,
+            operation: &fixture.operation,
+            operation_id: OPERATION_ID,
+            domain: DOMAIN,
+            inventory: &inventory,
+            target_fences: &BTreeSet::new(),
+            expected: None,
+        },
         |next| {
             let version = next.authorized_versions.last().unwrap();
             let previous_identity = manifest_identity.borrow().clone();

@@ -1755,9 +1755,8 @@ async fn shorten_wait(
         .await?;
         return Ok(DispatchControl::Continue);
     };
-    // TUI Escape 的第一段语义：把运行中的 Sleep/wait 剩余等待折叠到
-    // 短宽限期，turn 继续而不是取消。信号是一次性的，对之后才启动
-    // 的等待无效；没有 waiter 时调用也无害。
+    // The first Escape shortens currently pending waits to a grace period while the turn continues.
+    // Future waits are unaffected, including when there was no waiter to wake.
     let shortened = thread_manager
         .engine(&thread_id)
         .map(|engine| {

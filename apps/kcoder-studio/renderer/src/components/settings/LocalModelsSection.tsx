@@ -1,4 +1,4 @@
-// "本地模型 (Beta)" card of the Gateway Model & API page. It renders only on
+// "Local models (Beta)" card of the Gateway Model & API page. It renders only on
 // full local desktop windows for a local target; the Electron main process owns
 // files, downloads and processes, and the target owns the Provider declaration.
 import { useState, type ReactNode } from 'react'

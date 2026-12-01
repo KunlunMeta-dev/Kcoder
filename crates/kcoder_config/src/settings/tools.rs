@@ -187,7 +187,7 @@ pub enum FileEditSurface {
     /// Exact-string replacement tool (`edit`).
     #[default]
     Edit,
-    /// Codex-style multi-file patch tool (`apply_patch`).
+    /// Multi-file patch tool (`apply_patch`).
     ApplyPatch,
 }
 

@@ -81,7 +81,7 @@ mod input_lifetime;
 mod integration_requests;
 mod integrations;
 pub(crate) use integrations::connectivity::storage_lock as storage_task_metadata;
-#[cfg(test)]
+#[cfg(all(test, unix))]
 pub(crate) use integrations::connectivity::{
     NativeConnectivitySourceCatalog, NativeTaskCapabilityScopeBindingStore,
 };

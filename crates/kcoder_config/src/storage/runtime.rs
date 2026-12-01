@@ -28,11 +28,7 @@ impl StorageInstance {
             None
         } else {
             let home = input.home.as_deref().context("STORAGE_HOME_UNAVAILABLE")?;
-            Some(if diagnostic {
-                StorageStartupLease::acquire(home)?
-            } else {
-                StorageStartupLease::acquire(home)?
-            })
+            Some(StorageStartupLease::acquire(home)?)
         };
         // The lease precedes the record read: a migration cannot commit between them.
         let paths = if let Some(paths) = inherited_paths {
@@ -70,10 +66,11 @@ impl StorageInstance {
         for root in &root_leases {
             root.verify()?;
         }
-        if !external && !diagnostic {
-            if let Some(home) = home.as_deref() {
-                verify_deferred_legacy_sources(home, &paths, &roots, &root_leases)?;
-            }
+        if !external
+            && !diagnostic
+            && let Some(home) = home.as_deref()
+        {
+            verify_deferred_legacy_sources(home, &paths, &roots, &root_leases)?;
         }
         let mut roles = vec![(super::StorageRootRole::Native, &paths.data_root)];
         if matches!(

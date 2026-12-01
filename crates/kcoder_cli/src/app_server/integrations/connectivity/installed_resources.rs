@@ -25,13 +25,6 @@ const MANIFEST: &str = "channel-resource-manifest.json";
 /// A complete load-boundary check may stand in for the next owned launch only
 /// once and only within this lifetime. Every other launch hashes every byte.
 const LAUNCH_PROOF_LIFETIME: Duration = Duration::from_secs(30);
-#[cfg(test)]
-#[path = "installed_resources/fixture_resources.rs"]
-mod fixture_resources;
-#[cfg(all(test, target_os = "linux"))]
-pub(super) use fixture_resources::{controlled_installed_stage, controlled_resource_stage};
-#[cfg(test)]
-pub(super) use fixture_resources::{controlled_startup_binding, controlled_workspace_root};
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct Startup {

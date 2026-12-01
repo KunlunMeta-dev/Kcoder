@@ -5,9 +5,10 @@ import { execFileSync } from 'node:child_process';
 import { mkdtemp, mkdir, writeFile, readFile, rm, symlink, utimes } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
+import { finished } from 'node:stream/promises';
 import test from 'node:test';
 import { createRequire } from 'node:module';
-import { assertPublicPath, inventory, writeManifest, verifyManifest, releaseIdentity, npmManifest, manifestName, cargoPackageVersion } from './artifact-manifest.mjs';
+import { assertPublicPath, inventory, writeManifest, verifyManifest, releaseIdentity, npmManifest, npmPackageFiles, manifestName, cargoPackageVersion } from './artifact-manifest.mjs';
 const fixture = async t => { const root=await mkdtemp(resolve(tmpdir(),'kcoder-release-audit-'));t.after(()=>rm(root,{recursive:true,force:true}));return root; };
 
 test('release identity reads preserve the index stat cache', async t => {
@@ -100,18 +101,17 @@ test('real ASAR headers cannot conceal a private configuration resource',async t
   await writeFile(resolve(app,'credentials.json'),'{}');
   const require=createRequire(new URL('../../apps/kcoder-studio/package.json',import.meta.url));
   const builder=createRequire(require.resolve('electron-builder'));const library=createRequire(builder.resolve('app-builder-lib'));
-  await library('@electron/asar').createPackage(app,resolve(output,'app.asar'));
+  const archive = await library('@electron/asar').createPackage(app,resolve(output,'app.asar'));
+  await finished(archive, { cleanup: true });
   await assert.rejects(inventory(output),/credentials.json/);
 });
 test('npm inventory uses the real file allowlist without executing prepack recursively',async t=>{
   const root=await fixture(t);await mkdir(resolve(root,'renderer/dist'), {recursive:true});await writeFile(resolve(root,'dev-server.mjs'),'export {}');
   await writeFile(resolve(root,'renderer/dist/index.html'),'fixture renderer');
   await writeFile(resolve(root,'package.json'),JSON.stringify({name:'release-fixture',version:'0.0.0',private:true,files:['dev-server.mjs','renderer/dist',manifestName],scripts:{prepack:'exit 99'}}));
-  await npmManifest(root,'studio-web');
-  const manifest=JSON.parse(await readFile(resolve(root,manifestName),'utf8'));
-  assert.deepEqual(manifest.resources.map(item=>item.path),['dev-server.mjs','package.json','renderer/dist/index.html']);
+  assert.deepEqual(npmPackageFiles(root).sort(), ['dev-server.mjs', 'package.json', 'renderer/dist/index.html']);
   await writeFile(resolve(root,'renderer/dist/settings.json'),'{}');
-  await assert.rejects(npmManifest(root,'studio-web'),/forbidden/);
+  await assert.rejects(inventory(root, { files: npmPackageFiles(root) }), /forbidden/);
 });
 
 test('ordinary long task slugs are not API key prefixes',async t=>{
@@ -125,11 +125,10 @@ test('Studio Gateway npm inventory requires the renderer and Gateway entry point
   await writeFile(resolve(root, 'dev-server.mjs'), 'export {};');
   await writeFile(resolve(root, 'package.json'), JSON.stringify({
     name: 'owned-gateway-entry-fixture', version: '0.0.0', private: true,
-    files: ['renderer/dist', 'mobile/dist', 'dev-server.mjs', 'bin', 'gateway-resources', manifestName],
+    files: ['renderer/dist', 'dev-server.mjs', 'bin', 'gateway-resources', manifestName],
   }));
   await assert.rejects(npmManifest(root, 'studio-web'), /missing its built entry points/);
-  await mkdir(resolve(root, 'mobile/dist'), { recursive: true });
-  await writeFile(resolve(root, 'mobile/dist/index.html'), 'owned mobile');
+  await writeFile(resolve(root, 'renderer/dist/index.html'), 'owned renderer');
   await assert.rejects(npmManifest(root, 'studio-web', 'x86_64-unknown-linux-gnu'), /missing its staged Native addon/);
   await mkdir(resolve(root, 'bin'), { recursive: true });
   await writeFile(resolve(root, 'bin/kcoder-native-storage.node'), 'native');
@@ -142,7 +141,7 @@ test('Studio Gateway npm inventory requires the renderer and Gateway entry point
   await npmManifest(root, 'studio-web', 'x86_64-unknown-linux-gnu');
   const manifest = JSON.parse(await readFile(resolve(root, manifestName), 'utf8'));
   assert.equal(manifest.platform, 'x86_64-unknown-linux-gnu');
-  for (const entry of ['renderer/dist/index.html', 'mobile/dist/index.html', 'dev-server.mjs']) {
+  for (const entry of ['renderer/dist/index.html', 'dev-server.mjs']) {
     assert.ok(manifest.resources.some(item => item.path === entry), entry);
   }
   assert.ok(manifest.resources.some(item => item.path === 'bin/kcoder-native-storage.node'));

@@ -887,14 +887,16 @@ impl StorageCoordinator {
             .transpose()
             .context("STORAGE_TREE_MANIFEST_INVALID")?;
         let copied = super::tree_copy::copy_tree(
-            &source,
-            staging,
-            &operation,
-            id,
-            domain,
-            &inventory,
-            &target_fences,
-            expected.as_ref(),
+            super::tree_copy::TreeCopyInput {
+                source: &source,
+                staging,
+                operation: &operation,
+                operation_id: id,
+                domain,
+                inventory: &inventory,
+                target_fences: &target_fences,
+                expected: expected.as_ref(),
+            },
             |binding| {
                 let value = serde_json::to_value(binding)?;
                 self.record_owner_receipt(id, &key, previous.as_ref(), value.clone())?;

@@ -1,4 +1,4 @@
-//! Claude has no Codex-style physical rollout UUID; bind an authorized transcript location.
+//! Bind Claude imports to an authorized transcript location because the format omits a physical rollout UUID.
 use super::*;
 
 pub(crate) fn file_identity(relative: &Path) -> Option<String> {

@@ -19,7 +19,7 @@ spec = importlib.util.spec_from_file_location("weather_daily", MODULE_PATH)
 wd = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(wd)
 
-# 隔离用户自己的默认配置文件：否则本套件的断言会随本地状态漂移。
+# Keep the user's default settings outside the fixture.
 wd.DEFAULT_CONFIG_FILE = os.path.join(
     os.path.dirname(MODULE_PATH), ".test-nonexistent-default-config.json")
 
@@ -88,16 +88,16 @@ class BuildTests(unittest.TestCase):
     def test_selects_tomorrow_not_today(self):
         """核心回归：daily[0] 是今天，播报对象必须是 daily[1]。"""
         body = self.build(daily_payload())
-        self.assertIn("2026-10-24", body)   # 明天
-        self.assertNotIn("2026-10-23", body)  # 今天不得出现
-        self.assertNotIn("2026-10-25", body)  # 后天不得出现
+        self.assertIn("2026-10-24", body)   # Tomorrow
+        self.assertNotIn("2026-10-23", body)  # Exclude today.
+        self.assertNotIn("2026-10-25", body)  # Exclude the day after tomorrow.
 
     def test_uses_tomorrows_values_not_todays(self):
         body = self.build(daily_payload())
-        # 明天的最高温 17.1，今天是 15.9 —— 不能串
+        # Tomorrow's high is 17.1, while today's is 15.9.
         self.assertIn("8.5~17.1°C", body)
-        self.assertIn("小雨", body)      # 明天的 code=61
-        self.assertIn("降水概率：80%", body)  # 明天的 80，不是今天的 8
+        self.assertIn("小雨", body)      # Tomorrow's weather code is 61.
+        self.assertIn("降水概率：80%", body)  # Tomorrow's precipitation probability is 80 percent.
 
     def test_umbrella_hint_only_when_pop_high(self):
         self.assertIn("记得带伞", self.build(daily_payload()))
@@ -110,7 +110,7 @@ class BuildTests(unittest.TestCase):
 
     def test_wind_uses_tomorrow(self):
         body = self.build(daily_payload())
-        # 明天 8.2km/h -> <12 落在「轻风」档；风向 13deg -> 北
+        # 8.2 km/h is a light wind and 13 degrees is north.
         self.assertIn("北轻风（8.2km/h）", body)
 
     def test_weekday_rendered(self):
@@ -145,7 +145,7 @@ class PushTests(unittest.TestCase):
         req = wd.build_request("播报正文")
         for name, value in req.header_items():
             with self.subTest(header=name):
-                value.encode("latin-1")  # 不抛即通过
+                value.encode("latin-1")  # Encoding must succeed.
 
     def test_request_encodes_end_to_end(self):
         """真实走一遍 http.client 的头编码路径，绕不过去才是真过。"""
@@ -592,7 +592,7 @@ class CronTests(IsolatedDefaultConfig):
         with contextlib.redirect_stdout(buf):
             wd.print_cron(cfg, "16:40")
         line = [ln for ln in buf.getvalue().splitlines() if ln and not ln.startswith("#")][-1]
-        # 解析后 footer 必须是一个完整参数，而不是被空格拆开
+        # The footer must remain a single argument after parsing.
         parts = shlex.split(line.split(" * * * ", 1)[1].split(" >> ")[0])
         self.assertIn("记得 带伞", parts)
 
@@ -664,8 +664,8 @@ class MultiDayTests(unittest.TestCase):
     def test_each_block_uses_its_own_day_values(self):
         body = self.build(daily_payload(), days=2)
         blocks = body.split("\n\n")
-        self.assertIn("8.5~17.1°C", blocks[0])   # 明天
-        self.assertIn("10.0~14.1°C", blocks[1])  # 后天
+        self.assertIn("8.5~17.1°C", blocks[0])   # Tomorrow
+        self.assertIn("10.0~14.1°C", blocks[1])  # The day after tomorrow
         self.assertIn("小雨", blocks[0])
         self.assertIn("毛毛雨", blocks[1])
 

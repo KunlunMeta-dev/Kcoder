@@ -230,7 +230,9 @@ fn relocation_keeps_journal_epochs_catalog_rows_and_transcript_receipts() {
         source_proof: b"original-source".to_vec(),
         metadata_proof: b"original-metadata".to_vec(),
     };
-    let revision = catalog.publish(&revision, &[entry.clone()], &[]).unwrap();
+    let revision = catalog
+        .publish(&revision, std::slice::from_ref(&entry), &[])
+        .unwrap();
     drop(catalog);
     let tracked = TrackedHistoryCatalog::open(&client, &history, "external workspace", true)
         .unwrap()

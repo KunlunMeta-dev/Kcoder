@@ -535,10 +535,8 @@ pub(super) fn persisted_thread_snapshot_report_with_catalog(
     let history_dir = history_path
         .parent()
         .context("session history path has no parent")?;
-    // strip 基准取 `project_data_dirs_for_read` 首项（当前项目目录，与 CLI 读路径
-    // 候选同源）。默认布局 transcript 平铺在项目目录（main.rs:1386-1392），相对
-    // 路径为空 → 兼容根 = 裸 key 目录（正确，旧 build 同样平铺写入）；嵌套/自定义
-    // 布局按相对子路径拼接；history_dir 不在基准的祖先链上时 strip 失败、回退单根。
+    // Resolve a project-relative history directory against the same roots used by the CLI.
+    // An empty suffix selects flat transcripts. A private directory outside the project stays independent.
     let roots = match kcoder_config::Settings::project_data_dirs_for_read(engine.state.cwd()) {
         Ok(project_dirs) if !project_dirs.is_empty() => {
             history_scan_roots(history_dir, &project_dirs[0], &project_dirs)

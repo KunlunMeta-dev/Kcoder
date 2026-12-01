@@ -1,5 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { PREFERENCES_KEY, readPreferences, writePreferences } from './preferences'
+import {
+  readPreferences as readWebPreferences,
+  writePreferences as writeWebPreferences,
+} from '../../gatewayRuntimeSettings'
 
 describe('Electron Gateway local app preferences', () => {
   beforeEach(() => {

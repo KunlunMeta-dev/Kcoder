@@ -224,14 +224,11 @@ impl Operation<'_> {
         let identity = directory.portable_regular_handle_identity(&file)?;
         let mut expected = None;
         for proof in proofs.values {
-            if !leaf.starts_with('.') || proof.temporary_name == leaf {
-                if self.maps_portable_identity(name, &proof.identity, &identity)? {
-                    ensure!(
-                        expected.is_none(),
-                        "local_upload_collection_content_changed"
-                    );
-                    expected = Some(proof);
-                }
+            if (!leaf.starts_with('.') || proof.temporary_name == leaf)
+                && self.maps_portable_identity(name, &proof.identity, &identity)?
+            {
+                ensure!(expected.is_none(), "local_upload_collection_content_changed");
+                expected = Some(proof);
             }
         }
         let expected = expected.context("local_upload_collection_content_changed")?;

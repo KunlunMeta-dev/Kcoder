@@ -230,7 +230,7 @@ impl PrivateDirectory {
 
 fn verify(file: &File, expected: &PortableLeaseIdentity) -> Result<()> {
     ensure!(
-        expected.version == 1 && expected.kind == PrivateFileKind::RegularFile,
+        expected.version == 1 && expected.kind() == PrivateFileKind::RegularFile,
         "portable lease identity kind/version mismatch"
     );
     ensure!(

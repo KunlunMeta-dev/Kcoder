@@ -533,7 +533,6 @@ mod companions_tests;
 #[cfg(test)]
 mod tests {
     use super::*;
-    use kcoder_native_scope::NativeDomainGuard;
 
     #[test]
     fn absent_native_profile_never_creates_identity_or_domains() -> Result<()> {
@@ -550,6 +549,7 @@ mod tests {
             NativeConnectivitySourceCatalog, NativeTaskCapabilityScopeBindingStore,
         };
         use kcoder_config::storage::{StorageResolveInput, resolve_storage_paths};
+        use kcoder_native_scope::NativeDomainGuard;
         use kcoder_state::browser_profiles::BrowserProfileStore;
         use kcoder_types::{
             STORAGE_PERSISTENT_ROOT_DOMAIN, StorageLaunchIntent, StorageLocationRecord,

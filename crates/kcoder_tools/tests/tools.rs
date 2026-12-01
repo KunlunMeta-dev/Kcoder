@@ -1919,8 +1919,7 @@ async fn apply_patch_tool_records_read_snapshots_for_touched_paths() {
 
 #[tokio::test]
 async fn apply_patch_tool_deletes_binary_files() {
-    // 修订 D5：Delete 不解码内容——无效 UTF-8 的文件必须可删除
-    //（0x80 是孤立的 UTF-8 续字节，三种解码路径全部失败）。
+    // A lone UTF-8 continuation byte must not prevent deletion.
     let tmp = TempDir::new().unwrap();
     std::fs::write(tmp.path().join("blob.bin"), [0x80u8, 0x81, 0x82]).unwrap();
     let ctx = ToolContext::new(AppState::new(tmp.path()));
@@ -1935,8 +1934,7 @@ async fn apply_patch_tool_deletes_binary_files() {
 
 #[tokio::test]
 async fn apply_patch_tool_add_overwrites_an_existing_file() {
-    // 修订 M5：codex 对等——Add File 覆盖已存在文件（codex 捕获
-    // overwritten_content 供 delta）。钉住该行为，避免被后人当 bug「修复」。
+    // Adding an existing path replaces its contents and records the previous contents in the delta.
     let tmp = TempDir::new().unwrap();
     std::fs::write(tmp.path().join("x.txt"), "old content\n").unwrap();
     let ctx = ToolContext::new(AppState::new(tmp.path()));

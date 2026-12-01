@@ -11,7 +11,7 @@ use serde::Deserialize;
 use serde_json::Value;
 use std::path::PathBuf;
 
-/// Codex-style multi-file patch tool.
+/// Multi-file patch tool.
 #[derive(Debug, Default)]
 pub struct ApplyPatchTool;
 
@@ -51,7 +51,7 @@ impl Tool for ApplyPatchTool {
     }
 
     fn description(&self) -> String {
-        "Apply a codex-style multi-file patch: ONE JSON object with a single `patch` \
+        "Apply a multi-file patch: ONE JSON object with a single `patch` \
          string. Format: first line `*** Begin Patch`, last line `*** End Patch`, one or \
          more hunks between them. Hunk kinds: `*** Add File: <path>` followed ONLY by \
          `+content` lines; `*** Delete File: <path>`; `*** Update File: <path>` with an \
@@ -168,10 +168,7 @@ impl Tool for ApplyPatchTool {
                             )));
                         }
                     }
-                    // 修订 D5：不解码内容——read_text_file 对非 UTF-8/非 UTF-16LE
-                    // 字节返回 invalid_data，二进制文件会因此无法删除（codex 用
-                    // read_file_text(...).ok() 容忍读取失败）。Delete 路径不产生
-                    // diff/artifact，old_text/encoding 本就无人消费。
+                    // Deletion produces no text diff. Binary files must be removable without decoding their contents.
                     staged.push(StagedChange {
                         path: resolved,
                         moved_from: None,

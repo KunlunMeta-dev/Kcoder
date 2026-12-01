@@ -7,8 +7,6 @@ pub(in crate::app_server) mod host_client {
     #[path = "tests.rs"]
     pub(super) mod tests;
 }
-#[cfg(windows)]
-pub(in crate::app_server) use kcoder_host_transport::native_remote_windows_image as windows_image;
 #[cfg(test)]
 use kcoder_native_outbound::app_server::integrations::core::remote_delegations::transport::native_frames;
 #[cfg(test)]

@@ -204,9 +204,14 @@ mod tests {
         let current = resolve_storage_paths(&input).unwrap();
         let data = owned.path().join("Data");
         let cache = owned.path().join("Data-old");
-        let result =
-            preview_storage_targets(&current, &data, &cache, &[current.data_root.clone()], &[])
-                .unwrap();
+        let result = preview_storage_targets(
+            &current,
+            &data,
+            &cache,
+            std::slice::from_ref(&current.data_root),
+            &[],
+        )
+        .unwrap();
         assert!(!result.no_operation);
         assert!(result.data.existing_empty && result.data.available_bytes > 0);
         assert!(!data.exists() && !cache.exists());
@@ -226,9 +231,15 @@ mod tests {
         let cache = owned.path().join("NewCache");
         for data in [source.clone(), source.join("nested")] {
             assert_eq!(
-                preview_storage_targets(&current, &data, &cache, &[source.clone()], &[])
-                    .unwrap_err()
-                    .to_string(),
+                preview_storage_targets(
+                    &current,
+                    &data,
+                    &cache,
+                    std::slice::from_ref(&source),
+                    &[]
+                )
+                .unwrap_err()
+                .to_string(),
                 "STORAGE_SOURCE_TARGET_OVERLAP"
             );
         }

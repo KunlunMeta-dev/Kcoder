@@ -45,7 +45,7 @@ pub const MAX_DISCOVERY_PAGE_SIZE: usize = 256;
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct SessionDiscoveryQuery {
     /// Optional literal substring of the visible session title. Case-insensitive; Chinese text works directly.
-    /// Example: "安装包" matches "Windows 安装包更新". Untitled sessions do not match. No wildcards or regular expressions.
+    /// Example: "package" matches "Windows package update". Untitled sessions do not match. No wildcards or regular expressions.
     /// Supply 1–256 UTF-8 bytes of nonblank text. Combine with other fields using AND.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,

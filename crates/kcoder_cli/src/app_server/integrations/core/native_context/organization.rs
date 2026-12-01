@@ -23,6 +23,7 @@ pub(super) struct OrganizationModelIdentity<'a> {
 pub(super) struct OrganizationAuthority {
     #[cfg(target_os = "linux")]
     socket: Mutex<std::os::unix::net::UnixDatagram>,
+    #[cfg(target_os = "linux")]
     parent_pid: u32,
     pub(super) organization_id: String,
     pub(super) principal_id: String,

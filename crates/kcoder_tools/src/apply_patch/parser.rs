@@ -324,8 +324,7 @@ mod tests {
                 .unwrap_err()
                 .contains("must start with `+`")
         );
-        // 空补丁解析为零 hunk；工具层单独拒绝（"No files were modified."）。
-        // （原稿的 `unwrap_err() || == Ok(vec![])` 写法在 Ok 时会在短路前 panic。）
+        // Parsing an empty patch succeeds with no hunks. The tool rejects it before writing.
         assert_eq!(parse_patch("*** Begin Patch\n*** End Patch\n"), Ok(vec![]));
     }
 

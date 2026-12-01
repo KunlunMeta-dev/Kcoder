@@ -3,7 +3,7 @@ import { isIP } from "node:net";
 import { lstat, mkdir, open } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { loadApprovedProviderEnvironment } from "../../suites/mobile/real-provider-env.mjs";
+import { loadApprovedProviderEnvironment } from "./approved-provider-env.mjs";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../../../..");
 const outputPath = resolve(

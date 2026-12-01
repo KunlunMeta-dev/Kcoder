@@ -1267,7 +1267,7 @@ async fn reopened_discussion_with_exhausted_bids_advances_without_reissuing_call
             .unwrap(),
     );
     for timestamp in 101..110 {
-        driver.step(timestamp, |_| None).unwrap();
+        let _ = driver.step(timestamp, |_| None).unwrap();
         if driver.projection().room().unwrap().phase == Phase::ListingDecisions {
             break;
         }

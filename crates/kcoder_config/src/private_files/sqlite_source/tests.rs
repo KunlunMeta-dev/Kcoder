@@ -12,7 +12,9 @@ const ROOT: &str = "KCODER_OWNED_SQLITE_SOURCE_ROOT";
 const DATABASE: &str = "state.sqlite";
 
 fn secure_owned_source_files(root: &Path) {
-    for entry in std::fs::read_dir(root.join("source")).unwrap() {}
+    std::fs::read_dir(root.join("source"))
+        .unwrap()
+        .for_each(drop);
 }
 
 fn wait(path: &Path, value: &[u8]) {

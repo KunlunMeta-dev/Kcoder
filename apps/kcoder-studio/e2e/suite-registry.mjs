@@ -316,6 +316,8 @@ export const realModelSuites = [
 ];
 
 export const manualLiveSuites = [
+  "suites/gateway/attachment-cleanup-stdio.e2e.mjs",
+  "suites/gateway/workspace-operation-receipts-stdio.e2e.mjs",
   "suites/model/real-model-subagent-timing.e2e.mjs",
   "suites/browser/group-chat-studio-portable-preview.e2e.mjs",
   "suites/model/real-model-group-chat-scenarios.e2e.mjs",

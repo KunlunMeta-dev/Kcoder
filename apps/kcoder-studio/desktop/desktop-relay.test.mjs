@@ -102,7 +102,7 @@ test('desktop registration publishes its own HTTPS route and reuses private iden
   assert.equal(fixture.registrations[0].url, `${relayUrl}/_relay/register`);
   assert.equal(fixture.registrations[0].headers.authorization, `Bearer ${registrationKey}`);
   assert.equal(desktop.publicBaseUrl, isolatedGatewayUrl(relayUrl, assigned.id).href.replace(/\/$/, ''));
-  assert.equal(desktop.gatewayEnvironment.KCODER_STUDIO_P2P_STUN_URLS, 'stun:relay.example:9452');
+  assert.equal(desktop.gatewayEnvironment.KCODER_STUDIO_P2P_STUN_URLS, undefined);
   assert.ok(desktop.gatewayEnvironment.KCODER_STUDIO_PUBLIC_ORIGINS.includes('https://existing.example'));
   const childEnvironment = { ...createGatewayChildEnv(env), ...desktop.gatewayEnvironment };
   assert.equal(Object.values(childEnvironment).includes(registrationKey), false);
@@ -123,7 +123,7 @@ test('desktop registration publishes its own HTTPS route and reuses private iden
   assert.equal(fixture.registrations.length, 1, 'app restart needs no shared registration key or re-enrollment');
   assert.equal(restarted.publicBaseUrl, desktop.publicBaseUrl);
   assert.equal(restarted.gatewayEnvironment.KCODER_STUDIO_RELAY_SECRET, childEnvironment.KCODER_STUDIO_RELAY_SECRET);
-  assert.equal(restarted.gatewayEnvironment.KCODER_STUDIO_P2P_STUN_URLS, 'stun:custom.example:8452');
+  assert.equal(restarted.gatewayEnvironment.KCODER_STUDIO_P2P_STUN_URLS, undefined);
 });
 
 async function legacyFixture(userDataDir) {

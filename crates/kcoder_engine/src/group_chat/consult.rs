@@ -428,10 +428,10 @@ pub(super) fn prepare(
         if question.meeting_follow_up && !earlier.meeting_follow_up {
             continue;
         }
-        if !public_chat
-            && !addressed(room, &earlier.targets, answerer)
-            && !(earlier.routes_through_chair() && answerer == &room.author)
-        {
+        let can_read = public_chat
+            || addressed(room, &earlier.targets, answerer)
+            || (earlier.routes_through_chair() && answerer == &room.author);
+        if !can_read {
             continue;
         }
         let replies = answers.remove(&sequence).unwrap_or_default();

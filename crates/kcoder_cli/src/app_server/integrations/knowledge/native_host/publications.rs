@@ -5,11 +5,9 @@ use kcoder_knowledge::{
     integrations::knowledge::{CatalogReadLimits, PublicationSourceResolver},
 };
 use serde::Deserialize;
-use std::{
-    fs::File,
-    io::{Read, Write},
-    path::PathBuf,
-};
+#[cfg(target_os = "linux")]
+use std::io::Read;
+use std::{fs::File, io::Write, path::PathBuf};
 
 #[cfg(test)]
 use kcoder_knowledge_rpc::publication_reader::original_owned_wiki_scope;

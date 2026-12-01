@@ -141,6 +141,11 @@ async function login(page, gateway) {
     ]);
   }
   await page.getByTestId("desktop-sidebar").waitFor({ state: "visible", timeout: 30_000 });
+  assert.equal(
+    await page.evaluate(() => typeof window.__KCODER_STUDIO_E2E__?.invokeRuntimeCommand),
+    "function",
+    "UNMET_PREREQUISITE: build Renderer with renderer-current-product-build.mjs --automation and set KCODER_E2E_RENDERER_ROOT to its output",
+  );
 }
 
 async function createProject(page, workspace, name) {
@@ -192,9 +197,10 @@ async function projectSnapshot(project) {
 
 async function runtimeWorkspaces(page) {
   return page.evaluate(async () => {
-    const invoke = window.__ELECTRON_INTERNALS__?.invoke;
-    if (typeof invoke !== "function") throw new Error("window.__ELECTRON_INTERNALS__.invoke 不可用");
-    const value = await invoke("local_executor_request", { method: "runtime.tasks.list", params: {} });
+    const value = await window.__KCODER_STUDIO_E2E__.invokeRuntimeCommand("local_executor_request", {
+      method: "runtime.tasks.list",
+      params: {},
+    });
     return Array.isArray(value?.workspaces) ? value.workspaces.map(workspace => ({
       label: typeof workspace?.label === "string" ? workspace.label : "",
       available: workspace?.available === true,

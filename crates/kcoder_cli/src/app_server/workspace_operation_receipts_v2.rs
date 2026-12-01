@@ -20,7 +20,7 @@ pub(super) async fn dispatch(
     .await
 }
 
-#[cfg(test)]
+#[cfg(all(test, target_os = "linux"))]
 pub(super) async fn dispatch_with_receipt_limit(
     authority: &retention_context::VerifiedRetentionAuthority,
     engine: &QueryEngine,

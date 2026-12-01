@@ -127,10 +127,10 @@ fn shared_storage_location_contract() {
         };
         let result = (|| -> anyhow::Result<Value> {
             if !input.ignores_personal_selection() {
-                if case.get("error").is_none() {
-                    if let Some(record) = case.get("record") {
-                        assert!(validator.is_valid(record), "{}", case["name"]);
-                    }
+                if case.get("error").is_none()
+                    && let Some(record) = case.get("record")
+                {
+                    assert!(validator.is_valid(record), "{}", case["name"]);
                 }
                 input.record = case
                     .get("record")

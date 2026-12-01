@@ -589,13 +589,13 @@ pub(in crate::storage) fn prepare_in_place(
             control_directory: path.into(),
             control_identity: control.directory_identity()?,
         };
-        if let Some((existing, file)) = read(&root)? {
-            if existing != record {
-                let (previous, previous_control, _gate) = original(&existing, Some(control))?;
-                authenticate(&existing, &file, &previous)?;
-                complete(&existing, &previous, &previous_control)?;
-                continue;
-            }
+        if let Some((existing, file)) = read(&root)?
+            && existing != record
+        {
+            let (previous, previous_control, _gate) = original(&existing, Some(control))?;
+            authenticate(&existing, &file, &previous)?;
+            complete(&existing, &previous, &previous_control)?;
+            continue;
         }
         let known = proof(receipt, &component.domain)?.map(str::to_owned);
         let key = control_key(&component.domain)?;

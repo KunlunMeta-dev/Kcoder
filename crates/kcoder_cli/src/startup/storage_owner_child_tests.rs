@@ -1,5 +1,5 @@
 use super::run_offline_owner_child;
-use anyhow::{Result, ensure};
+use anyhow::ensure;
 use kcoder_config::{
     PrivateDirectory,
     storage::{StorageCoordinator, StorageResolveInput, resolve_storage_paths},
@@ -15,7 +15,6 @@ use std::{
     process::Stdio,
     time::Duration,
 };
-use tempfile::TempDir;
 use tokio::process::Command;
 
 const OPERATION_ID: &str = "offline-owner-pump-test";

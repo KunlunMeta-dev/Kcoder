@@ -115,8 +115,11 @@ export function suiteEnvironmentNames(suiteId, env = process.env) {
     'KCODER_E2E_WINDOWS_EXPECTED_VERSION', 'KCODER_E2E_WINDOWS_EXPECTED_INSTALLER_SHA256', 'KCODER_E2E_WINDOWS_EXPECTED_HOST_SHA256',
     'KCODER_E2E_WINDOWS_EXPECTED_MANIFEST_SHA256', 'KCODER_E2E_WINDOWS_EXPECTED_CLI_SHA256',
   );
-  if (suiteId === "suites/mobile/mobile-cached-session-preview.e2e.mjs") {
-    names.push("KCODER_E2E_CACHE_FIXTURE_RUN_ROOT", "KCODER_CACHE_FIXTURE_ORIGIN", "KCODER_CACHE_FIXTURE_PREFIX");
+  if (suiteId === "suites/gateway/attachment-cleanup-stdio.e2e.mjs") {
+    names.push("KCODER_E2E_ATTACHMENT_CLEANUP_BIN", "KCODER_E2E_ATTACHMENT_CLEANUP_SHA256");
+  }
+  if (suiteId === "suites/gateway/workspace-operation-receipts-stdio.e2e.mjs") {
+    names.push("KCODER_E2E_WORKSPACE_OPERATION_RECEIPTS_BIN", "KCODER_E2E_WORKSPACE_OPERATION_RECEIPTS_SHA256");
   }
   if ([
     'suites/browser/task-pin-search-archive-restore.e2e.mjs',
@@ -352,6 +355,9 @@ export function suiteEnvironmentNames(suiteId, env = process.env) {
     const credentialName = env.KCODER_E2E_MODEL_CREDENTIAL_ENV;
     if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(credentialName || ""))
       names.push(credentialName);
+  }
+  if (suiteId === '../integration/model/real-model-workflow-description-metrics.integration.mjs') {
+    names.push('KCODER_E2E_WORKFLOW_DESCRIPTION_PROBE_BIN');
   }
   if (suiteId === '../integration/model/real-model-kworker-office.integration.mjs') {
     names.push('KCODER_E2E_OFFICE_INPUT_USD_PER_MILLION',

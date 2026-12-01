@@ -47,7 +47,7 @@ function rocmLabel(rocm: LocalModelRocmFacts, text: LocalModelsText): string {
   return 'ROCm'
 }
 
-/** One-line ROCm summary, e.g. "ROCm 6.4.1 · gfx1100 · 支持"; null when ROCm does not apply. */
+/** One-line ROCm summary, e.g. "ROCm 6.4.1 · gfx1100 · supported"; null when ROCm does not apply. */
 function rocmSummary(
   host: LocalModelHostFacts,
   runtime: LocalModelRuntimeState,

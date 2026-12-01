@@ -184,10 +184,11 @@ pub(super) fn publish<T: Clone + PartialEq + Serialize + DeserializeOwned>(
 ) -> Result<HeldDocument<T>> {
     check_budget(value, max)?;
     let current = raw::<T>(profile, name, max)?;
-    if let Some(current) = &current {
-        if validate(profile, current).is_ok() && current.value.value == *value {
-            return read(profile, name, max)?.context("WORKSPACE_IDENTITY_RECORD_REQUIRED");
-        }
+    if let Some(current) = &current
+        && validate(profile, current).is_ok()
+        && current.value.value == *value
+    {
+        return read(profile, name, max)?.context("WORKSPACE_IDENTITY_RECORD_REQUIRED");
     }
     compare_current(&current, expected)?;
     let temporary_name = format!(
@@ -208,7 +209,7 @@ pub(super) fn publish<T: Clone + PartialEq + Serialize + DeserializeOwned>(
             };
             let bytes = serde_json::to_vec(&document)?;
             ensure!(
-                bytes.len() as u64 + 1 <= max,
+                (bytes.len() as u64) < max,
                 "WORKSPACE_IDENTITY_BUDGET_EXCEEDED"
             );
             (&file).write_all(&bytes)?;

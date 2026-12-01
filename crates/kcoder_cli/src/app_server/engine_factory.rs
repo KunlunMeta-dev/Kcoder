@@ -78,6 +78,7 @@ pub struct AppServerEngineFactory {
     settings_persistence_path: Option<PathBuf>,
     short_id_registry: PathBuf,
     owned_command_program: Option<PathBuf>,
+    #[cfg(target_os = "linux")]
     native_acp_backend: bool,
     bind_new_tool_selection: bool,
     native_engine_installer: fn(QueryEngine) -> Result<QueryEngine>,
@@ -156,6 +157,7 @@ impl AppServerEngineFactory {
             settings_persistence_path,
             short_id_registry,
             owned_command_program: None,
+            #[cfg(target_os = "linux")]
             native_acp_backend: false,
             bind_new_tool_selection: true,
             session_discovery_host: None,
@@ -177,10 +179,12 @@ impl AppServerEngineFactory {
         {
             self.web_network_test_dns = web_network_test_fixture::load()?;
         }
-        self.native_acp_backend = cli.internal_acp_backend;
         #[cfg(target_os = "linux")]
-        if cli.internal_acp_backend {
-            self.owned_command_program = Some(std::env::current_exe()?);
+        {
+            self.native_acp_backend = cli.internal_acp_backend;
+            if cli.internal_acp_backend {
+                self.owned_command_program = Some(std::env::current_exe()?);
+            }
         }
         let mut configuration =
             super::session_configuration::SessionConfiguration::new(loader, cli);
@@ -191,6 +195,7 @@ impl AppServerEngineFactory {
         Ok(self)
     }
 
+    #[cfg(target_os = "linux")]
     pub fn is_native_acp_backend(&self) -> bool {
         self.native_acp_backend
     }

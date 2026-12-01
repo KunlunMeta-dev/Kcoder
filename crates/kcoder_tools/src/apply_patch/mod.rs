@@ -1,4 +1,4 @@
-//! Codex-style multi-file patch tool.
+//! Multi-file patch tool.
 //!
 //! `edit` stays the default surface; `tools.file_edit_tool = "apply_patch"`
 //! swaps the model-visible edit tool (see the engine surface filter). This is

@@ -364,7 +364,7 @@ mod tests {
         use kcoder_types::tool_ui::{TOOL_CATALOG_BYTE_LIMIT, ToolCatalogEntry, ToolUiMetadata};
         let registry = kcoder_tools::ToolRegistry::new();
         let entry = ToolCatalogEntry {
-            name: "工具😀".into(),
+            name: "☀★😀".into(),
             ui: ToolUiMetadata::fallback("tool"),
         };
         let text = catalog_message(vec![entry.clone(); 513], &registry);

@@ -647,7 +647,7 @@ fn two_thousand_long_path_files_fit_existing_receipt_and_reply_limits() {
     let result = coordinator
         .confirm_source_cleanup(ID, &preview.confirmation)
         .unwrap();
-    assert!(serde_json::to_vec(&result).unwrap().len() + 1 <= REPLY_LIMIT);
+    assert!(serde_json::to_vec(&result).unwrap().len() < REPLY_LIMIT);
     assert_eq!(status(&result.entries, "alpha"), Status::Removed);
     assert_eq!(
         status(&result.entries, "unknown-after-copy"),
@@ -780,7 +780,7 @@ fn longest_result_reply_is_reserved_before_persisting_an_intent() {
     preview.entries[0].relative_path =
         PathBuf::from(format!("row-0{}", "x".repeat(REPLY_LIMIT - bytes - 2)));
     preview.confirmation = fingerprint(&preview).unwrap();
-    assert!(serde_json::to_vec(&preview).unwrap().len() + 1 <= REPLY_LIMIT);
+    assert!(serde_json::to_vec(&preview).unwrap().len() < REPLY_LIMIT);
     let mut reserved_entries = preview.entries.clone();
     for entry in &mut reserved_entries {
         entry.status = Status::RetainedUnconfirmed;

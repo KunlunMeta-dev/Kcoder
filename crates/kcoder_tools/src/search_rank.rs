@@ -148,7 +148,7 @@ const CJK_LEXICON: &[(&str, Option<&str>)] = &[
 ];
 
 /// Latin-script synonyms folded the same way. Lark and Feishu are two names of
-/// one platform; the bundled `lark-*` skills mostly describe it as 飞书.
+/// one platform; the bundled `lark-*` skills mostly use its Chinese brand name.
 fn canonical(token: &str) -> Option<&'static str> {
     match token {
         "feishu" => Some("lark"),

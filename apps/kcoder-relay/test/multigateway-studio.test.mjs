@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { request } from 'node:http';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -64,6 +64,9 @@ async function stopGateway(gateway) {
 async function startGateway({ stateDir, id, label, loginToken }) {
   const workspace = join(stateDir, 'workspace');
   const serverStore = join(stateDir, 'servers.json');
+  const webRoot = join(stateDir, 'web');
+  await mkdir(webRoot);
+  await writeFile(join(webRoot, 'index.html'), '<!doctype html><title>Owned Studio Relay browser fixture</title>');
   const child = spawn(process.execPath, ['dev-server.mjs'], {
     cwd: studioRoot,
     env: {
@@ -76,6 +79,7 @@ async function startGateway({ stateDir, id, label, loginToken }) {
       KCODER_STUDIO_AUTH_TOKEN: loginToken,
       KCODER_STUDIO_PUBLIC_ORIGINS: gatewayOrigin(id),
       KCODER_STUDIO_SERVERS_STORE: serverStore,
+      KCODER_STUDIO_WEB_ROOT: webRoot,
       KCODER_STUDIO_SERVERS: JSON.stringify([{
         id: 'local',
         label,
@@ -442,7 +446,9 @@ test('real Studio browser login, renewal, logout and pairing use only the isolat
   assert.equal(login.status, 303, 'browser login succeeds on the isolated origin');
   const session = hostSessionCookie(login);
 
-  assert.equal((await page(`${ambient}; ${session}`)).status, 200, 'the host cookie authenticates despite ambient cookies');
+  const authenticatedPage = await page(`${ambient}; ${session}`);
+  assert.equal(authenticatedPage.status, 200, 'the host cookie authenticates despite ambient cookies');
+  assert.match(authenticatedPage.body.toString('utf8'), /Owned Studio Relay browser fixture/);
   const legacyOnly = await page(`${HOST_COOKIE.slice('__Host-'.length)}=${session.split('=')[1]}; analytics=1`);
   assert.equal(legacyOnly.status, 303, 'the same value under the legacy parent-domain name is never forwarded');
   const ambiguous = await page(`${session}; ${HOST_COOKIE}=forged`);

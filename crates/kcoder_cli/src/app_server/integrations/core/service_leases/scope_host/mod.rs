@@ -4,7 +4,7 @@ pub(crate) use kcoder_native_service_runtime::scope_host::bootstrap;
 pub(crate) mod frontend;
 pub(super) mod launch {
 
-    #[cfg(test)]
+    #[cfg(all(test, target_os = "linux"))]
     pub use {
         kcoder_native_journal::service_host_launch::OriginalScopeHostLaunch,
         kcoder_native_journal::service_host_launch::task_reference,

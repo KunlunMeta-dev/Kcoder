@@ -91,7 +91,9 @@ test('packaged Gateway starts outside the repository and overrides a CommonJS pa
       const destination = resource.to.startsWith('gateway/')
         ? resolve(gatewayRoot, resource.to.slice('gateway/'.length))
         : resolve(packagedResources, resource.to);
-      await cp(resource.to === 'gateway/node_modules' ? stagedDependencies.output : resolve(studioRoot, resource.from), destination, { recursive: true });
+      if (resource.to !== 'gateway/startup-modules.json') {
+        await cp(resource.to === 'gateway/node_modules' ? stagedDependencies.output : resolve(studioRoot, resource.from), destination, { recursive: true });
+      }
     }
     const archive = await stageGatewayModuleArchive({ studioRoot, destination: join(gatewayRoot, 'startup-modules.json') });
     moduleArchiveSha256 = archive.sha256;

@@ -954,7 +954,7 @@ async fn productive_proposal_is_cut_off_at_ten_times_the_policy_window() {
     .await
     .expect("the hard limit must release the native request");
     let elapsed = started.elapsed();
-    settle_member(&mut host, 4).await;
+    let _ = settle_member(&mut host, 4).await;
     assert_eq!(evidence.provider_calls.load(Ordering::SeqCst), 1);
     assert_eq!(host.projection().unwrap().proposals().count(), 0);
     assert_eq!(

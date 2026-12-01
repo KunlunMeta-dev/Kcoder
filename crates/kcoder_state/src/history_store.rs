@@ -789,7 +789,7 @@ pub struct RegisteredProfileSession {
 
 enum RelocationSourceRecord {
     Legacy,
-    Recorded(SourceRecord),
+    Recorded(Box<SourceRecord>),
     Opaque,
 }
 
@@ -806,7 +806,7 @@ fn relocation_source_record(directory: &PrivateDirectory, name: &OsStr) -> Reloc
         Ok(record)
     })();
     match observed {
-        Ok(Some(record)) => RelocationSourceRecord::Recorded(record),
+        Ok(Some(record)) => RelocationSourceRecord::Recorded(Box::new(record)),
         Ok(None) => RelocationSourceRecord::Legacy,
         // Business damage is copied as opaque bytes, never repaired or adopted
         // as authority. The copier still enforces complete readable inputs;

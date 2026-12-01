@@ -1,4 +1,4 @@
-//! Synthetic records follow pinned Codex 0.163.0 PatchApplyEndEvent, not live execution.
+//! Synthetic import fixtures for the Codex 0.163.0 PatchApplyEndEvent wire format.
 use kcoder_migration::history_records::parse_reader;
 use kcoder_types::{
     imported_transcript::{HistoricalRecord, HistoricalRecordData, HistoricalToolOutcome},

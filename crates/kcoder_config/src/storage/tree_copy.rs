@@ -1359,21 +1359,33 @@ enum CopyCheckpoint {
     BeforeSourceRecheck,
 }
 
+pub(super) struct TreeCopyInput<'a> {
+    pub(super) source: &'a PrivateDirectory,
+    pub(super) staging: &'a PrivateDirectory,
+    pub(super) operation: &'a PrivateDirectory,
+    pub(super) operation_id: &'a str,
+    pub(super) domain: &'a str,
+    pub(super) inventory: &'a StorageTreeInventory,
+    pub(super) target_fences: &'a BTreeSet<String>,
+    pub(super) expected: Option<&'a StorageTreeCopyBinding>,
+}
+
 /// Copy only while the original coordinator holds the stopped instance leases.
 /// `expected` must come from that operation's authenticated owner receipt;
 /// `record` durably compare-and-sets the replacement binding before publication.
 pub(super) fn copy_tree(
-    source: &PrivateDirectory,
-    staging: &PrivateDirectory,
-    operation: &PrivateDirectory,
-    operation_id: &str,
-    domain: &str,
-    inventory: &StorageTreeInventory,
-    target_fences: &BTreeSet<String>,
-    expected: Option<&StorageTreeCopyBinding>,
+    input: TreeCopyInput<'_>,
     mut record: impl FnMut(&StorageTreeCopyBinding) -> Result<()>,
 ) -> Result<StorageTreeCopyReceipt> {
-    copy_tree_with_hook(
+    copy_tree_with_hook(input, &mut record, |_, _| Ok(()))
+}
+
+fn copy_tree_with_hook(
+    input: TreeCopyInput<'_>,
+    record: &mut impl FnMut(&StorageTreeCopyBinding) -> Result<()>,
+    mut checkpoint: impl FnMut(CopyCheckpoint, &Path) -> Result<()>,
+) -> Result<StorageTreeCopyReceipt> {
+    let TreeCopyInput {
         source,
         staging,
         operation,
@@ -1382,23 +1394,7 @@ pub(super) fn copy_tree(
         inventory,
         target_fences,
         expected,
-        &mut record,
-        |_, _| Ok(()),
-    )
-}
-
-fn copy_tree_with_hook(
-    source: &PrivateDirectory,
-    staging: &PrivateDirectory,
-    operation: &PrivateDirectory,
-    operation_id: &str,
-    domain: &str,
-    inventory: &StorageTreeInventory,
-    target_fences: &BTreeSet<String>,
-    expected: Option<&StorageTreeCopyBinding>,
-    record: &mut impl FnMut(&StorageTreeCopyBinding) -> Result<()>,
-    mut checkpoint: impl FnMut(CopyCheckpoint, &Path) -> Result<()>,
-) -> Result<StorageTreeCopyReceipt> {
+    } = input;
     ensure!(
         super::resolve::valid_operation_id(operation_id)
             && !domain.is_empty()

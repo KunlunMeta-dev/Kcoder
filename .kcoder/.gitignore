@@ -16,7 +16,7 @@
 /settings.local.json.lock
 /settings.local.json.*.tmp
 
-# 天气播报的本地定制与运行状态
+# Local weather report preferences and delivery state
 /weather-daily.json
 /.weather-last-push.*
 /.provider-transaction.json

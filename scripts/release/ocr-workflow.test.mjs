@@ -3,7 +3,7 @@ import { readFile,mkdtemp,writeFile,mkdir,rm } from 'node:fs/promises';
 import test from 'node:test';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { execFileSync,spawn } from 'node:child_process';
+import { execFileSync,spawn,spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 
 const workflow = await readFile(new URL('../../.github/workflows/ocr-review.yml', import.meta.url), 'utf8');
@@ -14,6 +14,62 @@ const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 const runScript = new AsyncFunction('require', 'context', 'core', 'github', script);
 const runBlock=workflow.split('      - name: Run OpenCodeReview\n')[1].split('      - name: Post review result')[0]
   .split('        run: |\n')[1].split('\n').map(line=>line.startsWith('          ')?line.slice(10):line).join('\n');
+
+const providerBlock = workflow.split('      - name: Validate required secrets\n')[1].split('\n  code-review:\n')[0]
+  .split('        run: |\n')[1].split('\n').map(line => line.startsWith('          ') ? line.slice(10) : line).join('\n');
+
+async function runProviderCheck(t, { publicPush = false, url = '', token = '' } = {}) {
+  const root = await mkdtemp(join(tmpdir(), 'owned-ocr-provider-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const output = join(root, 'output'), summary = join(root, 'summary');
+  await Promise.all([writeFile(output, ''), writeFile(summary, '')]);
+  const result = spawnSync('bash', ['-e', '-o', 'pipefail', '-c', providerBlock], {
+    cwd: root,
+    env: { PATH: process.env.PATH, GITHUB_OUTPUT: output, GITHUB_STEP_SUMMARY: summary,
+      OCR_PUBLIC_PUSH: String(publicPush), OCR_LLM_URL: url, OCR_LLM_AUTH_TOKEN: token },
+    encoding: 'utf8',
+  });
+  assert.ifError(result.error);
+  return { status: result.status, log: result.stdout + result.stderr,
+    output: await readFile(output, 'utf8'), summary: await readFile(summary, 'utf8') };
+}
+
+test('an unconfigured public push reports a skipped review before starting a reviewer', async t => {
+  const result = await runProviderCheck(t, { publicPush: true });
+  assert.equal(result.status, 0);
+  assert.equal(result.output, 'ready=false\n');
+  assert.match(result.summary, /未执行评审/);
+  assert.doesNotMatch(result.summary + result.log, /LGTM|✅/);
+  assert.match(workflow, /OCR_PUBLIC_PUSH: \$\{\{ github\.event_name == 'push' && toJSON\(github\.event\.repository\.private\) == 'false' \}\}/);
+  assert.match(workflow, /code-review:\n    needs: provider\n    if: needs\.provider\.outputs\.ready == 'true'/);
+});
+
+test('partial credentials and unconfigured required reviews fail before starting a reviewer', async t => {
+  for (const inputs of [
+    {},
+    { publicPush: true, url: 'https://fixture.invalid/v1' },
+    { publicPush: true, token: 'owned-fixture-credential' },
+  ]) {
+    const result = await runProviderCheck(t, inputs);
+    assert.equal(result.status, 1);
+    assert.equal(result.output, '');
+    assert.match(result.log, /缺少必填 secret OCR_LLM_/);
+    if (inputs.url) assert.ok(!result.log.includes(inputs.url));
+    if (inputs.token) assert.ok(!result.log.includes(inputs.token));
+  }
+});
+
+test('configured credentials enable review for either repository visibility', async t => {
+  const url = 'https://fixture.invalid/v1', token = 'owned-fixture-credential';
+  for (const publicPush of [false, true]) {
+    const result = await runProviderCheck(t, { publicPush, url, token });
+    assert.equal(result.status, 0);
+    assert.equal(result.output, 'ready=true\n');
+    assert.equal(result.summary, '');
+    assert.ok(!result.log.includes(url));
+    assert.ok(!result.log.includes(token));
+  }
+});
 
 async function gitFixture(t,{format='sha1'}={}){
   const root=await mkdtemp(join(tmpdir(),'owned-ocr-range-')),repo=join(root,'repo'),bin=join(root,'bin');

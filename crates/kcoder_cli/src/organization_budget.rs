@@ -1,17 +1,25 @@
 //! Privileged numeric accounting bridge over the original State journal; no Engine or tools.
-use anyhow::{Context, Result, ensure};
-use kcoder_config::PrivateDirectory;
-use kcoder_state::integrations::core::budgets::*;
-use kcoder_types::integrations::core::{IntegrationNullable, IntegrationScope};
-use serde::Deserialize;
-use serde_json::{Value, json};
+use anyhow::Result;
 #[cfg(target_os = "linux")]
-use std::io::{Read, Write};
-use std::{ffi::OsStr, path::PathBuf};
+use {
+    anyhow::{Context, ensure},
+    kcoder_config::PrivateDirectory,
+    kcoder_state::integrations::core::budgets::*,
+    kcoder_types::integrations::core::{IntegrationNullable, IntegrationScope},
+    serde::Deserialize,
+    serde_json::{Value, json},
+    std::{
+        ffi::OsStr,
+        io::{Read, Write},
+        path::PathBuf,
+    },
+};
 
 pub const ENTRY: &str = "--internal-organization-budget-v1";
+#[cfg(target_os = "linux")]
 const MAX_FRAME: u64 = 128 * 1024;
 
+#[cfg(target_os = "linux")]
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct Envelope {
@@ -24,6 +32,7 @@ struct Envelope {
     policies: Vec<Policy>,
     action: Action,
 }
+#[cfg(target_os = "linux")]
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct Policy {
@@ -33,6 +42,7 @@ struct Policy {
     limits: BudgetLimits,
     currency: Option<String>,
 }
+#[cfg(target_os = "linux")]
 #[derive(Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 enum Action {
@@ -71,6 +81,7 @@ enum Action {
     },
 }
 
+#[cfg(target_os = "linux")]
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct Terminal {
@@ -78,6 +89,7 @@ struct Terminal {
     receipt_sha256: String,
     kind: BudgetTerminalKind,
 }
+#[cfg(target_os = "linux")]
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct Parent {
@@ -129,6 +141,7 @@ pub fn run() -> Result<()> {
     }
 }
 
+#[cfg(target_os = "linux")]
 fn execute(request: Envelope) -> Result<Value> {
     ensure!(
         request.version == 1 && request.policy_revision > 0 && request.root.is_absolute(),

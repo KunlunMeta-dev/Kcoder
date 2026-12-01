@@ -7,10 +7,12 @@ use super::{
 use anyhow::{Context, Result, ensure};
 use kcoder_config::{PrivateDirectory, integrations::remotes::RemoteIntegrationSettings};
 use kcoder_engine::{QueryEngine, native_model_requests::*};
+pub(super) use kcoder_native_model_admission::remote_receiver::bound;
+#[cfg(target_os = "linux")]
+pub(super) use kcoder_native_model_admission::remote_receiver::current_policy_set;
 use kcoder_native_model_admission::remote_receiver::{
     ReceiverLedger, ReceiverModelLease, classify, settle_not_started,
 };
-pub(super) use kcoder_native_model_admission::remote_receiver::{bound, current_policy_set};
 use kcoder_state::{
     AppStateLifecycleIdentity,
     integrations::core::{budgets::*, remote_delegations::NativeRemoteAcceptedReceiver},

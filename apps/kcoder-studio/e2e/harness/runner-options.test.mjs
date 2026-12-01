@@ -40,16 +40,27 @@ test('background peer reply and conversation use the owned Gateway integration s
   }
 });
 
-test("cached-session preview is explicitly selectable as manual-live and receives only its review inputs", async () => {
-  const suite = "suites/mobile/mobile-cached-session-preview.e2e.mjs";
+test("frozen Native stdio suites require explicit selection and receive only their own inputs", async () => {
   const { registeredSuites, manualLiveSuites, modelIndependentSuites, smokeSuites } = await import("../suite-registry.mjs");
-  assert.deepEqual(selectSuites(registeredSuites, ["--suite", "mobile-cached-session-preview"]), [suite]);
-  assert.ok(manualLiveSuites.includes(suite));
-  assert.equal(modelIndependentSuites.includes(suite), false);
-  assert.equal(smokeSuites.includes(suite), false);
-  const inputs = ["KCODER_E2E_CACHE_FIXTURE_RUN_ROOT", "KCODER_CACHE_FIXTURE_ORIGIN", "KCODER_CACHE_FIXTURE_PREFIX"];
-  for (const input of inputs) assert.ok(suiteEnvironmentNames(suite).includes(input));
-  assert.ok(inputs.every(input => !suiteEnvironmentNames("../integration/mobile/mobile-web-smoke.integration.mjs").includes(input)));
+  const { prepareSuiteArtifacts } = await import("../run-all.mjs");
+  const stdioSuites = [
+    ["attachment-cleanup-stdio", "KCODER_E2E_ATTACHMENT_CLEANUP"],
+    ["workspace-operation-receipts-stdio", "KCODER_E2E_WORKSPACE_OPERATION_RECEIPTS"],
+  ];
+  for (const [selector, prefix] of stdioSuites) {
+    const suite = `suites/gateway/${selector}.e2e.mjs`;
+    assert.deepEqual(selectSuites(registeredSuites, ["--suite", selector]), [suite]);
+    assert.ok(manualLiveSuites.includes(suite));
+    assert.equal(modelIndependentSuites.includes(suite), false);
+    assert.equal(smokeSuites.includes(suite), false);
+    for (const input of [`${prefix}_BIN`, `${prefix}_SHA256`]) {
+      assert.ok(suiteEnvironmentNames(suite).includes(input));
+      assert.equal(suiteEnvironmentNames("suites/gateway/auth.e2e.mjs").includes(input), false);
+    }
+    await prepareSuiteArtifacts([suite], {
+      run: async () => assert.fail("A frozen Native test must use the supplied binary"),
+    });
+  }
 });
 
 test('real-model peer reply requires explicit model consent', async () => {

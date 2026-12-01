@@ -32,7 +32,6 @@ const zIndexGuardedFiles = [
   'components/chat/composer/ComposerTextarea.tsx',
   'components/layout/DesktopWorkbenchLayout.tsx',
   'components/layout/DesktopWorkbenchMain.tsx',
-  'components/layout/MobileDrawer.tsx',
   'pages/PluginManagementPage.tsx',
   'pages/PluginsPage.tsx',
 ]

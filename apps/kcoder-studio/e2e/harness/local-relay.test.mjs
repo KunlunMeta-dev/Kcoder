@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createHmac, randomBytes } from 'node:crypto';
+import { randomBytes } from 'node:crypto';
 import { createServer } from 'node:http';
 import { lstat } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -87,11 +87,8 @@ test('local Relay registers one owned Gateway, routes loopback HTTP/WS without T
     assert.deepEqual(await entry.json(), { path: '/mobile-entry' });
     const mountRequest = gatewayFixture.requests.at(-1);
     assert.equal(mountRequest.path, '/mobile-entry');
-    assert.equal(mountRequest.mount, `/g/${mounted.gatewayId}`);
-    const expectedProof = createHmac('sha256', pairingToken)
-      .update(JSON.stringify(['kcoder-mobile-mount-v1', new URL(mounted.origin).host, `/g/${mounted.gatewayId}`]))
-      .digest('hex');
-    assert.equal(mountRequest.proof === expectedProof, true, 'Relay must sign the selected Gateway mount for this exact host');
+    assert.equal(mountRequest.mount, null);
+    assert.equal(mountRequest.proof, null);
 
     assert.equal(await exchangeWebSocket(`${localRelay.origin.replace(/^http:/, 'ws:')}/g/${mounted.gatewayId}/fixture-ws`, 'probe', mounted.transportHeaders), 'fixture:probe');
     const diagnostics = localRelay.diagnostics();

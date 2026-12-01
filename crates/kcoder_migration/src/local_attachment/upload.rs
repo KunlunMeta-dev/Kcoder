@@ -192,14 +192,14 @@ impl HistoryLocalAttachmentUploads {
             &selection_identity,
             &selection_identity,
         )?;
-        Ok(SelectedLocalFile::reopen_staged_upload_at(
+        SelectedLocalFile::reopen_staged_upload_at(
             source,
             &self.root,
             &op.directory,
             payload,
             manifest.bytes,
             &manifest.sha256,
-        )?)
+        )
     }
     fn operation_inner(&self, operation_id: &str, write: bool) -> Result<Operation<'_>> {
         self.verify()?;

@@ -114,14 +114,19 @@ test('optional native metadata accepts parsed null without bypassing cancellatio
   assert.equal(Object.hasOwn(result, 'relayPublicUrl'), false);
 });
 
-test('registry real-model suites outside the model folder require both explicit consents', () => {
-  const suite = 'suites/mobile/mobile-qa-real-provider-history.e2e.mjs';
-  assert.throws(() => selectSuites([suite], ['--suite', suite], {}), /consent/);
-  assert.throws(() => selectSuites([suite], ['--real-model'], {}), /both explicit consents/);
-  assert.deepEqual(selectSuites([suite], [], {}), []);
-  assert.deepEqual(selectSuites([suite], ['--suite', suite, '--real-model'], { KCODER_E2E_REAL_MODEL: '1' }), [suite]);
-  const names = suiteEnvironmentNames(suite, {});
-  for (const name of ['KCODER_E2E_MODEL_PROFILE', 'KCODER_CONFIG_DIR', 'KCODER_E2E_REAL_MODEL_PREREQUISITE_ONLY']) assert.ok(names.includes(name));
+test('every registered real-model suite requires both explicit consents', async () => {
+  const { realModelSuites } = await import('../suite-registry.mjs');
+  assert.ok(realModelSuites.length > 0);
+  for (const suite of realModelSuites) {
+    assert.throws(() => selectSuites([suite], ['--suite', suite], {}), /consent/);
+    assert.throws(() => selectSuites([suite], ['--real-model'], {}), /both explicit consents/);
+    assert.deepEqual(selectSuites([suite], [], {}), []);
+    assert.deepEqual(selectSuites([suite], ['--suite', suite, '--real-model'], { KCODER_E2E_REAL_MODEL: '1' }), [suite]);
+    const names = suiteEnvironmentNames(suite, {});
+    for (const name of ['KCODER_E2E_MODEL_PROFILE', 'KCODER_CONFIG_DIR', 'KCODER_E2E_REAL_MODEL_PREREQUISITE_ONLY']) {
+      assert.ok(names.includes(name), `${suite} must receive ${name}`);
+    }
+  }
 });
 
 test('Office prices are forwarded only to their registered cost-bounded suite', () => {

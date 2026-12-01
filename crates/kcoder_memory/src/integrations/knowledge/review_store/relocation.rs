@@ -74,9 +74,7 @@ impl MemoryReviewStore {
         );
         if current != expected {
             assert_operation(
-                coordinator
-                    .as_deref_mut()
-                    .context("MEMORY_RELOCATION_READ_ONLY")?,
+                coordinator.context("MEMORY_RELOCATION_READ_ONLY")?,
                 published,
             )?;
             target.atomic_replace(

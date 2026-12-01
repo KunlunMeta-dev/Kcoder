@@ -108,11 +108,11 @@ pub(crate) fn place(
             == target.portable_regular_handle_identity(&header_anchor)?,
         "NATIVE_STORE_WRITER_TARGET_CHANGED"
     );
-    if let Some(coordinator) = coordinator {
-        if current != expected {
-            assert_operation(coordinator, published)?;
-            target.atomic_replace(OsStr::new(header), &expected)?;
-        }
+    if let Some(coordinator) = coordinator
+        && current != expected
+    {
+        assert_operation(coordinator, published)?;
+        target.atomic_replace(OsStr::new(header), &expected)?;
     }
     verify()?;
     ensure!(

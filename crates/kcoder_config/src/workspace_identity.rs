@@ -184,7 +184,7 @@ impl WorkspaceIdentity {
                 "WORKSPACE_IDENTITY_ADDRESS_CHANGED"
             );
         }
-        Ok(Self::from_record(profile, workspace_identity, record)?)
+        Self::from_record(profile, workspace_identity, record)
     }
 
     pub fn logical_seed(&self) -> &str {

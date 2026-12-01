@@ -70,6 +70,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
 export async function prepareSuiteArtifacts(requested, options = {}) {
   requested = requested.map(canonicalSuiteId);
   const environment = options.environment || process.env;
+  if (requested.length && requested.every(source =>
+    source === 'suites/gateway/attachment-cleanup-stdio.e2e.mjs' ||
+    source === 'suites/gateway/workspace-operation-receipts-stdio.e2e.mjs')) return;
   if (requested.length && requested.every(source => source === '../integration/gateway/windows-subagent-stream-rate.integration.mjs')) return;
   if (requested.length && requested.every(source => ['../integration/storage-installation-dialog.integration.mjs',
     '../integration/storage-account-paths.integration.mjs',

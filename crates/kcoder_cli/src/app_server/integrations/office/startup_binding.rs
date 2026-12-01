@@ -5,20 +5,24 @@ use super::{
         NativeOfficeLaunchAuthority, NativeOfficeRuntimeAuthority, OfficeNodeRuntimeMode,
     },
     native_host::NativeOfficeInstalledPaths,
-    native_host::NativeOfficeProviders,
-    turn_binding::install_office_for_accepted_turn,
 };
+#[cfg(target_os = "linux")]
+use super::{native_host::NativeOfficeProviders, turn_binding::install_office_for_accepted_turn};
 use crate::app_server::{
     integrations::core::NativeIntegrationContext,
     native_component_parent::NativeComponentParentAuthority,
 };
 use anyhow::{Context, Result, ensure};
 use base64::{Engine as _, engine::general_purpose::URL_SAFE_NO_PAD};
+#[cfg(any(target_os = "linux", test))]
 use kcoder_config::PrivateDirectory;
 use kcoder_engine::QueryEngine;
+#[cfg(target_os = "linux")]
 use kcoder_types::TurnAttemptIdentity;
+#[cfg(target_os = "linux")]
 use kcoder_types::diagnostic_cause::coded;
 use serde::{Deserialize, Serialize};
+#[cfg(target_os = "linux")]
 use sha2::{Digest, Sha256};
 use std::{
     path::PathBuf,
@@ -53,7 +57,7 @@ pub(crate) struct NativeOfficeStartupBinding {
     value: StartupValue,
     roots: NativeRoots,
     parent_workspace_digest: String,
-    #[cfg(test)]
+    #[cfg(all(test, target_os = "linux"))]
     original_launch: String,
     parent_owner: Option<Arc<dyn NativeComponentParentAuthority>>,
     scope_source: Option<Weak<dyn NativeOfficeOriginalScopeSource>>,
@@ -93,7 +97,7 @@ impl NativeOfficeStartupBinding {
             value,
             roots,
             parent_workspace_digest: digest.into(),
-            #[cfg(test)]
+            #[cfg(all(test, target_os = "linux"))]
             original_launch: raw.into(),
             parent_owner: None,
             scope_source: None,
@@ -169,6 +173,7 @@ impl NativeOfficeStartupBinding {
         Ok(installed)
     }
     /// The root turn loop calls this on a clone only after durable Accepted.
+    #[cfg(target_os = "linux")]
     pub(crate) async fn install_accepted_turn(
         &self,
         context: &NativeIntegrationContext,

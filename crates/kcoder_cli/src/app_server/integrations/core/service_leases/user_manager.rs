@@ -423,16 +423,6 @@ pub(super) fn request_control(
         .context("NATIVE_CODE_SERVICE_START_UNCONFIRMED")
 }
 #[cfg(not(target_os = "linux"))]
-pub(super) fn request_control(
-    _profile: &std::path::Path,
-    _workspace: &std::path::Path,
-    _id: &str,
-    _action: &str,
-    _budget: std::time::Duration,
-) -> Result<serde_json::Value> {
-    anyhow::bail!("SERVICE_NATIVE_PLATFORM_UNSUPPORTED")
-}
-#[cfg(not(target_os = "linux"))]
 pub(super) fn request_start(
     _profile: &std::path::Path,
     _workspace: &std::path::Path,

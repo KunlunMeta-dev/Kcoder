@@ -23,15 +23,15 @@ impl WorkspaceIdentity {
             owner,
         )?;
         let index = read_index(target_profile)?;
-        if let Some(index) = &index {
-            if source_profile.directory_identity()? != target_profile.directory_identity()? {
-                ensure!(
-                    index.value.value.operation_id == owner.operation_id()
-                        && index.value.value.source_profile_identity
-                            == source_profile.directory_identity()?,
-                    "WORKSPACE_IDENTITY_RELOCATION_CONFLICT"
-                );
-            }
+        if let Some(index) = &index
+            && source_profile.directory_identity()? != target_profile.directory_identity()?
+        {
+            ensure!(
+                index.value.value.operation_id == owner.operation_id()
+                    && index.value.value.source_profile_identity
+                        == source_profile.directory_identity()?,
+                "WORKSPACE_IDENTITY_RELOCATION_CONFLICT"
+            );
         }
         let source_profile_identity = source_profile.directory_identity()?;
         let mut next = index.as_ref().map_or_else(
@@ -341,13 +341,13 @@ fn source_record(
     operation_id: &str,
 ) -> Result<Option<HeldDocument<Record>>> {
     let index = read_index(profile)?;
-    if let Some(index) = &index {
-        if let Some(current) = index.value.value.moved.get(source) {
-            ensure!(
-                current == target && index.value.value.operation_id == operation_id,
-                "WORKSPACE_IDENTITY_RELOCATION_CONFLICT"
-            );
-        }
+    if let Some(index) = &index
+        && let Some(current) = index.value.value.moved.get(source)
+    {
+        ensure!(
+            current == target && index.value.value.operation_id == operation_id,
+            "WORKSPACE_IDENTITY_RELOCATION_CONFLICT"
+        );
     }
     let record = read_record(profile, source)?;
     ensure!(

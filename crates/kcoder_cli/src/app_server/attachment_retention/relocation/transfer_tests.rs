@@ -76,7 +76,8 @@ fn real_capture_and_accepted_reopen_survive_three_relocations_with_actual_roots(
         let source = source_bundle.join("account");
         let original_artifacts = source_bundle.join("artifacts");
         let snapshot =
-            relocation::relocation_snapshot(&source, &[original_artifacts.clone()]).unwrap();
+            relocation::relocation_snapshot(&source, std::slice::from_ref(&original_artifacts))
+                .unwrap();
         let destination = destinations.path().join(format!("round-{round}/published"));
         PrivateDirectory::open_or_create(destination.parent().unwrap()).unwrap();
         let operation = format!("cold-capture-{round}");
@@ -347,7 +348,7 @@ fn accepted_tuple_survives_copy_reopen_and_original_transfer_completion() {
     let source = temp.path().join("account");
     let artifacts = temp.path().join("artifacts");
     assert!(
-        relocation::relocation_snapshot(&source, &[artifacts.clone()]).is_err(),
+        relocation::relocation_snapshot(&source, std::slice::from_ref(&artifacts)).is_err(),
         "live owner blocks relocation"
     );
     drop(lease);
@@ -355,7 +356,8 @@ fn accepted_tuple_survives_copy_reopen_and_original_transfer_completion() {
         relocation::relocation_snapshot(&source, &[]).is_err(),
         "an omitted materialization parent cannot be silently dropped"
     );
-    let snapshot = relocation::relocation_snapshot(&source, &[artifacts.clone()]).unwrap();
+    let snapshot =
+        relocation::relocation_snapshot(&source, std::slice::from_ref(&artifacts)).unwrap();
     let destination_owner = tempfile::tempdir().unwrap();
     let destination = destination_owner.path().join("published");
     let (_coordinator, published) = publish(temp.path(), &destination, "accepted-operation");

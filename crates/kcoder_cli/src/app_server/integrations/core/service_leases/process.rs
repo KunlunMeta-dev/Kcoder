@@ -2,6 +2,7 @@
 use super::image::NativeServiceImage;
 use super::*;
 use anyhow::{Context, ensure};
+#[cfg(target_os = "linux")]
 use kcoder_config::VerifiedPrivateLease;
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 use kcoder_native_scope::service_identity::verify_current_unix_account;
@@ -24,11 +25,23 @@ pub struct NativeServiceProcess {
     _lease: NativeProcessLease,
 }
 enum NativeProcessLease {
-    Service { _owner: VerifiedPrivateLease },
+    #[cfg(target_os = "linux")]
+    Service {
+        _owner: VerifiedPrivateLease,
+    },
     // This same open-file description is also held by the real scope owner
     // until its complete Core/SDK tree has exited. Dropping a duplicate must
     // not explicitly unlock the original owner's portable lease.
     Infrastructure(std::fs::File),
+}
+impl NativeProcessLease {
+    fn infrastructure(&self) -> Result<&std::fs::File> {
+        match self {
+            Self::Infrastructure(file) => Ok(file),
+            #[cfg(target_os = "linux")]
+            Self::Service { .. } => anyhow::bail!("CHANNEL_HOST_ORIGINAL_DESCRIPTOR_REQUIRED"),
+        }
+    }
 }
 #[cfg(windows)]
 struct WindowsOwner {
@@ -223,10 +236,7 @@ impl NativeServiceProcess {
     #[cfg(unix)]
     pub fn duplicate_scope_host_fence(&self) -> Result<std::fs::File> {
         self.verify()?;
-        let NativeProcessLease::Infrastructure(file) = &self._lease else {
-            anyhow::bail!("CHANNEL_HOST_ORIGINAL_DESCRIPTOR_REQUIRED")
-        };
-        Ok(file.try_clone()?)
+        Ok(self._lease.infrastructure()?.try_clone()?)
     }
     #[cfg(windows)]
     pub fn verify_original_ui_peer(
@@ -262,9 +272,7 @@ impl NativeServiceProcess {
         spec: &kcoder_native_receipts::service_host_launch::OriginalScopeHostLaunch,
     ) -> Result<()> {
         self.verify()?;
-        let NativeProcessLease::Infrastructure(file) = &self._lease else {
-            anyhow::bail!("CHANNEL_HOST_ORIGINAL_DESCRIPTOR_REQUIRED")
-        };
+        let file = self._lease.infrastructure()?;
         #[cfg(unix)]
         fs2::FileExt::try_lock_exclusive(file)
             .context("CHANNEL_HOST_ORIGINAL_EXCLUSIVE_FENCE_REQUIRED")?;

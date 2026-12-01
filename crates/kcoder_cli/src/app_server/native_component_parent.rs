@@ -32,10 +32,7 @@ impl NativeComponentParentAuthority for RetentionComponentParent {
 #[cfg(windows)]
 mod windows;
 #[cfg(windows)]
-pub(super) use windows::{WindowsComponentParent, process_sid, windows_roots};
-
-#[cfg(windows)]
-pub(super) use windows::capture_current_service_parent;
+pub(super) use windows::{WindowsComponentParent, windows_roots};
 
 #[cfg(target_os = "macos")]
 mod macos;

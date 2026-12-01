@@ -4,7 +4,6 @@ pub(crate) mod scope_host;
 use kcoder_native_scope::service_identity::image;
 use kcoder_native_service_runtime::configuration;
 pub(crate) mod native_code;
-use kcoder_native_service_runtime::process;
 mod user_manager;
 use super::NativeIntegrationContext;
 use anyhow::Result;
@@ -14,10 +13,6 @@ use kcoder_native_journal::service_leases::now;
 pub(crate) use kcoder_native_scope::service_identity::user_peer;
 #[cfg(windows)]
 use kcoder_native_scope::service_identity::windows_account;
-#[cfg(windows)]
-use kcoder_native_scope::service_identity::windows_image;
-#[cfg(windows)]
-pub(crate) use kcoder_native_scope::service_identity::windows_pipe;
 use kcoder_types::integrations::core::*;
 
 /// Capability negotiation observes the actual target account, never a SID/UID

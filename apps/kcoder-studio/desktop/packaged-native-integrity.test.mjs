@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 import { mkdtemp, mkdir, writeFile, realpath, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve, dirname } from 'node:path';
+import { finished } from 'node:stream/promises';
 import test from 'node:test';
 import { verifyPackagedNativeBundles } from './release-artifact-hook.mjs';
 
@@ -20,7 +21,8 @@ async function fixture(t){
   await writeFile(resolve(component,'channel-resource-manifest.json'),manifest);
   await writeFile(resolve(source,'package.json'),JSON.stringify({nativeConnectivityResources:{schemaVersion:1,resourceDirectory:'kcoder-channel-host',manifestSha256:sha(manifest),nodeMinimumMajor:22}}));
   const host=createRequire(new URL('../package.json',import.meta.url)),builder=createRequire(host.resolve('electron-builder')),lib=createRequire(builder.resolve('app-builder-lib'));
-  await lib('@electron/asar').createPackage(source,resolve(root,'app.asar'));
+  const archive = await lib('@electron/asar').createPackage(source,resolve(root,'app.asar'));
+  await finished(archive, { cleanup: true });
   return {root,component};
 }
 test('actual copied payload is checked against actual ASAR component pin before installer creation',async t=>{

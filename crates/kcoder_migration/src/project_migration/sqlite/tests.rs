@@ -134,7 +134,9 @@ impl Drop for OwnedActor {
 }
 fn secure_owned_source_files(root: &Path) {
     // Only fixtures we created: do not relax or repair a real source's ACL.
-    for entry in std::fs::read_dir(root.join("source")).unwrap() {}
+    std::fs::read_dir(root.join("source"))
+        .unwrap()
+        .for_each(drop);
 }
 fn source(root: &Path) -> PrivateDirectory {
     PrivateDirectory::open_or_create(&root.join("source")).unwrap()

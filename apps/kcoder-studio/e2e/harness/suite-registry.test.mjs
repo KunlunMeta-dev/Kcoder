@@ -181,7 +181,7 @@ test("自动矩阵不得混入 manual-live 或真实模型 suite", async () => {
   assert.ok(smokeSuites.every(suite => modelIndependentSuites.includes(suite)));
   assert.equal(modelIndependentSuites.some(suite => manualLiveSuites.includes(suite)), false);
   assert.equal(modelIndependentSuites.some(suite => realModelSuites.includes(suite)), false);
-  assert.ok(modelIndependentSuites.includes("suites/gateway/project-knowledge-publication.e2e.mjs"),
+  assert.ok(modelIndependentSuites.includes("../integration/gateway/project-knowledge-publication.integration.mjs"),
     "the real Native project knowledge flow uses a deterministic local provider, never paid-model consent");
 
 

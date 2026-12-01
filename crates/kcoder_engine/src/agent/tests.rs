@@ -1511,8 +1511,7 @@ fn orchestrate_fingerprint_covers_profile_and_context_policy() {
     assert_ne!(fingerprint(&first, 2), fingerprint(&first, 3));
 }
 
-/// `artifact_validation` 生产子模块的测试（由根片段拥有；
-/// `pub(super)` 项经 `super::artifact_validation` 访问）。
+/// Tests for the sibling artifact-validation module.
 mod artifact_validation_tests {
     use super::super::artifact_validation::*;
     use super::*;

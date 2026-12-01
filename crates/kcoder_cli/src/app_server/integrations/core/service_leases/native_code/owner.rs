@@ -1,9 +1,9 @@
 //! A dedicated real account process reopens the original code source and signed lease.
 use super::diagnostics::{self, Stage};
 use super::*;
-use crate::app_server::integrations::core::service_leases::process::NativeServiceProcess;
 use crate::app_server::integrations::core::{NativeOperations, NativePolicyService};
 use anyhow::{Context, ensure};
+use kcoder_native_service_runtime::process::NativeServiceProcess;
 use kcoder_permissions::integrations::core::NativeCodeServicePermit;
 use std::{path::Path, sync::Arc};
 use tokio_util::sync::CancellationToken;

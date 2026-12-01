@@ -12,6 +12,7 @@ pub(crate) mod rpc;
 mod runtime_port;
 pub(crate) mod settings;
 pub(crate) mod startup_binding;
+#[cfg(any(target_os = "linux", test))]
 pub(crate) mod turn_binding;
 use kcoder_app_protocol::integrations::office::OfficeMethod;
 use kcoder_engine::integrations::office::OfficeService;

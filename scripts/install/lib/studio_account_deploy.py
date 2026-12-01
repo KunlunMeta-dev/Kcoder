@@ -112,8 +112,11 @@ def prepare(prefix, source_root):
     for name in ["studio-account.py", "studio-account-entry.py"]:
         write_root_file(prefix / "bin" / name, (source_root / "installers" / name).read_bytes())
     trusted_directory(prefix / "oidc")
-    for name in ["requirements.in", "requirements.lock", "dependencies.json", "README.md"]:
+    for name in ["requirements.in", "requirements.lock", "dependencies.json"]:
         write_root_file(prefix / "oidc" / name, (source_root / "oidc" / name).read_bytes())
+    guide = source_root / "oidc" / "README.md"
+    if guide.is_file():
+        write_root_file(prefix / "oidc" / guide.name, guide.read_bytes())
     return {"prepared": str(prefix), "administratorCommand": shlex.join(["/usr/bin/python3", "-I", str(prefix / "bin/studio-account.py")])}
 
 

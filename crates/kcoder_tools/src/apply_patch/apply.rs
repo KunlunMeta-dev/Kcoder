@@ -3,13 +3,9 @@ use super::seek::seek_sequence;
 
 /// Apply ordered chunks to LF-normalized file content. Chunks must be written
 /// top-to-bottom (the search cursor only moves forward). Trailing-newline
-/// structure is preserved exactly (修订 D3)：split 后只剥掉**一个**由末尾换行
-/// 产生的空元素（diff 行数约定，同 codex `file_update.rs`），应用 chunk 后按
-/// 原文件「是否有尾换行」还原——尾部空行是内容不是归一化对象；无尾换行的
-/// 文件保持无尾换行（与 `edit` 工具的精确保留语义一致）。
+/// structure is preserved, including blank lines and the absence of a final newline.
 pub(crate) fn apply_chunks(content: &str, chunks: &[Chunk]) -> Result<String, String> {
-    // 修订 D3：不能用 trim_end_matches('\n')——它会剥掉全部尾换行，
-    // 静默吞掉文件末尾的空行（"a\n\n\n" → "a\n"）。
+    // Remove only the split sentinel. Other trailing empty lines are file content.
     let mut lines: Vec<String> = content.split('\n').map(|line| line.to_string()).collect();
     let had_trailing_newline = lines.last().is_some_and(String::is_empty);
     if had_trailing_newline {
@@ -131,7 +127,7 @@ mod tests {
 
     #[test]
     fn trailing_blank_lines_and_missing_final_newline_survive() {
-        // 修订 D3：尾部空行是内容；无尾换行保持无尾换行（与 edit 一致）。
+        // Preserve both trailing blank lines and the absence of a final newline.
         assert_eq!(apply_chunks("a\n\n", &[]).unwrap(), "a\n\n");
         assert_eq!(apply_chunks("a\n\n\n", &[]).unwrap(), "a\n\n\n");
         assert_eq!(

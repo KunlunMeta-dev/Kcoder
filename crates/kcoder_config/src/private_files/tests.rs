@@ -836,7 +836,8 @@ fn failed_replace_removes_its_unique_temporary_file() {
 fn unix_temporary_guard_removes_create_failures_without_replacing_target() {
     use std::os::unix::fs::symlink;
 
-    for point in [UnixFailurePoint::AfterTemporaryCreate] {
+    {
+        let point = UnixFailurePoint::AfterTemporaryCreate;
         let root = tempfile::tempdir().unwrap();
         let directory = root.path().join("artifacts");
         ensure_private_artifact_directory(&directory).unwrap();

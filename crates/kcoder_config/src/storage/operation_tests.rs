@@ -178,7 +178,7 @@ fn nonempty_cache_target_is_rejected_without_touching_source_or_selection() {
     );
     assert_eq!(fs::read(&marker).unwrap(), b"user data");
     assert_eq!(
-        fs::read(&storage_location_file(owned.path())).unwrap(),
+        fs::read(storage_location_file(owned.path())).unwrap(),
         fixture.record_bytes
     );
     assert_eq!(
@@ -216,7 +216,7 @@ fn active_writer_blocks_stopped_phase_without_committing_or_creating_cache_conte
     assert_eq!(receipt.phase, Phase::Stopping);
     assert_eq!(receipt.disposition, Disposition::Deferred);
     assert_eq!(
-        fs::read(&storage_location_file(owned.path())).unwrap(),
+        fs::read(storage_location_file(owned.path())).unwrap(),
         fixture.record_bytes
     );
     assert_eq!(
@@ -389,7 +389,7 @@ fn wait_for_stopped_requires_writer_exclusivity_and_reuses_the_operation_id() {
     assert_eq!(waiting.phase, Phase::Stopping);
     assert_eq!(waiting.disposition, Disposition::Active);
     assert_eq!(
-        fs::read(&storage_location_file(owned.path())).unwrap(),
+        fs::read(storage_location_file(owned.path())).unwrap(),
         fixture.record_bytes
     );
     assert_eq!(
@@ -411,7 +411,7 @@ fn wait_for_stopped_requires_writer_exclusivity_and_reuses_the_operation_id() {
     assert_eq!(stopped.phase, Phase::Stopped);
     assert_eq!(stopped.disposition, Disposition::Active);
     assert_eq!(
-        fs::read(&storage_location_file(owned.path())).unwrap(),
+        fs::read(storage_location_file(owned.path())).unwrap(),
         fixture.record_bytes
     );
     assert!(!fixture.selected_cache.join("rebuildable.bin").exists());
@@ -475,7 +475,7 @@ fn replacing_frozen_target_ancestor_defers_the_same_operation_before_commit() {
         original_identity
     );
     assert_eq!(
-        fs::read(&storage_location_file(owned.path())).unwrap(),
+        fs::read(storage_location_file(owned.path())).unwrap(),
         fixture.record_bytes
     );
     assert_eq!(
@@ -504,7 +504,7 @@ fn stale_location_revision_rejects_the_frozen_plan_without_creating_an_operation
     );
     drop(coordinator);
     assert_eq!(
-        fs::read(&storage_location_file(owned.path())).unwrap(),
+        fs::read(storage_location_file(owned.path())).unwrap(),
         changed_bytes
     );
     assert!(read_storage_migration(owned.path()).unwrap().is_none());

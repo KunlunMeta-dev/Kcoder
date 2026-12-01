@@ -928,7 +928,7 @@ test('removing a same-origin mobile profile preserves the authenticated web host
   assert.equal((await fetch(base, { headers: { cookie: hostCookie } })).status, 200)
 })
 
-test('public Studio has no collection or mobile client endpoints', async t => {
+test('public Studio returns 404 for collection and Mobile Web endpoints', async t => {
   const port = await unusedPort()
   const token = 'owned-public-distribution-token'
   const child = launch({ KCODER_STUDIO_HOST: '127.0.0.1', KCODER_STUDIO_PORT: String(port), KCODER_STUDIO_AUTH_TOKEN: token, KCODER_STUDIO_MOCK: '1' })

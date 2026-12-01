@@ -6,7 +6,7 @@ use std::{
     fs::File,
     io::{Seek, SeekFrom, Write},
     mem::zeroed,
-    os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle},
+    os::windows::io::{AsRawHandle, FromRawHandle},
     ptr::null_mut,
 };
 use windows_sys::Win32::{
@@ -15,9 +15,9 @@ use windows_sys::Win32::{
         HANDLE_FLAG_INHERIT, SetHandleInformation,
     },
     Storage::FileSystem::{
-        BY_HANDLE_FILE_INFORMATION, FILE_ALL_ACCESS, FILE_ATTRIBUTE_REPARSE_POINT, FILE_ID_INFO,
-        FILE_TYPE_DISK, FILE_WRITE_DATA, FileIdInfo, GetFileInformationByHandle,
-        GetFileInformationByHandleEx, GetFileType,
+        BY_HANDLE_FILE_INFORMATION, FILE_ATTRIBUTE_REPARSE_POINT, FILE_ID_INFO, FILE_TYPE_DISK,
+        FILE_WRITE_DATA, FileIdInfo, GetFileInformationByHandle, GetFileInformationByHandleEx,
+        GetFileType,
     },
     System::LibraryLoader::{GetModuleHandleW, GetProcAddress},
     System::Threading::GetCurrentProcess,

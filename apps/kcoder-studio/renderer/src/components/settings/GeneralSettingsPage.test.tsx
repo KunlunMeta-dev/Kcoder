@@ -191,14 +191,7 @@ describe('GeneralSettingsPage', () => {
     })
   })
 
-  test('saves the processing-window preference locally and restores it when settings reopen', async () => {
-    const view = render(<GeneralSettingsPage />)
-    const toggle = await screen.findByTestId('general-processing-window-toggle')
-    await waitFor(() => expect(toggle).toBeEnabled())
-    expect(toggle).toHaveAttribute('aria-checked', 'false')
-    await userEvent.click(toggle)
-    expect(toggle).toHaveAttribute('aria-checked', 'true')
-    view.unmount()
+  test('defaults to three levels and persists choosing two levels', async () => {
     render(<GeneralSettingsPage />)
     const two = screen.getByTestId('general-process-display-two-level-v1')
     const three = screen.getByTestId('general-process-display-three-level-v1')

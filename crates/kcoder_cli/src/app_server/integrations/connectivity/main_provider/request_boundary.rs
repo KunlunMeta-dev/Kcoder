@@ -1,6 +1,6 @@
 //! One reverse request's identity and configuration boundary.
 //!
-//! Security argument (see also docs/development.md, 校验生命周期与性能边界):
+//! Security argument (see the verification lifecycle section of docs/development.md):
 //!
 //! * `open` performs the request's single full identity verification
 //!   (`NativeConnectivityParent::verify`: organization/personal launch check,

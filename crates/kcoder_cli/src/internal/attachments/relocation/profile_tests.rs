@@ -108,7 +108,7 @@ fn profile_attachments_preserve_the_original_real_historical_undo_seal() {
     .receipt
     .unwrap();
     let owners = service
-        .retained_owner_leases(&scope, &[reference.owner_id.clone()])
+        .retained_owner_leases(&scope, std::slice::from_ref(&reference.owner_id))
         .unwrap();
     service
         .prepare_retained_transfer(

@@ -63,7 +63,7 @@ fn configuration(
 }
 
 impl InteractivePeerRuntime {
-    #[cfg(test)]
+    #[cfg(all(test, target_os = "linux"))]
     pub(crate) fn capture(
         engine: &mut QueryEngine,
         paths: kcoder_config::ConfigPaths,

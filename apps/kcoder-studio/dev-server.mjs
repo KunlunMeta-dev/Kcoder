@@ -983,7 +983,12 @@ const server = createServer(async (request, response) => {
     const publicRequest = Boolean(requestPublicPrefix(request));
     if (await handleGatewayHealth(request, response, pathname)) return;
     if (await serveGatewayIcon(request, response, pathname)) return;
-    if (!authRequired && request.headers.origin &&
+    if (pathname === '/mobile' || pathname.startsWith('/mobile/') ||
+        pathname === '/mobile-entry' || pathname.startsWith('/mobile-entry/')) {
+      jsonResponse(response, 404, { error: 'Mobile Web is unavailable' });
+      return;
+    }
+    if ((!authRequired || pathname.startsWith('/api/mobile/')) && request.headers.origin &&
         !isAllowedOrigin(request.headers.origin, request.headers.host)) {
       jsonResponse(response, 403, { error: "Origin is not allowed" });
       return;

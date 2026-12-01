@@ -191,8 +191,10 @@ impl LocalAttachmentStorageRelocation {
         binding.verify_profile_path(&source_profile_path)?;
         let mut entries = Vec::new();
         let mut owners = Vec::new();
-        let mut total_bytes = 0u64;
-        let mut remaining = MAX_ENTRIES;
+        let mut budget = CaptureBudget {
+            remaining: MAX_ENTRIES,
+            total_bytes: 0,
+        };
         capture_profile_entry(
             &root,
             binding.record.as_ref().map(|record| &record.value),
@@ -223,8 +225,7 @@ impl LocalAttachmentStorageRelocation {
                 0,
                 binding.record.as_ref().map(|record| &record.value),
                 &mut entries,
-                &mut remaining,
-                &mut total_bytes,
+                &mut budget,
                 verify_contents,
             )?;
         }
@@ -620,14 +621,11 @@ impl LocalAttachmentRelocationBinding {
         if recorded == actual {
             return Ok(true);
         }
-        if let Some(record) = &self.record {
-            if let Some(binding) = record.value.entries.iter().find(|entry| entry.path == path) {
-                return Ok(binding.target_portable_identity.as_ref() == Some(actual)
-                    && binding
-                        .recorded_portable_identities
-                        .iter()
-                        .any(|value| value == recorded));
-            }
+        if let Some(record) = &self.record
+            && let Some(binding) = record.value.entries.iter().find(|entry| entry.path == path)
+        {
+            return Ok(binding.target_portable_identity.as_ref() == Some(actual)
+                && binding.recorded_portable_identities.contains(recorded));
         }
         Ok(false)
     }
@@ -681,8 +679,10 @@ fn capture_target_entries(
     expected: &LocalAttachmentStorageRelocationSnapshot,
 ) -> Result<Vec<EntrySnapshot>> {
     let mut entries = Vec::new();
-    let mut total_bytes = 0;
-    let mut remaining = MAX_ENTRIES;
+    let mut budget = CaptureBudget {
+        remaining: MAX_ENTRIES,
+        total_bytes: 0,
+    };
     capture_profile_entry(target, None, &mut entries)?;
     for path in OWNER_PATHS {
         let source_has = expected.owners.iter().any(|owner| owner.path == path);
@@ -715,8 +715,7 @@ fn capture_target_entries(
             0,
             None,
             &mut entries,
-            &mut remaining,
-            &mut total_bytes,
+            &mut budget,
             true,
         )?;
     }
@@ -812,22 +811,26 @@ fn capture_directory_entry(
     Ok(())
 }
 
+struct CaptureBudget {
+    remaining: usize,
+    total_bytes: u64,
+}
+
 fn capture_directory(
     directory: &PrivateDirectory,
     prefix: &str,
     depth: usize,
     previous: Option<&RelocationRecord>,
     entries: &mut Vec<EntrySnapshot>,
-    remaining: &mut usize,
-    total_bytes: &mut u64,
+    budget: &mut CaptureBudget,
     verify_contents: bool,
 ) -> Result<()> {
     ensure!(
         depth <= MAX_DEPTH,
         "local_attachment_relocation_depth_limit"
     );
-    ensure!(*remaining > 0, "local_attachment_relocation_entry_limit");
-    *remaining -= 1;
+    ensure!(budget.remaining > 0, "local_attachment_relocation_entry_limit");
+    budget.remaining -= 1;
     let path = prefix.to_owned();
     let source_directory_identity = directory.directory_identity()?;
     let source_portable_identity = if path.is_empty() {
@@ -896,8 +899,7 @@ fn capture_directory(
                 depth + 1,
                 previous,
                 entries,
-                remaining,
-                total_bytes,
+                budget,
                 verify_contents,
             )?;
         } else if entry.metadata().is_file() {
@@ -909,11 +911,11 @@ fn capture_directory(
                 )?;
             let portable_identity = PortableLeaseIdentity::from_private_regular_handle(&file)?;
             let bytes = file.metadata()?.len();
-            *total_bytes = total_bytes
+            budget.total_bytes = budget.total_bytes
                 .checked_add(bytes)
                 .context("local_attachment_relocation_budget")?;
             ensure!(
-                *total_bytes <= MAX_TOTAL_BYTES,
+                budget.total_bytes <= MAX_TOTAL_BYTES,
                 "local_attachment_relocation_budget"
             );
             let mut digest = Sha256::new();
@@ -968,7 +970,7 @@ fn capture_directory(
                     && recorded_portable_identities.len() <= MAX_ALIASES,
                 "local_attachment_relocation_alias_limit"
             );
-            *remaining = remaining
+            budget.remaining = budget.remaining
                 .checked_sub(1)
                 .context("local_attachment_relocation_entry_limit")?;
             entries.push(EntrySnapshot {
@@ -1194,7 +1196,7 @@ fn validate_record_shape(record: &RelocationRecord) -> Result<()> {
                 entry.target_directory_identity.is_some()
                     && entry.target_file_identity.is_none()
                     && entry.target_staged_file_identity.is_none()
-                    && entry.target_portable_identity.is_some() == !entry.path.is_empty()
+                    && entry.target_portable_identity.is_some() != entry.path.is_empty()
                     && entry.bytes.is_none()
                     && entry.sha256.is_none(),
                 "local_attachment_relocation_record_invalid"

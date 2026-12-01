@@ -1,8 +1,8 @@
 //! Real existing parent/root capture; encoded data alone never authorizes Office.
 use super::*;
-use crate::app_server::{
-    integrations::core::NativeIntegrationContext, retention_context::RetentionLaunchConfiguration,
-};
+use crate::app_server::integrations::core::NativeIntegrationContext;
+#[cfg(target_os = "linux")]
+use crate::app_server::retention_context::RetentionLaunchConfiguration;
 #[cfg(target_os = "linux")]
 use kcoder_app_protocol::RetentionParentLaunchV1;
 use serde_json::json;

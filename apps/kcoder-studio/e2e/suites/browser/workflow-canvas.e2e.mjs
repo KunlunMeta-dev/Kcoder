@@ -34,6 +34,16 @@ await runE2E(import.meta.url, {
     env: { KCODER_CONFIG_DIR: context.pathInState('config') } });
   const browser = await startChromium(context);
   const page = await browser.newPage({ viewport: { width: 1560, height: 1000 } });
+  const openCanvas = async (view, canvasId = 'workflow-conversation-canvas') => {
+    const canvas = view.getByTestId(canvasId);
+    if (!await canvas.isVisible()) {
+      const trigger = view.getByTestId('composer-status-trigger-workflows');
+      await trigger.waitFor({ state: 'visible' });
+      if (await trigger.getAttribute('aria-expanded') !== 'true') await trigger.click();
+      await view.getByTestId('workflow-card-open').click();
+    }
+    await canvas.waitFor({ state: 'visible' });
+  };
   const restoredCanvasFits = async () => {
     await waitFor(async () => {
       const bounds = await page.getByTestId('workflow-canvas').boundingBox();
@@ -104,6 +114,7 @@ await runE2E(import.meta.url, {
     phase = 'generate-first-node';
     await page.getByTestId('send-message-button').click();
     await Promise.race([fixture.firstNode, new Promise((_, reject) => { const timeout = setTimeout(() => reject(new Error('No first-node protocol receipt')), 30000); timeout.unref(); })]);
+    await openCanvas(page);
     await page.getByTestId('workflow-node-A').waitFor({ state: 'visible', timeout: 10000 });
     await page.getByTestId('workflow-conversation-canvas').waitFor();
     await page.getByTestId('message-user').filter({hasText:'Build A, then B depending on A.'}).waitFor();
@@ -115,10 +126,12 @@ await runE2E(import.meta.url, {
     const peer = await browser.newPage({ viewport: { width: 1560, height: 1000 } });
     try {
       await peer.goto(originalTaskUrl);
+      await openCanvas(peer);
       await peer.getByTestId('workflow-node-A').waitFor({ timeout: 20000 });
       await page.goto(`${gateway.baseUrl}/workflows`);
       await page.waitForTimeout(4200);
       await page.goto(originalTaskUrl);
+      await openCanvas(page);
       await page.getByTestId('workflow-node-A').waitFor({ timeout: 20000 });
       assert.equal(new URL(page.url()).searchParams.get('taskId'), originalTaskId);
       assert.equal(fixture.observations.filter(item => item.kind === 'agent').length, 0);
@@ -144,7 +157,7 @@ await runE2E(import.meta.url, {
     }
     await page.getByTestId('message-assistant').filter({hasText:'WORKFLOW_GENERATION_DONE'}).waitFor({ timeout: 15000 });
     await page.reload();
-    await page.getByTestId('workflow-conversation-canvas').waitFor();
+    await openCanvas(page);
     await page.getByTestId('workflow-node-B').waitFor();
     await restoredCanvasFits();
     phase = 'preserve-node-edits-across-panels';
@@ -172,7 +185,7 @@ await runE2E(import.meta.url, {
     await page.getByTestId('appearance-mode-dark').click();
     assert.equal(await page.getByTestId('appearance-reduce-motion-toggle').count(), 0);
     await page.goto(generatedConversationUrl);
-    await page.getByTestId('workflow-conversation-canvas').waitFor();
+    await openCanvas(page);
     await page.getByTestId('workflow-node-B').waitFor();
     await restoredCanvasFits();
     await page.screenshot({path:context.pathInArtifacts('conversation-canvas-dark.png')});
@@ -186,6 +199,7 @@ await runE2E(import.meta.url, {
     await waitFor(async () => (await page.getByTestId('chat-message-input').innerText()).includes('definition_id'), 10000, 'saved reference prefilled');
     assert.equal(fixture.observations.filter(item => item.kind === 'agent').length, 0, 'opening a reusable workflow cannot execute it');
     await page.getByTestId('send-message-button').click();
+    await openCanvas(page, 'workflow-execution-canvas');
     await page.getByTestId('workflow-current-A').waitFor({timeout:15000});
     assert.equal(await page.getByTestId('workflow-node-A').getAttribute('aria-pressed'),'true');
     const spinner = page.getByTestId('workflow-running-spinner');
@@ -207,7 +221,7 @@ await runE2E(import.meta.url, {
     await page.getByTestId('pause-response-button').click();
     await waitFor(async()=>await page.getByTestId('workflow-node-B').getAttribute('data-run-status')==='cancelled',15000,'interrupted node persisted');
     await page.reload();
-    await page.getByTestId('workflow-execution-canvas').waitFor();
+    await openCanvas(page, 'workflow-execution-canvas');
     await waitFor(async()=>await page.getByTestId('workflow-node-B').getAttribute('data-run-status')==='cancelled',15000,'reload restores interrupted node');
     assert.equal(await page.getByTestId('workflow-node-A').getAttribute('data-run-status'),'completed');
     await page.getByTestId('chat-message-input').fill('Resume workflow '+JSON.stringify({resume:runId}));
@@ -239,16 +253,14 @@ await runE2E(import.meta.url, {
     await page.screenshot({path:context.pathInArtifacts('conversation-run-canvas.png')});
     phase = 'narrow-conversation-canvas';
     await page.setViewportSize({width:820,height:900});
+    await executionCanvas.getByTestId('workflow-canvas-close').click();
+    await executionCanvas.waitFor({state:'hidden'});
     await page.getByTestId('chat-message-input').click();
     await page.keyboard.insertText('Keep narrow draft.');
-    const narrowWorkflowStatusTrigger = page.getByTestId('composer-status-trigger-workflows');
-    await narrowWorkflowStatusTrigger.waitFor({ state: 'visible' });
-    if (await narrowWorkflowStatusTrigger.getAttribute('aria-expanded') !== 'true')
-      await narrowWorkflowStatusTrigger.click();
-    await page.getByTestId('workflow-card-open').click();
-    await executionCanvas.waitFor({state:'visible'});
+    await openCanvas(page, 'workflow-execution-canvas');
     await page.screenshot({path:context.pathInArtifacts('narrow-run-canvas.png')});
     await executionCanvas.getByTestId('workflow-canvas-close').click();
+    await executionCanvas.waitFor({state:'hidden'});
     await page.getByTestId('chat-message-input').waitFor({state:'visible'});
     await waitFor(()=>page.getByTestId('workflow-card-open').evaluate(element=>document.activeElement===element),5000,'canvas return focus');
     assert.ok((await page.getByTestId('chat-message-input').innerText()).includes('Keep narrow draft.'));

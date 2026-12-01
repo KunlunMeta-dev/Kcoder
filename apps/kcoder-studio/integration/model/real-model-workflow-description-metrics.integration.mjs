@@ -1,11 +1,9 @@
 import assert from 'node:assert/strict';
-import { execFile } from 'node:child_process';
 import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
-import { promisify } from 'node:util';
 import { prepareIsolatedRealModelConfig, realModelPreflight } from '../../e2e/harness/real-model.mjs';
-import { repoRoot, requireExecutable, runIntegration } from '../../e2e/harness/run-context.mjs';
-import { extractWorkflowDescription, contextInputUsage } from './workflow-description-source.mjs';
+import { requireExecutable, runIntegration } from '../../e2e/harness/run-context.mjs';
+import { contextInputUsage, historicalWorkflowDescriptionSource, readHistoricalWorkflowDescription } from './workflow-description-source.mjs';
 import { materializeWorkspace } from '../../e2e/harness/workspace-fixture.mjs';
 
 const code = 'const pattern = /\\d+/;\nreturn {label: "你好", matched: pattern.test(input.text), count: 3, enabled: true};';
@@ -21,13 +19,11 @@ const cases = [
 await runIntegration(import.meta.url, { testId: 'real-workflow-description-token-and-first-call-metrics', tier: 'manual-live',
   modelPolicy: 'real-model-required; 6 preregistered paired cases; <=12 upstream requests; <=1024 output tokens each; <=240s wall; zero retries; only predeclared authoring calls execute in per-sample owned libraries; no workflow nodes or other tools execute' }, async context => {
   const bodyStarted = Date.now(); const deadline = bodyStarted + 240_000;
+  const oldDescription = await readHistoricalWorkflowDescription();
   const model = await realModelPreflight(process.env.KCODER_E2E_MODEL_PROFILE || 'kunlunmeta');
   const isolated = await prepareIsolatedRealModelConfig(context, model);
   const workspace = await materializeWorkspace(context, 'minimal', { instanceId: 'description-metrics' });
   const binary = await requireExecutable(process.env.KCODER_E2E_WORKFLOW_DESCRIPTION_PROBE_BIN, 'bounded real provider probe');
-  const { stdout: source } = await promisify(execFile)('git', ['show', 'e6bc92645:crates/kcoder_tools/src/workflow_draft.rs'], { cwd: repoRoot, maxBuffer: 512 * 1024 });
-  const oldDescription = extractWorkflowDescription(source);
-  assert.equal([...oldDescription].length, 13831, 'historical source identity changed');
   const spec = await context.writeStateJson('description-spec.json', { oldDescription, cases });
   const base = JSON.parse(await readFile(isolated.settingsFile, 'utf8'));
   const selected = { ...model.providerConfig, max_output_tokens: 1024, output_headroom_tokens: 1024, reasoning_effort: null,
@@ -42,7 +38,7 @@ await runIntegration(import.meta.url, { testId: 'real-workflow-description-token
   let code; try { [code] = await once(child, 'exit'); } finally { clearTimeout(timer); }
   let report; try { report = JSON.parse(await readFile(output, 'utf8')); } catch { throw new Error('Provider probe produced no usage report; unmet prerequisite or first request failed'); }
   report.apiFormat = model.providerConfig.api_format;
-  report.oldSource = 'e6bc92645:crates/kcoder_tools/src/workflow_draft.rs::WorkflowDraftTool::description';
+  report.oldSource = historicalWorkflowDescriptionSource;
   report.samplePolicy = 'Six exact synthetic native-structured first calls, alternating pair order; fixed actual Engine-rendered current schema, actual configured host normalization/coercion, system, per-case user input, profile/model/parameters; actual authoring only in owned per-sample libraries; no nodes, external effects, retries or reselection.';
   report.wallMs = Date.now() - clock;
   report.suiteBodyWallMs = Date.now() - bodyStarted;

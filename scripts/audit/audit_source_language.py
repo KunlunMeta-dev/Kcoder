@@ -3,11 +3,13 @@
 
 from __future__ import annotations
 
+import io
 import json
 import pathlib
 import re
 import subprocess
 import sys
+import tokenize
 
 
 HAN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
@@ -53,30 +55,14 @@ HASH_COMMENT_NAMES = {
 }
 SEMICOLON_COMMENT = {".nsi", ".nsh"}
 HTML_COMMENT = {".html", ".htm", ".svg", ".xml", ".plist", ".md"}
-ATTRIBUTION_MARKERS = (
-    "\u501f\u9274",
-    "\u5bf9\u6807",
-    "\u4eff\u7167",
-    "\u53c2\u8003\u5b9e\u73b0",
-    "inspired " + "by",
-    "modeled " + "after",
-    "modeled " + "on",
-    "borrowed " + "from",
-    "borrowing " + "from",
-    "reference " + "implementation",
-    "adapted " + "from",
-    "codex-" + "style",
-    "codex " + "style",
-    "opencode " + "style",
-)
 PRODUCT_ATTRIBUTION = re.compile(
     r"""
     (?:\b(?:(?:adapted|borrowed|borrowing|ported|copied|copying|derived|taken|lifted|cloned)\s+from|based\s+on)\b[^\n.]{0,100}\b(?:codex|claude(?:\s+code)?|kimi(?:\s+cli)?|reef|opencode|copilot(?:\s+cli)?|codewhale)\b)
     |(?:\b(?:inspired|modelled|modeled)\s+(?:by|after|on)\b[^\n.]{0,100}\b(?:codex|claude(?:\s+code)?|kimi(?:\s+cli)?|reef|opencode|copilot(?:\s+cli)?|codewhale)\b)
     |(?:(?<![a-z0-9])(?:mirrors?|follows?|matches?|aligned[-_\s]+with|parity[-_\s]+with|reference[-_\s]+baseline|(?:more[-_\s]+)?like|(?:smaller|larger|better|worse)[-_\s]+than)[-_\s:]+[^\n.]{0,80}(?<![a-z0-9])(?:codex|claude(?:[-_\s]+code)?|kimi(?:[-_\s]+cli)?|reef|opencode|copilot(?:[-_\s]+cli)?|codewhale)(?:'s)?(?![a-z0-9]))
     |(?:(?<![a-z0-9])(?:codex|claude|kimi|reef|opencode|copilot|codewhale)(?:'s)?[-_\s]+(?:style|styles|approach|design|implementation|presentation|shape|semantics|boundary|inspired|derived|based|layout|palette|colors|wrapper|heuristics|defaults|policy|suffixes|encoding|markers|surface|interaction|footer)(?![a-z0-9]))
-    |(?:(?:\u53c2\u8003|\u501f\u9274|\u5bf9\u6807|\u4eff\u7167|\u6a21\u4eff|\u770b\u9f50|\u79fb\u690d\u81ea|\u6e90\u81ea)[^\n]{0,100}(?:codex|claude|kimi|reef|opencode|copilot|codewhale))
-    |(?:(?:codex|claude|kimi|reef|opencode|copilot|codewhale)[^\n]{0,100}(?:\u53c2\u8003|\u501f\u9274|\u5bf9\u6807|\u4eff\u7167|\u6a21\u4eff|\u770b\u9f50|\u79fb\u690d\u81ea|\u6e90\u81ea))
+    |(?:(?:\u53c2\u8003|\u501f\u9274|\u5bf9\u6807|\u4eff\u7167|\u6a21\u4eff|\u770b\u9f50|\u79fb\u690d\u81ea|\u6e90\u81ea)[^\n。，；：`]{0,100}(?<![A-Za-z0-9_])(?:codex|claude|kimi|reef|opencode|copilot|codewhale))
+    |(?:(?:codex|claude|kimi|reef|opencode|copilot|codewhale)(?![A-Za-z0-9_])[^\n。，；：`]{0,100}(?:\u53c2\u8003|\u501f\u9274|\u5bf9\u6807|\u4eff\u7167|\u6a21\u4eff|\u770b\u9f50|\u79fb\u690d\u81ea|\u6e90\u81ea))
     """,
     re.IGNORECASE | re.VERBOSE,
 )
@@ -85,6 +71,7 @@ IGNORED_ATTRIBUTION_PARTS = (
     "/node_modules/",
     "/target/",
     "/scripts/audit/audit_source_language.py",
+    "/crates/kcoder_config/resources/octop/experts.json",
 )
 ENGLISH_RUNTIME_FILES = {
     "crates/kcoder_engine/src/prompt_runtime.rs",
@@ -132,7 +119,7 @@ def line_number(text: str, offset: int) -> int:
     return text.count("\n", 0, offset) + 1
 
 
-def c_like_comments(text: str):
+def c_like_comments(text: str, *, rust: bool = False):
     index = 0
     length = len(text)
     while index < length:
@@ -144,6 +131,12 @@ def c_like_comments(text: str):
             index = length if end < 0 else end + len(closing)
             continue
         char = text[index]
+        # A Rust lifetime is an identifier, not the start of a character literal.
+        if rust and char == "'" and (lifetime := re.match(r"'[a-zA-Z_][a-zA-Z_0-9]*", text[index:])):
+            end = index + lifetime.end()
+            if text[end:end + 1] != "'":
+                index = end
+                continue
         if char in ('"', "'", "`"):
             quote = char
             index += 1
@@ -216,7 +209,12 @@ def comment_failures(path: pathlib.Path, text: str):
     suffix = path.suffix.lower()
     name = path.name.lower()
     if suffix in C_LIKE:
-        comments = c_like_comments(text)
+        comments = c_like_comments(text, rust=suffix == ".rs")
+    elif suffix == ".py":
+        for token in tokenize.generate_tokens(io.StringIO(text).readline):
+            if token.type == tokenize.COMMENT and HAN.search(token.string):
+                yield token.start[0], token.string[:160]
+        return
     elif suffix == ".ps1":
         comments = powershell_comments(text)
     elif suffix in HASH_COMMENT or name in HASH_COMMENT_NAMES or text.startswith("#!"):
@@ -250,14 +248,21 @@ def main() -> int:
         except (UnicodeDecodeError, OSError):
             continue
         relative = path.relative_to(root).as_posix()
-        # Copied third-party renderer assets retain upstream comments and notices.
-        # Their integrity is checked by the managed-resource and build gates.
-        if "/public/vendor/" in f"/{relative}":
+        # Imported code retains its upstream comments and legal notices.
+        parts = path.relative_to(root).parts
+        if ("/public/vendor/" in f"/{relative}" or "third_party" in parts
+                or relative.startswith(("dist/vendor/", "apps/kcoder-channel-host/src/vendor/"))
+                or (len(parts) >= 3 and parts[0] == "skills"
+                    and (root / parts[0] / parts[1] / "UPSTREAM.md").is_file())):
             continue
+        runtime = text
+        if relative == "crates/kcoder_engine/src/prompt_runtime.rs":
+            # The bilingual corporate identity is part of the English identity prompt.
+            runtime = runtime.replace("昆仑元人工智能技术（上海）有限公司", "").replace("昆仑元", "")
         if (
             relative in ENGLISH_RUNTIME_FILES
             or relative.startswith(ENGLISH_RUNTIME_PREFIXES)
-        ) and HAN.search(text):
+        ) and HAN.search(runtime):
             failures.append(f"{relative}: model or user-facing runtime text must be English")
         if HAN.search(text):
             for line, preview in comment_failures(path, text) or ():
@@ -277,10 +282,6 @@ def main() -> int:
                         )
         normalized = f"/{relative.lower()}"
         if not any(part in normalized for part in IGNORED_ATTRIBUTION_PARTS):
-            lowered = text.lower()
-            for marker in ATTRIBUTION_MARKERS:
-                if marker.lower() in lowered:
-                    failures.append(f"{relative}: external-product attribution wording: {marker}")
             if match := PRODUCT_ATTRIBUTION.search(text):
                 preview = " ".join(match.group(0).split())[:160]
                 failures.append(

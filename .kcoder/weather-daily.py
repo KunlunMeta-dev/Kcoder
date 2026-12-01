@@ -47,8 +47,8 @@ CONFIG = {
     "NTFY_TITLE": "明日天气 · 北京",
 }
 
-# 记录当天是否已推送，避免 KCoder automation 与系统 crontab 两个触发源
-# 同时命中时重复打扰手机。--force 可跳过该保护。
+# Record delivery per day so cron and KCoder automation can share a schedule.
+# An explicit --force bypasses the duplicate check.
 STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".weather-last-push")
 
 DEFAULT_OUTPUT = "/tmp/kcoder-weather.txt"
@@ -59,8 +59,8 @@ DEFAULT_OUTPUT = "/tmp/kcoder-weather.txt"
 DEFAULT_CONFIG_FILE = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "weather-daily.json")
 
-# 内置城市预设：名称 -> (纬度, 经度, 时区)。城市名只是显示用的，
-# 真正的定位靠经纬度；换城市时同步改 CITY / LAT / LON 这三处的坑由此消除。
+# Built-in cities map a display name to coordinates and time zone.
+# Use the coordinates for location lookup.
 CITY_PRESETS = {
     "北京": (39.9042, 116.4074, "Asia/Shanghai"),
     "上海": (31.2304, 121.4737, "Asia/Shanghai"),
@@ -130,7 +130,7 @@ WMO = {
 
 DIRECTIONS = ["北", "东北", "东", "东南", "南", "西南", "西", "西北"]
 
-# 多日预报时每天的相对称呼
+# Relative day labels for multi-day forecasts.
 DAY_LABELS = ["明天", "后天", "大后天", "第4天", "第5天", "第6天", "第7天"]
 
 # Default daily fields keep the original request byte-for-byte so the cron
@@ -284,7 +284,7 @@ def build(url, cfg=None, detail=False, footer=None, days=1):
     for offset in range(max(1, days)):
         index = 1 + offset
         if index >= len(daily["time"]):
-            break  # 接口没给那么多天就到这儿为止，不算失败
+            break  # The provider may return fewer days than requested.
         label = DAY_LABELS[offset] if offset < len(DAY_LABELS) else f"第{offset + 1}天"
         blocks.append("\n".join(build_day(daily, index, cfg, label, detail)))
 
@@ -335,7 +335,7 @@ def mark_pushed(state_file=None):
         with open(state_file or STATE_FILE, "w", encoding="utf-8") as fh:
             fh.write(datetime.date.today().isoformat() + "\n")
     except OSError as exc:
-        # 去重写不进去只影响去重，不该让整次推送失败
+        # A failed deduplication write must not discard a successful delivery.
         print(f"⚠️ 去重状态写入失败：{exc}", file=sys.stderr)
 
 
@@ -398,12 +398,12 @@ def resolve_config(overrides=None, load_files=True):
     cfg["CONFIG_PATH"] = auto_path
     cfg["CONFIG_FILE"] = file_path
 
-    # 城市预设：给了城市名就带出经纬度和时区，除非显式给了经纬度。
+    # Apply the city preset unless coordinates were supplied explicitly.
     if "city" in merged:
         city = cfg["CITY"]
         preset = CITY_PRESETS.get(city)
         if preset is None:
-            # 没有预设的城市名只是显示标签，必须自己给出经纬度
+            # An unknown city label requires explicit coordinates.
             if "lat" not in merged or "lon" not in merged:
                 raise ValueError(
                     f"未知城市：{city}（--list-cities 看内置预设，"
@@ -444,7 +444,7 @@ def state_path(cfg):
 
 def forecast_url(cfg, detail=False, days=1):
     fields = DETAIL_FIELDS if detail else DAILY_FIELDS
-    forecast_days = max(3, days + 1)  # [0] 是今天，还要留出播报的那几天
+    forecast_days = max(3, days + 1)  # The first entry is today, followed by the forecast days.
     return (
         f"https://api.open-meteo.com/v1/forecast?latitude={cfg['LAT']}"
         f"&longitude={cfg['LON']}"
@@ -583,7 +583,7 @@ def cron_flags(cfg):
             if cfg[key] != base[key]:
                 add(flag, cfg[key])
 
-    # 标题由城市自动派生时不用再写一遍，否则 crontab 行会多出无意义的参数。
+    # Omit a title derived from the city when printing the equivalent cron command.
     derived_title = f"明日天气 · {cfg['CITY']}"
     if cfg["NTFY_TITLE"] != base["NTFY_TITLE"] and cfg["NTFY_TITLE"] != derived_title:
         add("--title", cfg["NTFY_TITLE"])
@@ -614,7 +614,7 @@ def print_cron(cfg, cron_time="16:40", cli_cfg=None):
     if not (0 <= hour < 24 and 0 <= minute < 60):
         raise ValueError(f"--cron-time 超出范围：{cron_time}")
 
-    utc_hour = (hour - 8) % 24  # 北京时间 = UTC+8
+    utc_hour = (hour - 8) % 24  # Beijing time is UTC+8.
     python = "/usr/bin/python3" if os.path.exists("/usr/bin/python3") else sys.executable
     script = os.path.abspath(__file__)
     log = os.path.expanduser("~/.kcoder-weather.log")
@@ -678,7 +678,7 @@ def main(force=False, overrides=None):
         with open(cfg["OUTPUT"], "w", encoding="utf-8") as fh:
             fh.write(body + "\n")
     except OSError as exc:
-        # 落盘失败不该让推送一起失败，那等于今天的播报也没了
+        # A state write failure must not suppress the forecast.
         print(f"⚠️ 播报写入文件失败：{exc}", file=sys.stderr)
 
     state = state_path(cfg)

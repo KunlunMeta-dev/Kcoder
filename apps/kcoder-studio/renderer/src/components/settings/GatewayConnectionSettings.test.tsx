@@ -48,16 +48,6 @@ const initial = {
     },
   ],
 }
-const pairingRoutes = {
-  version: 1 as const,
-  gatewayId: 'a'.repeat(64),
-  publicKey: 'b'.repeat(64),
-  endpoints: [
-    { kind: 'lan' as const, url: 'http://192.168.1.20:4173' },
-    { kind: 'public' as const, url: 'https://relay.example/g/gateway-one' },
-  ],
-}
-
 describe('GatewayConnectionSettings', () => {
   afterEach(() => { delete (window as Window & { kcoderDesktopHost?: unknown }).kcoderDesktopHost })
   beforeEach(() => {

@@ -1,7 +1,7 @@
 //! The original owned producer and a real scope receiver are separate capabilities.
 use super::*;
 use kcoder_types::integrations::core::NativeOfficeScopeLaunch;
-#[cfg(test)]
+#[cfg(all(test, target_os = "linux"))]
 use std::path::Path;
 
 /// Implement only for the actual original kernel owner and its immutable launch.
@@ -38,7 +38,7 @@ impl NativeOfficeStartupBinding {
         Ok(())
     }
 
-    #[cfg(test)]
+    #[cfg(all(test, target_os = "linux"))]
     fn verify_owned_parent(
         &self,
         native: &NativeIntegrationContext,
@@ -61,7 +61,7 @@ impl NativeOfficeStartupBinding {
 
     /// This is configuration data only; retention below verifies every source byte
     /// before the original scope owner can publish a retained launch.
-    #[cfg(test)]
+    #[cfg(all(test, target_os = "linux"))]
     pub(crate) fn describe_original_scope_launch(
         &self,
         native: &NativeIntegrationContext,
@@ -80,7 +80,7 @@ impl NativeOfficeStartupBinding {
         Ok(record)
     }
 
-    #[cfg(test)]
+    #[cfg(all(test, target_os = "linux"))]
     pub(crate) async fn retain_original_scope_launch(
         &self,
         target: &PrivateDirectory,
@@ -108,7 +108,7 @@ impl NativeOfficeStartupBinding {
         Ok(record)
     }
 
-    #[cfg(test)]
+    #[cfg(all(test, target_os = "linux"))]
     fn resource_authority(
         &self,
         native: &NativeIntegrationContext,
@@ -119,7 +119,6 @@ impl NativeOfficeStartupBinding {
             &self.value.manifest_sha256,
             runtime(&self.value.runtime)?,
         )?;
-        #[cfg(test)]
         let authority = match &self.owner_program {
             Some(program) => authority.with_owned_test_program(program),
             None => authority,
@@ -128,7 +127,7 @@ impl NativeOfficeStartupBinding {
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, target_os = "linux"))]
 fn configuration_sha(value: &StartupValue, roots: &NativeRoots) -> Result<String> {
     Ok(format!(
         "{:x}",

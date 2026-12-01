@@ -209,5 +209,3 @@ fn verify_stdio() -> Result<()> {
     Ok(())
 }
 pub(in super::super) use kcoder_native_scope::service_identity::process_sid;
-
-pub(in super::super) use kcoder_host_transport::native_component_parent::capture_current_service_parent;

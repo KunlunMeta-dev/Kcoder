@@ -6,7 +6,7 @@ use kcoder_app_events::foreground_events;
 use kcoder_state::peer_agent_history::PeerHistoryCommitWitness;
 use sha2::{Digest, Sha256};
 
-#[cfg(test)]
+#[cfg(all(test, target_os = "linux"))]
 #[path = "idle_turn/pre_admission_barrier.rs"]
 pub(super) mod pre_admission_barrier;
 
@@ -89,7 +89,7 @@ pub(in crate::app_server) async fn start_peer_idle_turn(
         ))?)
     );
     let input_hash = turn_artifacts::input_context_hash(&runtime.engine.state.messages())?;
-    #[cfg(test)]
+    #[cfg(all(test, target_os = "linux"))]
     pre_admission_barrier::checkpoint(&thread).await;
     let wake = runtime.engine.peer_idle_wake_authorized(&witnesses).await;
     if wake != Ok(true) || context.cancel.is_cancelled() {

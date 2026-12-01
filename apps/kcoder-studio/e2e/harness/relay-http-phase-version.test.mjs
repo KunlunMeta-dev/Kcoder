@@ -11,12 +11,15 @@ import { runE2E } from './run-context.mjs';
 import { gatewayOriginLabel } from '../../../kcoder-relay/src/gateway-origin.mjs';
 
 const serverUrl = new URL('../../../kcoder-relay/src/server.mjs', import.meta.url);
+const v1Fixture = new URL('./fixtures/relay-http-v1-server.mjs.gz', import.meta.url);
+// Source bytes at 6c4b047a3, verified against the unchanged v2 pin below.
+const v2Fixture = new URL('./fixtures/relay-http-v2-server.mjs.gz', import.meta.url);
 const requireRelay = createRequire(serverUrl);
+const readFrozenServer = async url => gunzipSync(await readFile(url)).toString('utf8');
 
 test('v1 and v2 bind distinct reviewed source, helper and overlay bytes', async () => {
-  const legacy = gunzipSync(await readFile(new URL('./fixtures/relay-http-v1-server.mjs.gz', import.meta.url))).toString('utf8');
-  const current = await readFile(serverUrl, 'utf8');
-  for (const [source, expected] of [[legacy, 'relay-public-http-phase-v1'], [current, 'relay-public-http-phase-v2']]) {
+  const [v1, v2] = await Promise.all([readFrozenServer(v1Fixture), readFrozenServer(v2Fixture)]);
+  for (const [source, expected] of [[v1, 'relay-public-http-phase-v1'], [v2, 'relay-public-http-phase-v2']]) {
     const version = selectRelayHttpDiagnosticVersion(sha256(source));
     const overlay = version.apply(source);
     assert.equal(overlay.patchVersion, expected);
@@ -30,15 +33,22 @@ test('v1 and v2 bind distinct reviewed source, helper and overlay bytes', async 
     assert.equal(collector.snapshot().droppedCount, 1);
     assert.equal(JSON.stringify(collector.snapshot()).includes('PRIVATE_DIAGNOSTIC_CANARY'), false);
   }
-  assert.throws(() => selectRelayHttpDiagnosticVersion('0'.repeat(64)), /not reviewed/);
-  assert.equal(selectRelayHttpDiagnosticVersion(sha256(legacy)).historicalExpectedHelperSha256,
+  assert.equal(selectRelayHttpDiagnosticVersion(sha256(v1)).historicalExpectedHelperSha256,
     '7a0bd48c2257691d4fac23d787a1fa4e97c3029e8a0c232b27423d88a50f5628');
+});
+
+test('the Relay selector rejects unreviewed source, including the current source pending review', async () => {
+  const currentSourceSha256 = sha256(await readFile(serverUrl));
+  assert.throws(() => selectRelayHttpDiagnosticVersion('0'.repeat(64)), /not reviewed/);
+  assert.throws(() => selectRelayHttpDiagnosticVersion(currentSourceSha256), /not reviewed/);
 });
 
 test('v2 executes the actual reviewed Relay HTTP path with bounded private diagnostics', async () => {
   await runE2E(import.meta.url, { tier: 'model-independent',
+    variantId: 'reviewed-v2-source',
     modelPolicy: 'owned loopback HTTP and source overlay only; no model, account, SSH or public Relay' }, async context => {
-    const source = await readFile(serverUrl, 'utf8');
+    const currentSourceSha256 = sha256(await readFile(serverUrl));
+    const source = await readFrozenServer(v2Fixture);
     const version = selectRelayHttpDiagnosticVersion(sha256(source));
     const overlay = version.apply(source);
     // Resolve imports exactly as the original package would, without copying a live runtime.
@@ -75,7 +85,8 @@ test('v2 executes the actual reviewed Relay HTTP path with bounded private diagn
     assert.ok(snapshot.events.some(row => row.event === 'gateway-online-check' && row.decision === 'offline'));
     assert.equal(JSON.stringify(snapshot).includes(secret), false);
     assert.equal(snapshot.droppedCount, 0);
-    assert.equal(sha256(await readFile(serverUrl)), version.baseSha256);
+    assert.equal(sha256(await readFrozenServer(v2Fixture)), version.baseSha256);
+    assert.equal(sha256(await readFile(serverUrl)), currentSourceSha256);
     await context.writeArtifactJson('relay-overlay-identity.json', { baseSha256: overlay.baseSha256,
       overlaySha256: overlay.sourceSha256, helperSha256: version.helperSha256, patchVersion: overlay.patchVersion,
       events: snapshot, originalSourceUnchanged: true, importResolutionOnly: true });

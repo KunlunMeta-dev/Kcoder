@@ -8,6 +8,7 @@ import test from 'node:test';
 import { execFileSync } from 'node:child_process';
 import { createServer, get } from 'node:http';
 import { once } from 'node:events';
+import { finished } from 'node:stream/promises';
 import { gunzipSync } from 'node:zlib';
 import { createStudioPublicAssets, stageStudioPublicAssets, verifyStudioPublicAssets, readStudioPackageMetadata } from './studio-public-assets.js';
 
@@ -23,7 +24,11 @@ async function fixture(t, { source = 'export const value=1;' } = {}) {
   const pin=await stageStudioPublicAssets({webRoot});
   await writeFile(resolve(app,'package.json'),JSON.stringify({name:'fixture',nativeStudioPublicAssets:pin}));
   const host=createRequire(new URL('../package.json',import.meta.url)),builder=createRequire(host.resolve('electron-builder')),lib=createRequire(builder.resolve('app-builder-lib'));
-  const repack=async value=>{await writeFile(resolve(app,'package.json'),JSON.stringify({name:'fixture',nativeStudioPublicAssets:value}));await lib('@electron/asar').createPackage(app,resolve(resources,'app.asar'));};
+  const repack = async value => {
+    await writeFile(resolve(app,'package.json'),JSON.stringify({name:'fixture',nativeStudioPublicAssets:value}));
+    const archive = await lib('@electron/asar').createPackage(app,resolve(resources,'app.asar'));
+    await finished(archive, { cleanup: true });
+  };
   await repack(pin);
   const route=createStudioPublicAssets({webRoot,resourcesRoot:resources});
   const call=async(path,{method='GET',headers={}}={})=>{

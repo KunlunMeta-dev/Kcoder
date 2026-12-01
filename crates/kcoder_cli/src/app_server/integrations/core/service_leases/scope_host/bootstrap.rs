@@ -226,13 +226,6 @@ impl NativeScopeHostBootstrap {
         self.verify()?;
         self.verify_original_main_tree_lifetime()
     }
-    /// Idle polling observes held kernel ownership only. This is not a source or
-    /// request authorization; admission and dispatch still call the full verify.
-    #[cfg(windows)]
-    pub(crate) fn verify_original_process_lifetime(&self) -> Result<()> {
-        self.process.verify_held_lifetime()?;
-        self.verify_original_main_tree_lifetime()
-    }
     fn verify_original_main_tree_lifetime(&self) -> Result<()> {
         ensure!(!self.stopped.is_cancelled(), "CHANNEL_HOST_OWNER_ENDED");
         // A platform adapter is not the lifetime owner of the persistent task

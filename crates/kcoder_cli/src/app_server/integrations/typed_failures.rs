@@ -5,6 +5,7 @@
 //! request data, so it is never forwarded; only a [`DiagnosticCause`] kind is
 //! logged next to a fixed stage name.
 use kcoder_engine::integrations::core::NativeToolAuthorizationError;
+#[cfg(any(target_os = "linux", test))]
 use kcoder_engine::native_model_requests::NativeModelRequestError;
 use kcoder_types::diagnostic_cause::DiagnosticCause;
 use std::error::Error;
@@ -25,6 +26,7 @@ where
 }
 
 /// Maps a type-erased failure to `NativeModelRequestError::Unavailable`.
+#[cfg(any(target_os = "linux", test))]
 pub(in crate::app_server) fn model_request_unavailable<E>(
     stage: &'static str,
 ) -> impl FnOnce(E) -> NativeModelRequestError

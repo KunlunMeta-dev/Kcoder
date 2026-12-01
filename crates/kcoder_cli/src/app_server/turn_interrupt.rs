@@ -1,5 +1,6 @@
 //! Owned turn interruption leaves Native private-response routing live.
 use super::*;
+#[cfg(target_os = "linux")]
 use crate::app_server::task_spawn::JoinSetExt as _;
 #[cfg(target_os = "linux")]
 use std::collections::BTreeSet;

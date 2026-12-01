@@ -2584,7 +2584,7 @@ fn catalog_list_component_stages() {
 
 #[test]
 fn compat_roots_join_the_relative_history_subpath() {
-    // 通用（嵌套/自定义布局）机制测试：相对子路径拼到每个候选根上。
+    // Resolve the same nested transcript path against each candidate root.
     let history_dir = Path::new("/data/projects/primary/custom-history");
     let project_dir = Path::new("/data/projects/primary");
     let compat = vec![PathBuf::from("/data/projects/legacy-verbatim")];
@@ -2599,10 +2599,7 @@ fn compat_roots_join_the_relative_history_subpath() {
 
 #[test]
 fn flat_history_layout_yields_bare_compat_roots() {
-    // 生产默认布局：history_dir == project_data_dir（main.rs:1386-1392 的
-    // history_dir_for_session 默认 = project_data_dir；configure_history_path
-    // 平铺写入 <project>/<sid>.jsonl）。相对路径为空 → 兼容根即裸 key 目录
-    // ——旧 build 同样平铺写入，这正是要列的目录（并非退化/no-op）。
+    // Both the current and legacy default layouts store transcripts directly in the project directory.
     let project_dir = Path::new("/data/projects/primary");
     let project_dirs = vec![
         PathBuf::from("/data/projects/primary"),
@@ -2619,8 +2616,7 @@ fn flat_history_layout_yields_bare_compat_roots() {
 
 #[test]
 fn non_ancestor_basis_falls_back_to_the_single_history_root() {
-    // 自定义/私有 history_dir（KCODER_HISTORY_DIR、fork 私有存储等）：基准不在
-    // 祖先链上 → strip 失败 → 单根扫描。
+    // A history override outside the project has no corresponding relative path under a legacy root.
     let project_dirs = vec![PathBuf::from("/data/projects/primary")];
     assert_eq!(
         history_scan_roots(

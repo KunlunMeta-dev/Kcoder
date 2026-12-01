@@ -7,7 +7,9 @@ use anyhow::{Context, Result, ensure};
 use async_trait::async_trait;
 use kcoder_config::PrivateDirectory;
 use kcoder_engine::{QueryEngine, integrations::office::*};
-use kcoder_tools::{ToolContext, ToolError, ToolRegistry, integrations::office::*};
+#[cfg(any(target_os = "linux", test))]
+use kcoder_tools::ToolRegistry;
+use kcoder_tools::{ToolContext, ToolError, integrations::office::*};
 use kcoder_types::diagnostic_cause::coded;
 use kcoder_types::integrations::{core::IntegrationOwner, office::*};
 use serde_json::Value;
@@ -81,6 +83,7 @@ impl NativeOfficeLazySession {
             }),
         })
     }
+    #[cfg(any(target_os = "linux", test))]
     pub(crate) fn registry(&self) -> Result<ToolRegistry> {
         self.inner.context.verify()?;
         check_engine(&self.inner.context, &self.inner.engine)?;

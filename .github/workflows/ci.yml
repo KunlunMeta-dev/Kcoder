@@ -99,9 +99,8 @@ jobs:
           npm --prefix apps/kcoder-relay ci --no-audit --no-fund
           corepack enable
           corepack prepare pnpm@11.24.0 --activate
+          npm --prefix apps/kcoder-channel-host ci --ignore-scripts --no-audit --no-fund
           pnpm --dir apps/kcoder-studio install --frozen-lockfile --ignore-scripts
-          pnpm --dir apps/kcoder-studio rebuild node-datachannel
-          pnpm --dir apps/kcoder-studio exec node --input-type=module -e 'import rtc from "node-datachannel"; if (!rtc.getLibraryVersion()) process.exit(1)'
       - name: Relay routing, registration, isolation and cleanup contracts
         run: npm --prefix apps/kcoder-relay test
 
@@ -120,6 +119,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        with:
+          toolchain: '1.95'
+      - name: Prepare locked Rust dependencies for offline release fixture
+        run: cargo fetch --locked --target x86_64-unknown-linux-gnu
       - name: Install release helper test dependencies
         env:
           COREPACK_ENABLE_AUTO_PIN: '0'
@@ -129,6 +133,7 @@ jobs:
           corepack enable
           corepack prepare pnpm@11.24.0 --activate
           pnpm --dir apps/kcoder-studio install --frozen-lockfile --ignore-scripts
+          pnpm --dir apps/kcoder-studio/renderer install --frozen-lockfile --ignore-scripts
       - name: Validate all tracked support scripts
         run: python3 scripts/ci/check_repository_syntax.py
       - name: Quality gate coverage and package-manager pins
@@ -188,6 +193,7 @@ jobs:
         run: |
           corepack enable
           corepack prepare pnpm@11.24.0 --activate
+          npm --prefix apps/kcoder-channel-host ci --ignore-scripts --no-audit --no-fund
           pnpm --dir apps/kcoder-studio install --frozen-lockfile --ignore-scripts
           pnpm --dir apps/kcoder-studio/renderer install --frozen-lockfile
           pnpm --dir apps/kcoder-studio/skill-runtime install --frozen-lockfile --ignore-scripts
@@ -272,6 +278,7 @@ jobs:
           sudo install -d -m 755 /run/sshd
           corepack enable
           corepack prepare pnpm@11.24.0 --activate
+          npm --prefix apps/kcoder-channel-host ci --ignore-scripts --no-audit --no-fund
           pnpm --dir apps/kcoder-studio install --frozen-lockfile --ignore-scripts
       - name: Account, Wiki worker and deployment contracts
         run: sudo env "PATH=$PATH" KCODER_TEST_SYSTEM_USERS=1 python3 -m unittest discover -s scripts/install/tests -p 'test_*.py' -v
@@ -405,6 +412,7 @@ jobs:
         run: |
           corepack enable
           corepack prepare pnpm@11.24.0 --activate
+          npm --prefix apps/kcoder-channel-host ci --ignore-scripts --no-audit --no-fund
           pnpm --dir apps/kcoder-studio install --frozen-lockfile
           pnpm --dir apps/kcoder-studio/renderer install --frozen-lockfile
           pnpm --dir apps/kcoder-studio/renderer exec playwright install chromium
@@ -477,6 +485,7 @@ jobs:
       - name: Install locked frontend dependencies
         run: |
           # Renderer contracts import Gateway modules; no native host build runs here.
+          npm --prefix apps/kcoder-channel-host ci --ignore-scripts --no-audit --no-fund
           pnpm --dir apps/kcoder-studio install --frozen-lockfile --ignore-scripts
           pnpm --dir apps/kcoder-studio/renderer install --frozen-lockfile
       - name: TypeScript
@@ -587,6 +596,7 @@ jobs:
           corepack enable
           corepack prepare pnpm@11.24.0 --activate
           npm --prefix apps/kcoder-relay ci --no-audit --no-fund
+          npm --prefix apps/kcoder-channel-host ci --ignore-scripts --no-audit --no-fund
           pnpm --dir apps/kcoder-studio install --frozen-lockfile
           pnpm --dir apps/kcoder-studio/renderer install --frozen-lockfile
           npm --prefix tools/tui-lab ci
@@ -692,6 +702,7 @@ jobs:
           corepack enable
           corepack prepare pnpm@11.24.0 --activate
           npm --prefix apps/kcoder-relay ci --no-audit --no-fund
+          npm --prefix apps/kcoder-channel-host ci --ignore-scripts --no-audit --no-fund
           pnpm --dir apps/kcoder-studio install --frozen-lockfile
           pnpm --dir apps/kcoder-studio/renderer install --frozen-lockfile
           npm --prefix tools/tui-lab ci
@@ -811,6 +822,7 @@ jobs:
         run: |
           corepack enable
           corepack prepare pnpm@11.24.0 --activate
+          npm --prefix apps/kcoder-channel-host ci --ignore-scripts --no-audit --no-fund
           pnpm --dir apps/kcoder-studio install --frozen-lockfile
           pnpm --dir apps/kcoder-studio/renderer install --frozen-lockfile
 
@@ -1010,6 +1022,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Corepack setup failed" }
           corepack prepare pnpm@11.24.0 --activate
           if ($LASTEXITCODE -ne 0) { throw "pnpm setup failed" }
+          npm --prefix apps/kcoder-channel-host ci --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { throw 'Channel Host dependency installation failed' }
           pnpm --dir apps/kcoder-studio install --frozen-lockfile --ignore-scripts
           if ($LASTEXITCODE -ne 0) { throw "Gateway dependency installation failed" }
           npm --prefix apps/kcoder-relay ci --ignore-scripts --no-audit --no-fund
@@ -1123,7 +1137,7 @@ jobs:
             operating_system: openbsd
             version: "7.9"
             host_triple: x86_64-unknown-openbsd
-            toolchain_source: openbsd-snapshot
+            toolchain_source: openbsd-release
           - system: NetBSD
             operating_system: netbsd
             version: "10.1"
@@ -1149,17 +1163,27 @@ jobs:
           memory: 6G
           cpu_count: 2
 
-      - name: Stage signed OpenBSD snapshot upgrade
-        if: matrix.toolchain_source == 'openbsd-snapshot'
-        run: sudo sysupgrade -s -n
+      - name: Install native FreeBSD D-Bus build dependencies
+        if: matrix.operating_system == 'freebsd'
+        run: |
+          set -euo pipefail
+          export PATH="/usr/local/bin:$PATH"
+          sudo pkg install -y pkgconf dbus
+          pkg-config --print-errors --exists 'dbus-1 >= 1.6'
 
-      - name: Reboot into the OpenBSD snapshot
-        if: matrix.toolchain_source == 'openbsd-snapshot'
+      - name: Stage signed OpenBSD 8.0 release upgrade
+        if: matrix.toolchain_source == 'openbsd-release'
+        run: sudo sysupgrade -n -R 8.0
+
+      - name: Reboot into the OpenBSD release
+        if: matrix.toolchain_source == 'openbsd-release'
         shell: bash
         run: cpa.sh --reboot
 
       - name: Install and verify native Rust 1.95+
         run: |
+          set -euo pipefail
+          export PATH="/usr/local/bin:$PATH"
           case "${{ matrix.toolchain_source }}" in
             rust-dist)
               archive="rust-1.95.0-${{ matrix.host_triple }}.tar.xz"
@@ -1173,10 +1197,12 @@ jobs:
                 --without=rust-docs
               export PATH="$HOME/.kcoder-rust-1.95/bin:$PATH"
               ;;
-            openbsd-snapshot)
-              # OpenBSD 7.9 release ships Rust 1.94.1 and Rust does not publish
-              # Tier-3 host archives, so explicitly select the signed snapshot package.
-              sudo pkg_add -Dsnap -I -u rust || sudo pkg_add -Dsnap -I rust
+            openbsd-release)
+              # The VM image starts on 7.9. Use the matching signed 8.0 package
+              # repository after upgrading, where the Rust release meets the MSRV.
+              test "$(uname -r)" = "8.0"
+              sudo pkg_add -I rust dbus
+              pkg-config --print-errors --exists 'dbus-1 >= 1.6'
               ;;
             *) echo "unsupported Rust toolchain source" >&2; exit 1 ;;
           esac
@@ -1192,6 +1218,8 @@ jobs:
 
       - name: Test native process and skill store ownership
         run: |
+          set -euo pipefail
+          export PATH="/usr/local/bin:$PATH"
           if [ "${{ matrix.toolchain_source }}" = rust-dist ]; then
             export PATH="$HOME/.kcoder-rust-1.95/bin:$PATH"
           fi

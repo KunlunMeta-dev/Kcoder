@@ -105,12 +105,12 @@ appendFileSync(process.env.KCODER_TEST_INSTALL_LOG, JSON.stringify(process.argv.
   assert.notEqual(proof.checkout, root);
   await assert.rejects(readFile(join(proof.checkout, 'input.txt')), { code: 'ENOENT' });
   const installs = (await readFile(log, 'utf8')).trim().split('\n').map(line => JSON.parse(line));
-  assert.equal(installs.length, 3);
+  assert.equal(installs.length, 4);
   assert.ok(installs.every(args => args.includes('--offline')));
   assert.ok(installs.slice(0, 3).every(args => args.includes('--frozen-lockfile')));
   assert.ok(installs[2].includes(join(proof.checkout, 'apps/kcoder-studio/skill-runtime')) && installs[2].includes('--ignore-scripts'),
     'the skill runtime installs from its own lockfile without lifecycle scripts');
-  assert.ok(installs.slice(3).every(args => args.includes('ci')));
+  assert.ok(installs[3].includes(join(proof.checkout, 'apps/kcoder-channel-host')) && installs[3].includes('ci'));
   await assert.rejects(buildFrozenMac({ packagingSource: { commit, dirty: false } }, {
     sourceRoot: root, environment: { PATH: `${bin}:${process.env.PATH}`, HOME: root, KCODER_TEST_INSTALL_LOG: log, KCODER_TEST_ESCAPE: join(root, 'outside') },
   }), /output ancestor/);

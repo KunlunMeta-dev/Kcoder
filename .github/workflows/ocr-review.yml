@@ -1,21 +1,22 @@
 # This repository maintains its own credential redaction and failure checks.
 # The ocr-bot distribution marker is intentionally absent to prevent overwrites.
 #
-# OpenCodeReview - Push 自动评审 workflow（分发到每个仓库使用）
+# OpenCodeReview push review workflow for distributed repositories.
 #
-# 触发时机：任何分支的 push（不含 tag），或在 Actions 页面手动触发
+# Branch pushes and manual Actions dispatches trigger the workflow.
 # Manual dispatch reviews one HEAD commit. Each push can incur model review costs,
 # including feature/WIP branches; the CLI may issue several model requests.
+# Unconfigured public pushes report that no review ran. Manual dispatch and
+# partially configured providers still require both credentials.
 #
-# 需要的 secrets（由中央仓库的 distribute workflow 自动写入每个仓库）：
-#   OCR_LLM_URL        - LLM API 端点（如 https://api.openai.com/v1/chat/completions）
-#   OCR_LLM_AUTH_TOKEN - LLM API 的认证 token
-# 可选的 secrets：
-#   OCR_LLM_MODEL      - 模型名（默认 gpt-4o）
-#   OCR_LLM_USE_ANTHROPIC - 使用 Anthropic 原生协议时设为 'true'（默认 false，OpenAI 兼容协议）
+# The distribution workflow configures these provider secrets per repository.
+#   OCR_LLM_URL        - LLM API endpoint
+#   OCR_LLM_AUTH_TOKEN - LLM API credential
+# Optional provider settings:
+#   OCR_LLM_MODEL      - Model name (CLI default gpt-4o)
+#   OCR_LLM_USE_ANTHROPIC - Set to true for the Anthropic protocol (default false)
 #
-# 评审结果会以 commit comment 的形式回贴到本次 push 的最后一个提交上，
-# 同时写入 Actions 运行摘要（Step Summary）。
+# The review is published to the commit comment and Actions step summary.
 
 name: OpenCodeReview Push Review
 
@@ -25,27 +26,57 @@ concurrency:
 
 on:
   push:
-    branches: ["**"] # 所有分支的 push 都触发评审（不含 tag）
+    branches: ["**"] # Branch pushes only.
   workflow_dispatch:
 
-permissions:
-  contents: write # 需要写权限以在提交上创建 commit comment
+permissions: {}
 
 env:
-  # 固定 CLI 版本，保证可复现并降低供应链风险；升级时改这里
+  # Pin the CLI for reproducible builds.
   OCR_CLI_VERSION: '1.7.5'
   OCR_NO_UPDATE: '1'
 
 jobs:
-  code-review:
+  provider:
+    name: Check OpenCodeReview provider
     if: github.event_name != 'push' || github.event.deleted != true
     runs-on: ubuntu-latest
-    timeout-minutes: 75 # 外部 LLM 在环路里，大 diff 评审可能超过 15 分钟；75 分钟防挂死
+    outputs:
+      ready: ${{ steps.credentials.outputs.ready }}
+    steps:
+      - name: Validate required secrets
+        id: credentials
+        shell: bash
+        env:
+          OCR_LLM_URL: ${{ secrets.OCR_LLM_URL }}
+          OCR_LLM_AUTH_TOKEN: ${{ secrets.OCR_LLM_AUTH_TOKEN }}
+          OCR_PUBLIC_PUSH: ${{ github.event_name == 'push' && toJSON(github.event.repository.private) == 'false' }}
+        run: |
+          if [[ -z "$OCR_LLM_URL" && -z "$OCR_LLM_AUTH_TOKEN" && "$OCR_PUBLIC_PUSH" == true ]]; then
+            notice='本次公开推送未执行评审，因为尚未配置 OpenCodeReview 服务。'
+            echo "::notice::$notice"
+            printf '## OpenCodeReview\n\n%s\n' "$notice" >> "$GITHUB_STEP_SUMMARY"
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          missing=0
+          [ -n "$OCR_LLM_URL" ] || { echo "::error::缺少必填 secret OCR_LLM_URL"; missing=1; }
+          [ -n "$OCR_LLM_AUTH_TOKEN" ] || { echo "::error::缺少必填 secret OCR_LLM_AUTH_TOKEN"; missing=1; }
+          [ "$missing" = "0" ] || exit 1
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
+
+  code-review:
+    needs: provider
+    if: needs.provider.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Publishing the commit comment requires this permission.
+    timeout-minutes: 75 # Bound large remote model reviews.
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # 需要完整历史以计算 --from 到 --to 的 diff
+          fetch-depth: 0 # The review range needs its full commit history.
           persist-credentials: false
 
       - name: Setup Node.js
@@ -59,18 +90,6 @@ jobs:
           npm install -g --ignore-scripts --include=optional "@alibaba-group/open-code-review@${OCR_CLI_VERSION}"
           ocr version
 
-      - name: Validate required secrets
-        shell: bash
-        env:
-          OCR_LLM_URL: ${{ secrets.OCR_LLM_URL }}
-          OCR_LLM_AUTH_TOKEN: ${{ secrets.OCR_LLM_AUTH_TOKEN }}
-        run: |
-          # 提前给出人类可读的错误，而不是让 ocr 报一串 LLM 调用失败
-          missing=0
-          [ -n "$OCR_LLM_URL" ] || { echo "::error::缺少必填 secret OCR_LLM_URL"; missing=1; }
-          [ -n "$OCR_LLM_AUTH_TOKEN" ] || { echo "::error::缺少必填 secret OCR_LLM_AUTH_TOKEN"; missing=1; }
-          [ "$missing" = "0" ] || exit 1
-
       - name: Configure OCR
         shell: bash
         env:
@@ -79,19 +98,19 @@ jobs:
           OCR_LLM_MODEL: ${{ secrets.OCR_LLM_MODEL }}
           OCR_LLM_USE_ANTHROPIC: ${{ secrets.OCR_LLM_USE_ANTHROPIC }}
         run: |
-          # secrets 一律通过 env 传入，不在 run 里做表达式直接插值
+          # Pass credentials as environment variables to avoid script interpolation.
           ocr config set llm.url "$OCR_LLM_URL" > /tmp/ocr-config.log 2>&1
           ocr config set llm.auth_token "$OCR_LLM_AUTH_TOKEN" >> /tmp/ocr-config.log 2>&1
-          # MODEL 可选：为空时不写入，避免覆盖为非法空值
-          # （用完整 if 而不是 A && B || C：后者会吞掉 config set 本身的失败）
+          # Leave the default model intact if this optional setting is empty.
+          # Preserve errors from config set.
           if [ -n "$OCR_LLM_MODEL" ]; then
             ocr config set llm.model "$OCR_LLM_MODEL" >> /tmp/ocr-config.log 2>&1
           else
             echo "::warning::未设置 OCR_LLM_MODEL，将使用 ocr 默认模型"
           fi
-          # llm.use_anthropic 默认是 true，OpenAI 兼容协议必须显式设为 false
+          # The CLI defaults to the Anthropic protocol. Set the repository default explicitly.
           ocr config set llm.use_anthropic "${OCR_LLM_USE_ANTHROPIC:-false}" >> /tmp/ocr-config.log 2>&1
-          # 不设置 extra_body，保持模型默认行为（MiniMax-M3 默认开启思考模式）
+          # Leave extra_body unset to preserve the model defaults.
 
       - name: Run OpenCodeReview
         id: review
@@ -209,13 +228,14 @@ jobs:
             const quote = s => redact(s).split(/\r\n?|\n/).map(line => `> ${esc(line)}`).join('\n');
             const sevEmoji = { critical: '🔴', high: '🟠', medium: '🟡', low: '🔵' };
 
-            let body = `## 🤖 OpenCodeReview 自动评审\n\n`;
+            const heading = '## 🤖 OpenCodeReview 自动评审\n\n';
+            let body = heading;
             body += `提交: \`${context.sha.slice(0, 7)}\``;
             body += ` | 模式: ${reviewMode}`;
             body += ` | [运行详情](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})\n\n`;
 
             if (ocrRc !== 0) {
-              // ocr 本身执行失败（CLI 缺失、网络、鉴权、上游 5xx 等），必须显式报错，不能显示 LGTM
+              // Report CLI, network, authentication, and upstream failures as review failures.
               body += `❌ **评审执行失败**（ocr 退出码 ${ocrRc}），这不是"未发现问题"。\n`;
             } else if (result.parseError) {
               body += `⚠️ 评审输出解析失败。\n`;
@@ -257,7 +277,7 @@ jobs:
             // Rebuild a short, structurally complete list instead of slicing a
             // Markdown fence, details element, or Unicode surrogate pair.
             if (body.length > 64000) {
-              body = '## 🤖 OpenCodeReview 自动评审\n\n⚠️ 意见过长，仅展示部分摘要。\n\n';
+              body = heading + '⚠️ 意见过长，仅展示部分摘要。\n\n';
               for (const c of comments) {
                 const excerpt = [...redact(c.content || '').split('\n')[0]].slice(0, 300).join('');
                 const line = `- **${esc(c.severity || '-')}** \`${esc(c.path || '-')}\`: ${esc(excerpt)}\n`;
@@ -267,10 +287,10 @@ jobs:
             }
             body = redact(body);
 
-            // 写入 Step Summary（不依赖 API，必然可见）
+            // Publish the step summary before attempting the API request.
             await core.summary.addRaw(body).write();
 
-            // 回贴为 commit comment；失败不影响 Summary，只告警
+            // A failed comment request leaves the published summary available.
             try {
               await github.rest.repos.createCommitComment({
                 owner: context.repo.owner,
