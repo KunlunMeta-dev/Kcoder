@@ -5,7 +5,6 @@
     "cli-kcoder-unit": {
       "cases": {
         "linux": [
-          "app_server::integrations::connectivity::host_process::tests::actual_supervised_node_host_bootstraps_reads_and_reclaims_owned_tree",
           "app_server::integrations::connectivity::task_capability_scope_runtime::tests::ct85_owned::owned_dispatch",
           "app_server::integrations::connectivity::task_capability_scope_runtime::tests::interrupt_rebind::owned_dispatch",
           "app_server::integrations::core::remote_delegations::factory::tests::actual_existing_runtime_goal_uses_finite_original_source_slot_without_fixture_budget_installer",
@@ -35,16 +34,24 @@
           "app_server::integrations::office::lazy_session::tests::group_chat_office_preflight::ordinary_account_reads_while_protected_user_paths_stay_unwritable",
           "app_server::integrations::office::native_assets::tests::actual_generated_docx_is_downloadable_by_existing_attachment_contract_with_canonical_source",
           "app_server::integrations::office::native_host::tests::actual_personal_host_generates_and_reads_canonical_source_with_real_dataset_identity",
-          "app_server::integrations::office::node_generator::tests::actual_node_process_generates_three_formats_and_cancels_owned_process",
-          "app_server::integrations::office::node_generator::tests::closed_stdout_does_not_escape_timeout_or_cancellation",
-          "app_server::integrations::office::organization_policy::native_tests::actual_uid_live_root_office_host_enforces_dedicated_action_grants",
-          "app_server::integrations::office::read_worker::process::tests::actual_driver_reads_and_cancels_its_owned_tree_under_one_budget",
           "app_server::isolated_test_profile::record_fixture_hook_group",
           "app_server::session_messages::service::local_admission_tests::owned_same_workspace_admission",
           "app_server::tests::catalog_list_component_cost",
           "app_server::tests::catalog_list_component_stages",
           "app_server::thread_goal_status_batch_requests::tests::accepted_turn_tool_goal_and_later_append_keep_the_original_observer",
-          "profile_binding::tests::actual_chromium_profiles_keep_cookie_identity_exclusive_reconcile_start_and_release_owned_tree"
+          "profile_binding::tests::actual_chromium_profiles_keep_cookie_identity_exclusive_reconcile_start_and_release_owned_tree",
+          "app_server::integrations::connectivity::installed_resources::digest_tests::benchmark_channel_launch_verification",
+          "app_server::integrations::resource_policy::native_tests::actual_uid_live_root_office_host_enforces_dedicated_action_grants",
+          "app_server::session_discovery::session_directory::bound_session::cold_target::tests::owned_budget_ambiguous_case",
+          "app_server::session_discovery::session_directory::bound_session::cold_target::tests::owned_cold_target_history_case",
+          "app_server::session_discovery::session_directory::bound_session::cold_target::tests::owned_cold_target_owner_case",
+          "app_server::session_discovery::session_directory::bound_session::cold_target::tests::owned_terminal_order_case",
+          "app_server::session_discovery::tests::external_lease_holder_fixture",
+          "app_server::session_messages::cold_source::local_owner::tests::owned_local_cold_source_case",
+          "app_server::session_messages::cold_source::tests::owned_cold_source_case",
+          "app_server::session_messages::cold_target_runtime::tests::owned_cold_activation_case",
+          "app_server::session_messages::cold_target_runtime::tests::owned_handoff_reason_case",
+          "app_server::session_messages::ssh_enrolled::tests::owned_enrolled_parent_dispatch"
         ],
         "macos": [
           "app_server::integrations::connectivity::task_capability_scope_runtime::tests::ct85_owned::owned_dispatch",
@@ -66,13 +73,17 @@
           "app_server::integrations::office::installed_resources::tests::actual_native_resource_resolver_probes_plain_node_and_generates_real_file",
           "app_server::integrations::office::native_assets::tests::actual_generated_docx_is_downloadable_by_existing_attachment_contract_with_canonical_source",
           "app_server::integrations::office::native_host::tests::actual_personal_host_generates_and_reads_canonical_source_with_real_dataset_identity",
-          "app_server::integrations::office::node_generator::tests::actual_node_process_generates_three_formats_and_cancels_owned_process",
-          "app_server::integrations::office::node_generator::tests::closed_stdout_does_not_escape_timeout_or_cancellation",
-          "app_server::integrations::office::read_worker::process::tests::actual_driver_reads_and_cancels_its_owned_tree_under_one_budget",
           "app_server::session_messages::service::local_admission_tests::owned_same_workspace_admission",
           "app_server::tests::catalog_list_component_cost",
           "app_server::tests::catalog_list_component_stages",
-          "app_server::thread_goal_status_batch_requests::tests::accepted_turn_tool_goal_and_later_append_keep_the_original_observer"
+          "app_server::thread_goal_status_batch_requests::tests::accepted_turn_tool_goal_and_later_append_keep_the_original_observer",
+          "app_server::integrations::connectivity::installed_resources::digest_tests::benchmark_channel_launch_verification",
+          "app_server::session_discovery::session_directory::bound_session::cold_target::tests::owned_budget_ambiguous_case",
+          "app_server::session_discovery::session_directory::bound_session::cold_target::tests::owned_cold_target_history_case",
+          "app_server::session_discovery::session_directory::bound_session::cold_target::tests::owned_cold_target_owner_case",
+          "app_server::session_discovery::session_directory::bound_session::cold_target::tests::owned_terminal_order_case",
+          "app_server::session_discovery::tests::external_lease_holder_fixture",
+          "app_server::session_messages::cold_source::tests::owned_cold_source_case"
         ],
         "windows": [
           "app_server::integrations::connectivity::task_capability_scope_runtime::tests::ct85_owned::owned_dispatch",
@@ -94,14 +105,18 @@
           "app_server::integrations::office::installed_resources::tests::actual_native_resource_resolver_probes_plain_node_and_generates_real_file",
           "app_server::integrations::office::native_assets::tests::actual_generated_docx_is_downloadable_by_existing_attachment_contract_with_canonical_source",
           "app_server::integrations::office::native_host::tests::actual_personal_host_generates_and_reads_canonical_source_with_real_dataset_identity",
-          "app_server::integrations::office::node_generator::tests::actual_node_process_generates_three_formats_and_cancels_owned_process",
-          "app_server::integrations::office::node_generator::tests::closed_stdout_does_not_escape_timeout_or_cancellation",
-          "app_server::integrations::office::read_worker::process::tests::actual_driver_reads_and_cancels_its_owned_tree_under_one_budget",
           "app_server::session_messages::service::local_admission_tests::owned_same_workspace_admission",
           "app_server::tests::catalog_list_component_cost",
           "app_server::tests::catalog_list_component_stages",
           "app_server::thread_goal_status_batch_requests::tests::accepted_turn_tool_goal_and_later_append_keep_the_original_observer",
-          "profile_binding::tests::actual_chromium_profiles_keep_cookie_identity_exclusive_reconcile_start_and_release_owned_tree"
+          "profile_binding::tests::actual_chromium_profiles_keep_cookie_identity_exclusive_reconcile_start_and_release_owned_tree",
+          "app_server::integrations::connectivity::installed_resources::digest_tests::benchmark_channel_launch_verification",
+          "app_server::session_discovery::session_directory::bound_session::cold_target::tests::owned_budget_ambiguous_case",
+          "app_server::session_discovery::session_directory::bound_session::cold_target::tests::owned_cold_target_history_case",
+          "app_server::session_discovery::session_directory::bound_session::cold_target::tests::owned_cold_target_owner_case",
+          "app_server::session_discovery::session_directory::bound_session::cold_target::tests::owned_terminal_order_case",
+          "app_server::session_discovery::tests::external_lease_holder_fixture",
+          "app_server::session_messages::cold_source::tests::owned_cold_source_case"
         ]
       },
       "prerequisites": {
@@ -128,6 +143,20 @@
           "app_server::integrations::office::lazy_session::tests::group_chat_office_preflight::actual_worker_rejects_invalid_and_foreign_cursors": "Explicit fresh normal CLI through KCODER_OFFICE_READER_TEST_BIN; a test harness cannot act as the pre-bootstrap worker. Owned KCODER_CONFIG_DIR and TMPDIR, zero Provider calls, no paid model. Ignored listing is not a pass.",
           "app_server::integrations::office::lazy_session::tests::group_chat_office_preflight::cancellation_stops_the_observed_real_worker_tree": "Explicit fresh normal CLI through KCODER_OFFICE_READER_TEST_BIN and Linux procfs with process child lists. Run with --nocapture to record the observed owner and worker identities. Unconfirmed cleanup fails this case. No paid model. Ignored listing is not a pass.",
           "app_server::integrations::office::lazy_session::tests::group_chat_office_preflight::ordinary_account_reads_while_protected_user_paths_stay_unwritable": "Explicit fresh normal CLI through KCODER_OFFICE_READER_TEST_BIN and an ordinary non-root account without DAC override; root fails this case by design. Owned KCODER_CONFIG_DIR and TMPDIR, no paid model. Ignored listing is not a pass."
+        },
+        "named_reconciliation_20261201": {
+          "app_server::integrations::connectivity::installed_resources::digest_tests::benchmark_channel_launch_verification": "Opt-in timing probe requires KCODER_CHANNEL_BENCH_COMPONENT and KCODER_CHANNEL_BENCH_MANIFEST_SHA for the explicitly staged component, with no performance acceptance threshold.",
+          "app_server::integrations::resource_policy::native_tests::actual_uid_live_root_office_host_enforces_dedicated_action_grants": "Linux-only Office case moved from organization_policy to resource_policy. Explicit authenticated Linux UID, live Root peer, and sealed actual Node/Office resources are still required.",
+          "app_server::session_discovery::session_directory::bound_session::cold_target::tests::owned_budget_ambiguous_case": "Private re-exec by the ambiguous-budget parent test with seeded durable attempt records and an isolated profile.",
+          "app_server::session_discovery::session_directory::bound_session::cold_target::tests::owned_cold_target_history_case": "Private re-exec by the cold-history parent test with an owned persisted history and exact source scope.",
+          "app_server::session_discovery::session_directory::bound_session::cold_target::tests::owned_cold_target_owner_case": "Private re-exec by the cold-target ownership parent test with a private profile and admitted target lease.",
+          "app_server::session_discovery::session_directory::bound_session::cold_target::tests::owned_terminal_order_case": "Private re-exec by the terminal-order parent test with seeded terminal checkpoints and an isolated profile.",
+          "app_server::session_discovery::tests::external_lease_holder_fixture": "Only the external-process lease parent can launch this child with its exact temporary root, lease target and matching file-backed owner nonce.",
+          "app_server::session_messages::cold_source::local_owner::tests::owned_local_cold_source_case": "Linux-only private child exercises local carrier disappearance using the original Native authority; the owning test supplies isolated profile and workspace.",
+          "app_server::session_messages::cold_source::tests::owned_cold_source_case": "Private re-exec by the management-owned passive source verifier with an isolated workspace and admitted source identity.",
+          "app_server::session_messages::cold_target_runtime::tests::owned_cold_activation_case": "Linux-only private child exercises actual cold-target activation and backoff using the original history, factory and lease in a parent-owned profile.",
+          "app_server::session_messages::cold_target_runtime::tests::owned_handoff_reason_case": "Linux-only private child consumes its owning parent fixture for the original idle handoff and its exact reason.",
+          "app_server::session_messages::ssh_enrolled::tests::owned_enrolled_parent_dispatch": "Linux-only isolated stdio child requires its owning test to provide exact enrollment and private parent authority."
         }
       }
     },

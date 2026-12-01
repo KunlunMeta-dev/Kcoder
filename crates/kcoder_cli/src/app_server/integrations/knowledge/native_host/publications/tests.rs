@@ -464,14 +464,16 @@ fn logical_source_removal_and_archive_preserve_authorized_r1_but_missing_r1_neve
     assert_eq!(historical[0].markdown, publication.pages[0].markdown);
     let library = source.read(&legacy, &library.id)?;
     source.set_archived(&legacy, &library.id, library.revision, false)?;
-    let r2 = source.edit_page(
+    let r2 = source.commit_generated_pages(
         &legacy,
         &library.id,
-        &draft.sources[0].page_id,
-        &draft.sources[0].page_revision,
         "r2",
-        "Current revision",
-        "This current r2 must never replace missing r1.",
+        vec![KnowledgePageDraft {
+            expected_revision: Some(page.revision_id.clone()),
+            title: "Current revision".into(),
+            markdown: "This current r2 must never replace missing r1.".into(),
+            ..page.draft.clone()
+        }],
     )?;
     let hash = format!("{:x}", Sha256::digest(page.draft.markdown.as_bytes()));
     let old_object = f
@@ -497,7 +499,7 @@ fn logical_source_removal_and_archive_preserve_authorized_r1_but_missing_r1_neve
         source
             .read_page(&legacy, &library.id, &draft.sources[0].page_id, None)?
             .revision_id,
-        r2.revision_id
+        r2[0].revision_id
     );
     let read = request(
         &host,

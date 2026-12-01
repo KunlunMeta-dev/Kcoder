@@ -71,7 +71,8 @@ export function createWindowResponsiveness({ dialog, powerMonitor, getGatewayOri
   }
   function attach(window) {
     if (!window || disposed || windows.has(window) || window.isDestroyed()) return window;
-    const entry = { ready: isTrustedGatewayUrl(window.webContents.getURL(), getGatewayOrigin()) && !window.webContents.isLoadingMainFrame(), generation: 0, pending: null, cancel: null, awayAt: null, unhealthy: false, crashed: false };
+    const contents = window.webContents;
+    const entry = { ready: isTrustedGatewayUrl(contents.getURL(), getGatewayOrigin()) && !contents.isLoadingMainFrame(), generation: 0, pending: null, cancel: null, awayAt: null, unhealthy: false, crashed: false };
     windows.set(window, entry);
     const navigate = (_event, _url, inPlace, mainFrame) => {
       if (mainFrame === false || inPlace) return;
@@ -93,14 +94,14 @@ export function createWindowResponsiveness({ dialog, powerMonitor, getGatewayOri
       entry.generation++; entry.cancel?.(); windows.delete(window);
       window.removeListener('blur', blur); window.removeListener('focus', focus);
       window.removeListener('unresponsive', unresponsive); window.removeListener('closed', detach);
-      window.webContents.removeListener('did-start-navigation', navigate);
-      window.webContents.removeListener('did-finish-load', loaded);
-      window.webContents.removeListener('render-process-gone', crashed);
+      contents.removeListener('did-start-navigation', navigate);
+      contents.removeListener('did-finish-load', loaded);
+      contents.removeListener('render-process-gone', crashed);
     };
     entry.detach = detach;
     window.on('blur', blur); window.on('focus', focus); window.on('unresponsive', unresponsive); window.once('closed', detach);
-    window.webContents.on('did-start-navigation', navigate); window.webContents.on('did-finish-load', loaded);
-    window.webContents.on('render-process-gone', crashed);
+    contents.on('did-start-navigation', navigate); contents.on('did-finish-load', loaded);
+    contents.on('render-process-gone', crashed);
     return window;
   }
   const resume = () => { for (const window of windows.keys()) void probe(window); };

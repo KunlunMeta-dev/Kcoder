@@ -307,7 +307,8 @@ fn output_text(output: &ToolOutput) -> String {
 
 #[tokio::test]
 async fn spawn_runs_work_and_sends_completion() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, mut rx) = BackgroundJobManager::new(state.clone());
 
     let id = manager
@@ -331,7 +332,8 @@ async fn spawn_runs_work_and_sends_completion() {
 
 #[tokio::test]
 async fn running_job_can_publish_bounded_progress() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, mut rx) = BackgroundJobManager::new(state);
     let (finish_tx, finish_rx) = tokio::sync::oneshot::channel();
 
@@ -375,7 +377,8 @@ async fn running_job_can_publish_bounded_progress() {
 
 #[tokio::test]
 async fn running_subagent_can_publish_steer_applied_without_becoming_terminal() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, mut rx) = BackgroundJobManager::new(state);
     let release = Arc::new(tokio::sync::Notify::new());
     let wait_release = Arc::clone(&release);
@@ -410,7 +413,8 @@ async fn running_subagent_can_publish_steer_applied_without_becoming_terminal() 
 
 #[tokio::test]
 async fn paused_subagent_can_be_cancelled_without_a_live_handle() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, mut rx) = BackgroundJobManager::new(state.clone());
     let mut task = Task::new("agent-paused-stop", "General agent: paused");
     task.kind = TaskKind::Subagent;
@@ -437,7 +441,8 @@ async fn paused_subagent_can_be_cancelled_without_a_live_handle() {
 
 #[tokio::test]
 async fn subagent_association_and_bounded_detail_are_broadcast() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, mut rx) = BackgroundJobManager::new(state);
     let release = Arc::new(tokio::sync::Notify::new());
     let wait_release = Arc::clone(&release);
@@ -495,7 +500,8 @@ async fn subagent_association_and_bounded_detail_are_broadcast() {
 
 #[tokio::test]
 async fn worker_committed_cancellation_sends_cancelled_event() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, mut rx) = BackgroundJobManager::new(state.clone());
     let job_id = "self-cancelled".to_string();
     let state_for_work = state.clone();
@@ -669,7 +675,8 @@ async fn task_output_reads_bash_output_while_promoted_process_is_running() {
 
 #[tokio::test]
 async fn completed_generic_foreground_task_is_evicted_after_inline_delivery() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, mut rx) = BackgroundJobManager::new(state.clone());
     let id = manager
         .spawn_foreground_with_cap(
@@ -696,7 +703,8 @@ async fn completed_generic_foreground_task_is_evicted_after_inline_delivery() {
 
 #[tokio::test]
 async fn spawn_updates_task_in_app_state() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, mut rx) = BackgroundJobManager::new(state.clone());
 
     let id = manager
@@ -713,7 +721,8 @@ async fn spawn_updates_task_in_app_state() {
 
 #[tokio::test]
 async fn foreground_subagent_disables_parent_notification_before_start() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, mut rx) = BackgroundJobManager::new(state.clone());
 
     manager
@@ -737,7 +746,8 @@ async fn foreground_subagent_disables_parent_notification_before_start() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn immediately_completed_jobs_do_not_leave_stale_handles() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, mut rx) = BackgroundJobManager::new(state);
     let jobs = 2_000usize;
 
@@ -774,7 +784,8 @@ async fn immediately_completed_jobs_do_not_leave_stale_handles() {
 
 #[tokio::test]
 async fn panicked_subagent_commits_failed_state_and_closes_message_queue() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, mut rx) = BackgroundJobManager::new(state.clone());
     let id = "agent-panics";
 
@@ -816,7 +827,8 @@ async fn panicked_subagent_commits_failed_state_and_closes_message_queue() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 8)]
 async fn concurrent_admission_never_exceeds_cap() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, _rx) = BackgroundJobManager::new(state);
     let barrier = Arc::new(tokio::sync::Barrier::new(17));
     let mut attempts = Vec::new();
@@ -846,7 +858,8 @@ async fn concurrent_admission_never_exceeds_cap() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn concurrent_same_id_admits_exactly_one_job() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, _rx) = BackgroundJobManager::new(state);
     let barrier = Arc::new(tokio::sync::Barrier::new(3));
     let mut attempts = Vec::new();
@@ -880,7 +893,8 @@ async fn concurrent_same_id_admits_exactly_one_job() {
 
 #[tokio::test]
 async fn session_generation_suppresses_old_terminal_events() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, mut rx) = BackgroundJobManager::new(state);
     manager
         .spawn("old session", Box::pin(std::future::pending()))
@@ -1109,7 +1123,8 @@ async fn same_id_continuation_never_overtakes_previous_terminal_event() {
 
 #[tokio::test]
 async fn abort_stops_running_job() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, mut rx) = BackgroundJobManager::new(state.clone());
 
     let id = manager
@@ -1236,7 +1251,8 @@ async fn viewed_run_stop_compares_the_handle_identity_and_never_stops_foreground
 
 #[tokio::test]
 async fn abort_retains_subagent_delivery_in_dead_letter() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, mut rx) = BackgroundJobManager::new(state.clone());
     let id = "cancel-with-delivery".to_string();
     manager
@@ -1268,7 +1284,8 @@ async fn abort_retains_subagent_delivery_in_dead_letter() {
 
 #[tokio::test]
 async fn abort_stops_live_handle_even_if_session_state_was_replaced() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, mut rx) = BackgroundJobManager::new(state.clone());
     let id = manager
         .spawn(
@@ -1534,7 +1551,8 @@ async fn task_stop_allows_slow_subagent_checkpoint_to_finish() {
 
 #[tokio::test]
 async fn cancelling_subagent_keeps_capacity_until_cleanup_finishes() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, _rx) = BackgroundJobManager::new(state.clone());
     let manager = Arc::new(manager);
     let cancellation = tokio_util::sync::CancellationToken::new();
@@ -1756,7 +1774,8 @@ async fn task_stop_kills_native_powershell_process_tree() {
 
 #[tokio::test]
 async fn cancel_for_goal_stop_removes_task_without_failed_event() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, mut rx) = BackgroundJobManager::new(state.clone());
 
     let id = manager
@@ -1783,7 +1802,8 @@ async fn cancel_for_goal_stop_removes_task_without_failed_event() {
 
 #[tokio::test]
 async fn spawn_with_cap_rejects_when_limit_hit() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, _rx) = BackgroundJobManager::new(state.clone());
 
     // The first spawn must succeed.
@@ -1819,7 +1839,8 @@ async fn spawn_with_cap_rejects_when_limit_hit() {
 
 #[tokio::test]
 async fn subagent_cap_ignores_generic_background_jobs() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, _rx) = BackgroundJobManager::new(state.clone());
 
     let _generic = manager
@@ -1850,7 +1871,8 @@ async fn subagent_cap_ignores_generic_background_jobs() {
 
 #[tokio::test]
 async fn spawn_subagent_with_cap_rejects_when_subagent_limit_hit() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, _rx) = BackgroundJobManager::new(state.clone());
 
     let _first = manager
@@ -1883,7 +1905,8 @@ async fn spawn_subagent_with_cap_rejects_when_subagent_limit_hit() {
 
 #[tokio::test]
 async fn spawn_subagent_with_unbounded_cap_still_uses_hard_limit() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, _rx) = BackgroundJobManager::new(state.clone());
 
     for i in 0..MAX_CONCURRENT_SUBAGENTS {
@@ -1918,7 +1941,8 @@ async fn spawn_subagent_with_unbounded_cap_still_uses_hard_limit() {
 
 #[tokio::test]
 async fn spawn_with_cap_zero_disables_check() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, _rx) = BackgroundJobManager::new(state.clone());
 
     for i in 0..5 {
@@ -1933,7 +1957,8 @@ async fn spawn_with_cap_zero_disables_check() {
 
 #[tokio::test]
 async fn aborting_workflow_runs_cancellation_hook_before_marking_task_cancelled() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, _rx) = BackgroundJobManager::new(state.clone());
     let hook_called = Arc::new(AtomicBool::new(false));
     let hook_flag = Arc::clone(&hook_called);
@@ -1961,7 +1986,8 @@ async fn aborting_workflow_runs_cancellation_hook_before_marking_task_cancelled(
 
 #[tokio::test]
 async fn foreground_subagent_can_be_promoted_without_restart() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, mut rx) = BackgroundJobManager::new(state.clone());
     let release = Arc::new(tokio::sync::Notify::new());
     let run_release = Arc::clone(&release);
@@ -2001,7 +2027,8 @@ async fn foreground_subagent_can_be_promoted_without_restart() {
 
 #[tokio::test]
 async fn promotion_republishes_completion_that_won_timeout_race() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, mut rx) = BackgroundJobManager::new(state.clone());
     let id = "job-promote-completed";
 
@@ -2041,7 +2068,8 @@ async fn promotion_republishes_completion_that_won_timeout_race() {
 
 #[tokio::test]
 async fn promoted_subagent_is_readable_and_stoppable_through_task_tools() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, mut rx) = BackgroundJobManager::new(state.clone());
     let manager = Arc::new(manager);
     let ctx = ToolContext::new(state.clone()).with_background_job_manager(manager.clone());
@@ -2093,7 +2121,8 @@ async fn promoted_subagent_is_readable_and_stoppable_through_task_tools() {
 
 #[tokio::test]
 async fn repeated_promotion_preserves_delivery_and_does_not_republish() {
-    let state = AppState::new("/tmp");
+    let workspace = tempfile::tempdir().unwrap();
+    let state = AppState::new(workspace.path());
     let (manager, mut rx) = BackgroundJobManager::new(state.clone());
     let mut task = Task::new("repeat-promotion", "fixture");
     task.kind = TaskKind::Subagent;

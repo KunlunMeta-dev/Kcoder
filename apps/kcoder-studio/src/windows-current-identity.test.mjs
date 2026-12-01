@@ -25,7 +25,7 @@ test('actual Windows process token and Known Folders are readable', {
   assert.equal(startup.env.KCODER_CONFIG_DIR, startup.env.KCODER_HOME);
   const selected = defaultStorageLocation({ home: result.userProfile, platformCache: result.localAppData });
   assert.equal(selected.dataRoot, startup.env.KCODER_HOME);
-  assert.equal(selected.cacheRoot, win32.join(result.localAppData, 'kcoder'));
+  assert.equal(selected.cacheRoot, win32.join(result.localAppData, 'kcoder', 'cache'));
   assert.equal(original.KCODER_HOME, undefined);
 });
 

@@ -761,7 +761,7 @@ fn group_runtime_rechecks_effective_expert_pin_and_live_native_authority() -> Re
 }
 
 #[test]
-fn group_chat_preflight_selection_does_not_resolve_an_explicit_model() -> Result<()> {
+fn group_chat_preflight_rejects_an_unavailable_explicit_model_before_binding() -> Result<()> {
     let fixture = OwnedProfile::new()?;
     let native = capture_scope(&fixture.engine)?;
     let store = resource_store(&native)?;
@@ -784,14 +784,21 @@ fn group_chat_preflight_selection_does_not_resolve_an_explicit_model() -> Result
         "1.0",
     )?);
 
-    // Selection validates identity and shape, so success is no proof the model exists.
-    assert!(selection(&fixture.engine, Some(&unknown))?.is_some());
-    assert_eq!(
-        rejected(bind(fixture.engine.clone(), &unknown)),
-        "unknown provider in model selection"
-    );
+    let Err(selection_error) = selection(&fixture.engine, Some(&unknown)) else {
+        anyhow::bail!("unavailable model must not pass selection");
+    };
+    let Err(binding_error) = bind(fixture.engine.clone(), &unknown) else {
+        anyhow::bail!("unavailable model must not bind");
+    };
+    for error in [&selection_error, &binding_error] {
+        assert_eq!(
+            binding_error_code(error),
+            "AGENT_MODEL_SELECTION_UNAVAILABLE"
+        );
+    }
     assert_eq!(fixture.engine.state.agent_configuration(), (0, None));
 
+    assert!(selection(&fixture.engine, Some(&current))?.is_some());
     let bound = bind(fixture.engine.clone(), &current)?;
     assert_eq!(bound.settings.read().unwrap().model, MODEL);
     assert_eq!(fixture.model_calls(), 0);

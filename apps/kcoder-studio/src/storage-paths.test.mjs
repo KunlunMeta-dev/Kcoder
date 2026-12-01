@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { mkdir, mkdtemp, readFile, writeFile, lstat, readdir, rm, symlink } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, writeFile, lstat, readdir, rm, stat, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, posix, win32 } from 'node:path';
 import { defaultStorageLocation, readStorageLocationRecord, resolveStoragePaths, loadStoragePaths, loadStorageContext,

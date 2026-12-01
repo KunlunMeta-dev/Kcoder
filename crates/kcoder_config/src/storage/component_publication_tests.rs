@@ -9,6 +9,23 @@ const ID: &str = "publication-fixture";
 const DOMAIN: &str = "native";
 const BODY: &[u8] = b"original persistent bytes";
 
+#[cfg(windows)]
+fn assert_native_fences_block_rename(source: &Path, destination: &Path) {
+    use windows_sys::Win32::Foundation::{ERROR_ACCESS_DENIED, ERROR_SHARING_VIOLATION};
+
+    let error =
+        fs::rename(source, destination).expect_err("an open target fence must block rename");
+    assert!(
+        matches!(
+            error.raw_os_error().map(|code| code as u32),
+            Some(ERROR_ACCESS_DENIED | ERROR_SHARING_VIOLATION)
+        ),
+        "unexpected error while the original target fences are held: {error}"
+    );
+    assert!(source.is_dir());
+    assert!(!destination.exists());
+}
+
 #[test]
 fn changing_copy_receipt_invalidates_its_held_source_proof() {
     let fixture = Fixture::new();
@@ -383,6 +400,12 @@ fn active_publication_scopes_retain_paths_and_identity_after_a_directory_is_rena
 
     drop(staging);
     let renamed = fixture.parent.join("renamed-owned-directory");
+    #[cfg(windows)]
+    {
+        assert_native_fences_block_rename(&fixture.stage_path(), &renamed);
+        assert_eq!(coordinator.current().unwrap().unwrap(), receipt);
+        drop(coordinator);
+    }
     fs::rename(fixture.stage_path(), &renamed).unwrap();
     assert_eq!(
         active_component_directory_scopes(&receipt).unwrap(),
@@ -403,6 +426,7 @@ fn active_publication_scopes_retain_paths_and_identity_after_a_directory_is_rena
             .unwrap(),
         receipt
     );
+    #[cfg(not(windows))]
     assert_eq!(
         coordinator.current().unwrap_err().to_string(),
         "STORAGE_ROOT_CHANGED"
@@ -1936,11 +1960,14 @@ fn published_fact_binds_original_copy_provenance_and_rechecks_its_named_identity
         fixture.intent(&coordinator).staging_identity
     );
     fact.verify().unwrap();
-    fs::rename(
-        fixture.destination(),
-        fixture.root.path().join("original-published-fact-root"),
-    )
-    .unwrap();
+    let original = fixture.root.path().join("original-published-fact-root");
+    #[cfg(windows)]
+    {
+        assert_native_fences_block_rename(fixture.destination(), &original);
+        fact.verify().unwrap();
+        drop(coordinator);
+    }
+    fs::rename(fixture.destination(), original).unwrap();
     fs::create_dir(fixture.destination()).unwrap();
     fs::write(fixture.destination().join("settings.json"), BODY).unwrap();
 
@@ -2033,11 +2060,14 @@ fn metadata_observer_never_creates_missing_controls_or_adopts_a_replaced_final_r
         .publish_component(ID, DOMAIN, &BTreeSet::new())
         .unwrap();
     let before = observe_published_storage_component(&fixture.home, ID, DOMAIN).unwrap();
-    fs::rename(
-        fixture.destination(),
-        fixture.parent.join("retained-original"),
-    )
-    .unwrap();
+    let original = fixture.parent.join("retained-original");
+    #[cfg(windows)]
+    {
+        assert_native_fences_block_rename(fixture.destination(), &original);
+        before.verify().unwrap();
+        drop(coordinator);
+    }
+    fs::rename(fixture.destination(), original).unwrap();
     fs::create_dir(fixture.destination()).unwrap();
     fs::write(
         fixture.destination().join("unknown.txt"),
@@ -2231,14 +2261,18 @@ fn same_bytes_at_a_replaced_staging_root_do_not_inherit_ownership() {
         .unwrap();
     let intent = fixture.intent(&coordinator);
     let receipt = coordinator.current().unwrap().unwrap();
-    fs::rename(
-        fixture.stage_path(),
-        fixture.root.path().join("detached-original-stage"),
-    )
-    .unwrap();
+    let detached = fixture.root.path().join("detached-original-stage");
+    #[cfg(windows)]
+    {
+        assert_native_fences_block_rename(&fixture.stage_path(), &detached);
+        assert_eq!(coordinator.current().unwrap().unwrap(), receipt);
+        drop(coordinator);
+    }
+    fs::rename(fixture.stage_path(), detached).unwrap();
     fs::create_dir(fixture.stage_path()).unwrap();
     fs::write(fixture.stage_path().join("settings.json"), BODY).unwrap();
 
+    #[cfg(not(windows))]
     assert_eq!(
         coordinator
             .publish_component(ID, DOMAIN, &BTreeSet::new())
@@ -2256,6 +2290,7 @@ fn same_bytes_at_a_replaced_staging_root_do_not_inherit_ownership() {
         original.directory_identity().unwrap(),
         intent.staging_identity
     );
+    #[cfg(not(windows))]
     drop(coordinator);
     let mut recovered = fixture.coordinator_when_unowned();
     assert_eq!(
@@ -2285,6 +2320,11 @@ fn same_bytes_at_a_replaced_staging_root_do_not_inherit_ownership() {
 fn a_staging_substitution_immediately_before_rename_is_not_moved_or_adopted() {
     let fixture = Fixture::new();
     let mut coordinator = fixture.stopped();
+    let original = fixture.root.path().join("original-stage-before-rename");
+    #[cfg(windows)]
+    let substitution = PublicationCheckpoint::TargetFencesReleasedBeforeRename;
+    #[cfg(not(windows))]
+    let substitution = PublicationCheckpoint::BeforeRename;
     let result = publish_with_hook(
         &mut coordinator,
         ID,
@@ -2292,11 +2332,12 @@ fn a_staging_substitution_immediately_before_rename_is_not_moved_or_adopted() {
         &BTreeSet::new(),
         |_| Ok(()),
         |phase| {
+            #[cfg(windows)]
             if phase == PublicationCheckpoint::BeforeRename {
-                fs::rename(
-                    fixture.stage_path(),
-                    fixture.root.path().join("original-stage-before-rename"),
-                )?;
+                assert_native_fences_block_rename(&fixture.stage_path(), &original);
+            }
+            if phase == substitution {
+                fs::rename(fixture.stage_path(), &original)?;
                 fs::create_dir(fixture.stage_path())?;
                 fs::write(fixture.stage_path().join("keep"), b"unknown racing stage")?;
             }
@@ -2310,16 +2351,7 @@ fn a_staging_substitution_immediately_before_rename_is_not_moved_or_adopted() {
         fs::read(fixture.stage_path().join("keep")).unwrap(),
         b"unknown racing stage"
     );
-    assert_eq!(
-        fs::read(
-            fixture
-                .root
-                .path()
-                .join("original-stage-before-rename/settings.json")
-        )
-        .unwrap(),
-        BODY
-    );
+    assert_eq!(fs::read(original.join("settings.json")).unwrap(), BODY);
     fixture.assert_source_preserved();
 }
 
@@ -2400,13 +2432,37 @@ fn replacing_the_target_parent_cannot_redirect_an_original_publication() {
     let original = prepared(&mut coordinator);
     let intent = fixture.intent(&coordinator);
     let receipt = coordinator.current().unwrap().unwrap();
-    fs::rename(
-        &fixture.parent,
-        fixture.root.path().join("old-target-parent"),
-    )
-    .unwrap();
+    let detached = fixture.root.path().join("old-target-parent");
+    #[cfg(windows)]
+    {
+        assert_native_fences_block_rename(&fixture.parent, &detached);
+        assert_eq!(coordinator.current().unwrap().unwrap(), receipt);
+        drop(original);
+        drop(coordinator);
+    }
+    fs::rename(&fixture.parent, &detached).unwrap();
     fs::create_dir(&fixture.parent).unwrap();
 
+    #[cfg(windows)]
+    {
+        let mut recovered = fixture.coordinator_when_unowned();
+        assert_eq!(
+            recovered
+                .publish_component(ID, DOMAIN, &BTreeSet::new())
+                .unwrap_err()
+                .to_string(),
+            "STORAGE_TARGET_CHANGED"
+        );
+        let original = PrivateDirectory::open_existing(
+            &detached.join(fixture.stage_path().file_name().unwrap()),
+        )
+        .unwrap();
+        assert_eq!(
+            original.directory_identity().unwrap(),
+            intent.staging_identity
+        );
+    }
+    #[cfg(not(windows))]
     assert_eq!(
         coordinator
             .publish_component(ID, DOMAIN, &BTreeSet::new())
@@ -2414,6 +2470,7 @@ fn replacing_the_target_parent_cannot_redirect_an_original_publication() {
             .to_string(),
         "STORAGE_ROOT_CHANGED"
     );
+    #[cfg(not(windows))]
     assert_eq!(
         coordinator.current().unwrap_err().to_string(),
         "STORAGE_ROOT_CHANGED"
@@ -2427,6 +2484,7 @@ fn replacing_the_target_parent_cannot_redirect_an_original_publication() {
 
     assert!(!fixture.stage_path().exists());
     assert!(!fixture.destination().exists());
+    #[cfg(not(windows))]
     assert_eq!(
         original.directory_identity().unwrap(),
         intent.staging_identity

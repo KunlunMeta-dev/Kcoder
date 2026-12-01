@@ -386,8 +386,7 @@ fn file_mtime_is_preserved_before_prepared_identity_is_recorded() {
 }
 
 #[test]
-fn copied_directories_retain_identity_and_mtime_after_retry() {
-    use std::time::{Duration, UNIX_EPOCH};
+fn copied_directories_retain_identity_and_supported_metadata_after_retry() {
     let fixture = Fixture::new();
     fs::create_dir_all(fixture.source_path("state/child")).unwrap();
     fs::write(
@@ -395,7 +394,11 @@ fn copied_directories_retain_identity_and_mtime_after_retry() {
         b"sealed tree bytes",
     )
     .unwrap();
-    let modified = UNIX_EPOCH + Duration::new(1_650_000_000, 123_456_700);
+    // Directory modification times are restored on Unix. File times are
+    // separately verified on every supported copy platform.
+    #[cfg(unix)]
+    let modified = std::time::UNIX_EPOCH + std::time::Duration::new(1_650_000_000, 123_456_700);
+    #[cfg(unix)]
     for path in ["state", "state/child"] {
         let source = fixture.source_path(path);
         fs::File::open(source)
@@ -418,6 +421,7 @@ fn copied_directories_retain_identity_and_mtime_after_retry() {
         .unwrap()
         .directory_identity()
         .unwrap();
+    #[cfg(unix)]
     for path in ["state", "state/child"] {
         let target = fs::metadata(fixture.stage_path(path)).unwrap();
         assert_eq!(target.modified().unwrap(), modified);

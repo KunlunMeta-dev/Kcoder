@@ -877,10 +877,16 @@ fn signal_unix_group(process_group: libc::pid_t, signal: libc::c_int) -> std::io
         return Ok(());
     }
     let error = std::io::Error::last_os_error();
-    if error.raw_os_error() == Some(libc::ESRCH) {
-        Ok(())
-    } else {
-        Err(error)
+    match error.raw_os_error() {
+        Some(libc::ESRCH) => Ok(()),
+        // Darwin may refuse a signal to a group containing only zombies.
+        #[cfg(any(target_os = "macos", target_os = "ios"))]
+        Some(libc::EPERM)
+            if unix_group_liveness(process_group) == ProcessGroupLiveness::NoLiveProcesses =>
+        {
+            Ok(())
+        }
+        _ => Err(error),
     }
 }
 
@@ -931,31 +937,37 @@ fn query_unix_group_has_live_processes(process_group: libc::pid_t) -> std::io::R
 
     let mut capacity = 32usize;
     loop {
-        let mut pids = vec![MaybeUninit::<libc::pid_t>::uninit(); capacity];
-        let byte_capacity = pids
-            .len()
+        let mut pids = vec![0; capacity];
+        let byte_capacity = capacity
             .checked_mul(size_of::<libc::pid_t>())
             .and_then(|bytes| libc::c_int::try_from(bytes).ok())
             .ok_or_else(|| std::io::Error::other("Darwin process snapshot is too large"))?;
-        let bytes = unsafe {
-            libc::proc_listpgrppids(
-                process_group,
-                pids.as_mut_ptr() as *mut c_void,
-                byte_capacity,
-            )
+        // libproc takes bytes but returns a count of PIDs. It also maps syscall
+        // errors to zero, so distinguish an empty group from a failed snapshot.
+        let listed = unsafe {
+            *libc::__error() = 0;
+            libc::proc_listpgrppids(process_group, pids.as_mut_ptr().cast(), byte_capacity)
         };
-        if bytes < 0 {
-            return Err(std::io::Error::last_os_error());
+        if listed <= 0 {
+            let error = std::io::Error::last_os_error();
+            return match (listed, error.raw_os_error()) {
+                (0, Some(0 | libc::ESRCH)) => Ok(false),
+                _ => Err(error),
+            };
         }
-        if bytes == byte_capacity {
+        let count = listed as usize;
+        if count > capacity {
+            return Err(std::io::Error::other(
+                "Darwin process snapshot exceeded its buffer",
+            ));
+        }
+        if count == capacity {
             capacity = capacity
                 .checked_mul(2)
                 .ok_or_else(|| std::io::Error::other("Darwin process snapshot overflow"))?;
             continue;
         }
-        let count = checked_record_count(bytes as usize, size_of::<libc::pid_t>(), capacity)?;
         for pid in pids.into_iter().take(count) {
-            let pid = unsafe { pid.assume_init() };
             let mut info = MaybeUninit::<libc::proc_bsdinfo>::uninit();
             let expected = size_of::<libc::proc_bsdinfo>();
             let read = unsafe {
@@ -1087,8 +1099,6 @@ fn snapshot_error_is_growth(error: &std::io::Error) -> bool {
 }
 
 #[cfg(any(
-    target_os = "macos",
-    target_os = "ios",
     target_os = "freebsd",
     target_os = "dragonfly",
     target_os = "openbsd",
@@ -1253,8 +1263,6 @@ fn run_owned_command(command: Command, deadline: Deadline) -> std::io::Result<Ou
 
 #[cfg(windows)]
 fn apply_windows_msvc_environment(command: &mut Command, deadline: Deadline) -> Result<()> {
-    use std::os::windows::process::CommandExt;
-
     let program_files_x86 = std::env::var_os("ProgramFiles(x86)")
         .map(PathBuf::from)
         .context("ProgramFiles(x86) is unavailable while locating Visual Studio")?;
@@ -1275,6 +1283,7 @@ fn apply_windows_msvc_environment(command: &mut Command, deadline: Deadline) -> 
         "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
         "-property",
         "installationPath",
+        "-utf8",
     ]);
     apply_clean_command_env(&mut locate, Path::new(r"C:\"));
     let locate_output = run_owned_command(locate, deadline)
@@ -1299,15 +1308,32 @@ fn apply_windows_msvc_environment(command: &mut Command, deadline: Deadline) -> 
         anyhow::bail!("VsDevCmd.bat was not found at {}", dev_cmd.display());
     }
 
-    let comspec = std::env::var_os("ComSpec").unwrap_or_else(|| "cmd.exe".into());
-    let script = format!(
-        "call \"{}\" -arch=x64 -host_arch=x64 >nul && set",
-        dev_cmd.display()
+    const DEV_COMMAND: &str = "KCODER_SPEC_VSDEV_COMMAND";
+    let script = dev_cmd
+        .to_str()
+        .context("VsDevCmd.bat path is not valid Unicode")?;
+    anyhow::ensure!(
+        !script.contains(['"', '%', '\r', '\n']),
+        "VsDevCmd.bat path cannot be used in the Windows toolchain command"
     );
-    let mut capture = Command::new(comspec);
-    capture.args(["/d", "/c"]);
-    capture.raw_arg(&script);
+    let mut capture = Command::new(windows_command_interpreter());
+    // The supervisor passes structured argv. Let cmd expand the fixed variable
+    // to a quoted path after argv is received; raw_arg quoting is not forwarded.
+    capture.args([
+        "/d",
+        "/u",
+        "/v:off",
+        "/c",
+        "call",
+        "%KCODER_SPEC_VSDEV_COMMAND%",
+        "-arch=x64",
+        "-host_arch=x64",
+        ">nul",
+        "&&",
+        "set",
+    ]);
     apply_clean_command_env(&mut capture, Path::new(r"C:\"));
+    capture.env(DEV_COMMAND, format!("\"{script}\""));
     let capture_output = run_owned_command(capture, deadline)
         .with_context(|| format!("failed to initialize MSVC through {}", dev_cmd.display()))?;
     if !capture_output.status.success() {
@@ -1316,15 +1342,33 @@ fn apply_windows_msvc_environment(command: &mut Command, deadline: Deadline) -> 
             String::from_utf8_lossy(&capture_output.stderr)
         );
     }
-    for (name, value) in parse_windows_environment_block(&capture_output.stdout) {
-        command.env(name, value);
+    let mut encoded = capture_output.stdout.chunks_exact(2);
+    let wide = encoded
+        .by_ref()
+        .map(|bytes| u16::from_le_bytes([bytes[0], bytes[1]]))
+        .collect::<Vec<_>>();
+    anyhow::ensure!(
+        encoded.remainder().is_empty(),
+        "incomplete MSVC environment output"
+    );
+    let environment = String::from_utf16(&wide).context("invalid MSVC environment output")?;
+    for (name, value) in parse_windows_environment_block(&environment) {
+        if !name.eq_ignore_ascii_case(DEV_COMMAND) {
+            command.env(name, value);
+        }
     }
     Ok(())
 }
 
+#[cfg(windows)]
+fn windows_command_interpreter() -> std::ffi::OsString {
+    std::env::var_os("ComSpec").unwrap_or_else(|| "cmd.exe".into())
+}
+
 #[cfg(any(windows, test))]
-fn parse_windows_environment_block(output: &[u8]) -> Vec<(String, String)> {
-    String::from_utf8_lossy(output)
+fn parse_windows_environment_block(output: &str) -> Vec<(String, String)> {
+    output
+        .trim_start_matches('\u{feff}')
         .lines()
         .filter_map(|line| {
             let (name, value) = line.trim_end_matches('\r').split_once('=')?;
@@ -1644,33 +1688,45 @@ mod tests {
     }
 
     #[cfg(windows)]
-    fn windows_powershell() -> PathBuf {
-        PathBuf::from(std::env::var_os("SystemRoot").expect("SystemRoot must be set"))
-            .join(r"System32\WindowsPowerShell\v1.0\powershell.exe")
+    const WINDOWS_PROCESS_FIXTURE_MODE: &str = "KCODER_TEST_SPEC_WINDOWS_PROCESS_FIXTURE";
+
+    #[cfg(windows)]
+    fn windows_fixture_command(mode: &str) -> Command {
+        let mut command = Command::new(std::env::current_exe().unwrap());
+        command.args([
+            "--exact",
+            "process::tests::windows_owned_process_fixture",
+            "--nocapture",
+        ]);
+        apply_clean_command_env(&mut command, &std::env::current_dir().unwrap());
+        command.env(WINDOWS_PROCESS_FIXTURE_MODE, mode);
+        command
     }
 
     #[cfg(windows)]
-    fn windows_command(script: &str, extra_env: &[(&str, &Path)]) -> Command {
-        let mut command = Command::new(windows_powershell());
-        command
-            .args([
-                "-NoLogo",
-                "-NoProfile",
-                "-NonInteractive",
-                "-Command",
-                script,
-            ])
-            .current_dir(std::env::current_dir().unwrap())
-            .env_clear();
-        for name in ["SystemRoot", "WINDIR", "TEMP", "TMP"] {
-            if let Some(value) = std::env::var_os(name) {
-                command.env(name, value);
+    #[test]
+    fn windows_owned_process_fixture() {
+        use std::io::Write;
+
+        match std::env::var(WINDOWS_PROCESS_FIXTURE_MODE).as_deref() {
+            Ok("running-tree" | "leader-first") => {
+                let marker = std::env::var_os("KCODER_PID_MARKER").unwrap();
+                let child = windows_fixture_command("descendant").spawn().unwrap();
+                fs::write(marker, format!("{}\n{}\n", std::process::id(), child.id())).unwrap();
+                if std::env::var(WINDOWS_PROCESS_FIXTURE_MODE).as_deref() == Ok("running-tree") {
+                    thread::sleep(Duration::from_secs(60));
+                }
+                // The test's original Job must keep owning this descendant after the leader exits.
+                drop(child);
             }
+            Ok("descendant") => thread::sleep(Duration::from_secs(60)),
+            Ok("output") => {
+                std::io::stdout().write_all(&vec![b'o'; 1_500_000]).unwrap();
+                std::io::stderr().write_all(&vec![b'e'; 1_500_000]).unwrap();
+            }
+            Ok(mode) => panic!("unknown Windows process fixture: {mode}"),
+            Err(_) => {}
         }
-        for (name, value) in extra_env {
-            command.env(name, value);
-        }
-        command
     }
 
     #[cfg(windows)]
@@ -2483,9 +2539,9 @@ mod tests {
     fn windows_adapter_timeout_kills_running_leader_and_descendant() {
         let dir = tmp_dir();
         let marker = dir.path().join("running-tree.pids");
-        let script = "$nested = Start-Process (Join-Path $PSHOME 'powershell.exe') -ArgumentList '-NoProfile','-Command','Start-Sleep -Seconds 60' -PassThru; Set-Content -LiteralPath $env:KCODER_PID_MARKER -Value @($PID,$nested.Id); Start-Sleep -Seconds 60";
-        let command = windows_command(script, &[("KCODER_PID_MARKER", marker.as_path())]);
-        let error = run_owned_command(command, Deadline::after(Duration::from_millis(700)))
+        let mut command = windows_fixture_command("running-tree");
+        command.env("KCODER_PID_MARKER", &marker);
+        let error = run_owned_command(command, Deadline::after(Duration::from_secs(2)))
             .expect_err("Windows leader and descendant must time out");
         assert!(error.to_string().contains("timed out"));
         let pids = windows_recorded_pids(&marker);
@@ -2498,9 +2554,9 @@ mod tests {
     fn windows_adapter_does_not_finish_when_leader_exits_before_descendant() {
         let dir = tmp_dir();
         let marker = dir.path().join("leader-first.pids");
-        let script = "$nested = Start-Process (Join-Path $PSHOME 'powershell.exe') -ArgumentList '-NoProfile','-Command','Start-Sleep -Seconds 60' -PassThru; Set-Content -LiteralPath $env:KCODER_PID_MARKER -Value @($PID,$nested.Id)";
-        let command = windows_command(script, &[("KCODER_PID_MARKER", marker.as_path())]);
-        let error = run_owned_command(command, Deadline::after(Duration::from_millis(700)))
+        let mut command = windows_fixture_command("leader-first");
+        command.env("KCODER_PID_MARKER", &marker);
+        let error = run_owned_command(command, Deadline::after(Duration::from_secs(2)))
             .expect_err("surviving descendant must keep the adapter active until timeout cleanup");
         assert!(error.to_string().contains("timed out"));
         let pids = windows_recorded_pids(&marker);
@@ -2511,9 +2567,7 @@ mod tests {
     #[cfg(windows)]
     #[test]
     fn windows_adapter_drains_and_bounds_stdout_and_stderr() {
-        let script =
-            "[Console]::Out.Write(('o' * 1500000)); [Console]::Error.Write(('e' * 1500000))";
-        let command = windows_command(script, &[]);
+        let command = windows_fixture_command("output");
         let output = run_owned_command(command, Deadline::after(Duration::from_secs(15))).unwrap();
         assert!(output.status.success());
         assert!(output.stdout.len() <= OUTPUT_LIMIT_BYTES);
@@ -2527,13 +2581,16 @@ mod tests {
     fn command_output_is_bounded_and_marks_truncation() {
         let dir = tmp_dir();
         let fake_cargo = dir.path().join("cargo");
-        make_executable(
-            &fake_cargo,
-            "#!/bin/sh\nblock='abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789'\ni=0\nwhile [ \"$i\" -lt 20000 ]; do printf '%s%s%s%s\\n' \"$block\" \"$block\" \"$block\" \"$block\"; i=$((i + 1)); done\n",
-        );
+        // Drain more than the retained limit without timing the VM's shell loop.
+        std::fs::write(
+            dir.path().join("oversized-output"),
+            vec![b'x'; OUTPUT_LIMIT_BYTES * 2],
+        )
+        .unwrap();
+        make_executable(&fake_cargo, "#!/bin/sh\nexec cat oversized-output\n");
 
         let output =
-            run_cargo_command_with_timeout(dir.path(), &fake_cargo, &[], Duration::from_secs(5))
+            run_cargo_command_with_timeout(dir.path(), &fake_cargo, &[], Duration::from_secs(15))
                 .expect("大输出命令应持续 drain 并正常结束");
 
         assert!(output.status.success());
@@ -2634,15 +2691,26 @@ mod tests {
     #[test]
     fn cargo_precheck_keeps_windows_toolchain_and_user_environment() {
         let dir = tmp_dir();
-        let fake_cargo = dir.path().join("cargo.cmd");
+        let fake_cargo = dir.path().join("cargo-precheck.cmd");
         fs::write(
             &fake_cargo,
             "@echo off\r\necho cargo_home=%CARGO_HOME%\r\necho rustup_home=%RUSTUP_HOME%\r\necho target_dir=%CARGO_TARGET_DIR%\r\necho appdata=%APPDATA%\r\necho userprofile=%USERPROFILE%\r\n",
         )
         .unwrap();
 
-        let output = run_cargo_command(dir.path(), &fake_cargo, &["test", "--quiet"]).unwrap();
+        let shell = PathBuf::from(windows_command_interpreter());
+        let output = run_cargo_command(
+            dir.path(),
+            &shell,
+            &["/d", "/c", r".\cargo-precheck.cmd", "test", "--quiet"],
+        )
+        .unwrap();
         let stdout = String::from_utf8_lossy(&output.stdout);
+        assert!(
+            output.status.success(),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
 
         for (label, name) in [
             ("cargo_home", "CARGO_HOME"),
@@ -2689,14 +2757,14 @@ mod tests {
     #[test]
     fn parses_windows_environment_block_without_losing_equals_in_values() {
         let parsed = parse_windows_environment_block(
-            b"Path=C:\\VS\\bin;C:\\Windows\r\nLIB=C:\\SDK\\lib\r\nEMPTY=\r\nTOKEN=a=b=c\r\n",
+            "Path=C:\\VS\\bin;C:\\Windows\r\nLIB=C:\\SDK\\中文\r\nEMPTY=\r\nTOKEN=a=b=c\r\n",
         );
 
         assert_eq!(
             parsed,
             vec![
                 ("Path".to_string(), r"C:\VS\bin;C:\Windows".to_string()),
-                ("LIB".to_string(), r"C:\SDK\lib".to_string()),
+                ("LIB".to_string(), r"C:\SDK\中文".to_string()),
                 ("EMPTY".to_string(), String::new()),
                 ("TOKEN".to_string(), "a=b=c".to_string()),
             ]
@@ -2725,17 +2793,27 @@ mod tests {
     #[test]
     fn git_review_helpers_keep_windows_runtime_environment_and_disable_prompts() {
         let dir = tmp_dir();
-        let fake_git = dir.path().join("git.cmd");
+        let fake_git = dir.path().join("git-precheck.cmd");
         fs::write(
             &fake_git,
             "@echo off\r\necho root=%SystemRoot%\r\necho manifest=%CARGO_MANIFEST_DIR%\r\necho prompt=%GIT_TERMINAL_PROMPT%\r\necho askpass=%GIT_ASKPASS%\r\necho cwd=%CD%\r\necho args=%*\r\n",
         )
         .unwrap();
 
-        let output = run_git_command(dir.path(), &fake_git, &["rev-parse", "HEAD"]).unwrap();
+        let shell = PathBuf::from(windows_command_interpreter());
+        let output = run_git_command(
+            dir.path(),
+            &shell,
+            &["/d", "/c", r".\git-precheck.cmd", "rev-parse", "HEAD"],
+        )
+        .unwrap();
         let stdout = String::from_utf8_lossy(&output.stdout);
 
-        assert!(output.status.success(), "{stdout}");
+        assert!(
+            output.status.success(),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
         assert!(!stdout.contains("root=\r"), "{stdout}");
         assert!(stdout.contains("manifest=\r"), "{stdout}");
         assert!(stdout.contains("prompt=0"), "{stdout}");

@@ -6,7 +6,13 @@ tiers = ["pr", "full"]
 depends_on = ["build-native-storage"]
 cwd = "apps/kcoder-relay"
 command = ["npm", "test"]
-summary = { parser = "node", expected_skips = 0 }
+# The ordinary-account run leaves the three privileged wrapper checks to root.
+summary.parser = "node"
+summary.expected_skips = [
+  "privileged wrappers resolve their real source without enforcing helper modes",
+  "private authorized deployment stages may belong to the invoking deployment user",
+  "privileged STUN execution refuses fixture mode before invoking any helper",
+]
 timeout_seconds = 180
 requires_commands = ["node", "npm"]
 requires_data_files = ["apps/kcoder-relay/node_modules/ws/package.json"]
@@ -16,7 +22,7 @@ id = "rust-workspace"
 tiers = ["pr", "full"]
 command = ["cargo", "test", "--workspace", "--exclude", "kcoder_cli", "--exclude", "kcoder_cli_runtime", "--exclude", "kcoder_session_configuration", "--exclude", "kcoder_browser", "--exclude", "kcoder_attachment_retention", "--exclude", "kcoder_migration_rpc", "--exclude", "kcoder_workspace_resources", "--exclude", "kcoder_native_journal", "--exclude", "kcoder_knowledge_rpc", "--exclude", "kcoder_cli_headless", "--exclude", "kcoder_cli_support", "--exclude", "kcoder_connectivity_storage", "--exclude", "kcoder_transcript", "--exclude", "kcoder_system_tests", "--exclude", "kcoder_test_harness", "--exclude", "kcoder_test_runner"]
 # Exact Linux roster: tests/ignored-tests.linux.json; review named changes before updating.
-summary = { parser = "cargo", expected_skips = { linux = 47, macos = "any", windows = "any" } }
+summary = { parser = "cargo", expected_skips = { linux = 71, macos = "any", windows = "any" } }
 timeout_seconds = 1800
 requires_commands = ["cargo"]
 pass_env = ["CARGO_HOME", "RUSTUP_HOME", "RUSTC_WRAPPER", "CC", "CXX", "PKG_CONFIG_PATH"]
@@ -233,7 +239,7 @@ id = "cli-kcoder-unit"
 tiers = ["pr", "full"]
 command = ["cargo", "test", "-p", "kcoder_cli_runtime", "-p", "kcoder_session_configuration", "-p", "kcoder_browser", "-p", "kcoder_attachment_retention", "-p", "kcoder_migration_rpc", "-p", "kcoder_workspace_resources", "-p", "kcoder_native_journal", "-p", "kcoder_knowledge_rpc", "-p", "kcoder_cli_headless", "-p", "kcoder_cli_support", "-p", "kcoder_connectivity_storage", "-p", "kcoder_transcript", "--lib", "--", "--test-threads=1"]
 # Exact per-platform names/prerequisites: tests/ignored-tests.cli.json.
-summary = { parser = "cargo", expected_skips = { linux = 40, macos = 26, windows = 27 } }
+summary = { parser = "cargo", expected_skips = { linux = 47, macos = 30, windows = 31 } }
 timeout_seconds = 1200
 requires_commands = ["cargo"]
 pass_env = ["CARGO_HOME", "RUSTUP_HOME", "RUSTC_WRAPPER", "CC", "CXX", "PKG_CONFIG_PATH"]
@@ -413,7 +419,7 @@ platforms = ["linux"]
 command = ["node", "apps/kcoder-studio/integration/gateway/peer-task-board-collaboration.integration.mjs"]
 summary = { parser = "exit-code", allow_zero = true, expected_skips = 0 }
 timeout_seconds = 240
-requires_commands = ["node", "ssh", "sshd", "ssh-keygen"]
+requires_commands = ["node", "/usr/bin/ssh", "/usr/sbin/sshd", "/usr/bin/ssh-keygen"]
 requires_env = ["KCODER_E2E_KCODER_BIN", "KCODER_E2E_KCODER_BIN_SHA256"]
 pass_env = ["KCODER_E2E_KCODER_BIN", "KCODER_E2E_KCODER_BIN_SHA256"]
 

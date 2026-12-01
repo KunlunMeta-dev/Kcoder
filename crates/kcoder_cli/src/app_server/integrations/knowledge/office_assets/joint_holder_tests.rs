@@ -140,14 +140,16 @@ async fn original_task_artifact_and_export_keep_removed_r1_but_deny_missing_or_r
         if missing {
             let library = wiki.read(&legacy, &source.library_id)?;
             wiki.set_archived(&legacy, &library.id, library.revision, false)?;
-            let latest = wiki.edit_page(
+            let latest = wiki.commit_generated_pages(
                 &legacy,
                 &source.library_id,
-                &source.page_id,
-                &source.page_revision,
                 "joint-r2",
-                "Current r2",
-                "Never replace the held fixed r1.",
+                vec![KnowledgePageDraft {
+                    expected_revision: Some(page.revision_id.clone()),
+                    title: "Current r2".into(),
+                    markdown: "Never replace the held fixed r1.".into(),
+                    ..page.draft.clone()
+                }],
             )?;
             let object = fixture
                 .profile
@@ -161,7 +163,7 @@ async fn original_task_artifact_and_export_keep_removed_r1_but_deny_missing_or_r
             assert_eq!(
                 wiki.read_page(&legacy, &source.library_id, &source.page_id, None)?
                     .revision_id,
-                latest.revision_id
+                latest[0].revision_id
             );
             let observation =
                 host.knowledge("readPublicationSources", &inspect, false, 2001, &cancel);

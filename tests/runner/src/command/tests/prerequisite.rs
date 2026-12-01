@@ -25,9 +25,11 @@ fn required_file_must_be_a_regular_executable() {
     suite.requires_files = vec![PathBuf::from("runtime-bin")];
 
     let reasons = prerequisites(temporary.path(), &suite);
-    assert!(reasons
-        .iter()
-        .any(|reason| reason.contains("不是文件或不可执行")));
+    assert!(
+        reasons
+            .iter()
+            .any(|reason| reason.contains("不是文件或不可执行"))
+    );
 
     let mut permissions = fs::metadata(&binary).unwrap().permissions();
     permissions.set_mode(0o755);
@@ -37,13 +39,15 @@ fn required_file_must_be_a_regular_executable() {
 
 #[test]
 fn data_file_prerequisites_accept_regular_json_and_reject_directories() {
-    let root = tempfile::tempdir().unwrap();
-    fs::write(root.path().join("package.json"), b"{}").unwrap();
+    let temporary = tempfile::tempdir().unwrap();
+    let root = temporary.path().canonicalize().unwrap();
+    fs::write(root.join("package.json"), b"{}").unwrap();
     let mut suite = test_suite(vec!["unused".into()]);
     suite.requires_data_files = vec![PathBuf::from("package.json")];
-    assert!(prerequisites(root.path(), &suite).is_empty());
+    let reasons = prerequisites(&root, &suite);
+    assert!(reasons.is_empty(), "{reasons:?}");
     suite.requires_data_files = vec![PathBuf::from(".")];
-    assert!(!prerequisites(root.path(), &suite).is_empty());
+    assert!(!prerequisites(&root, &suite).is_empty());
 }
 
 #[cfg(unix)]

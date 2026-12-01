@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { randomBytes } from 'node:crypto';
 import { chownSync, chmodSync, copyFileSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -23,7 +23,7 @@ function stage(t) {
 }
 
 function run(script, args = [], env = {}) {
-  return spawnSync('/bin/bash', [script, ...args], { env: { PATH: '/usr/bin:/bin', ...env }, encoding: 'utf8' });
+  return spawnSync('/bin/bash', [script, ...args], { env: { PATH: `${dirname(process.execPath)}:/usr/bin:/bin`, ...env }, encoding: 'utf8' });
 }
 
 rootTest('privileged wrappers resolve their real source without enforcing helper modes', t => {

@@ -390,7 +390,10 @@ await runE2E(import.meta.url, {
       return globalThis.__desktopMenuOwnerClosed && !e.BrowserWindow.fromId(${primaryId}).isVisible();
     })()`)).result?.value, 5000, 'native window is hidden before restore', 50, context.abortSignal);
     assert.equal(child.exitCode, null);
-    await evaluateInMain(`process.getBuiltinModule('module').createRequire(process.cwd() + '/package.json')('electron').app.emit('second-instance')`);
+    await evaluateInMain(`
+      process.getBuiltinModule('module').createRequire(process.cwd() + '/package.json')('electron').app
+        .emit('second-instance', {}, [process.execPath], process.cwd())
+    `);
     await waitFor(async () => (await evaluateInMain(`
       process.getBuiltinModule('module').createRequire(process.cwd() + '/package.json')('electron').BrowserWindow.fromId(${primaryId})?.isVisible()
     `)).result?.value === true, 5000, 'native window visible after restore', 50, context.abortSignal);

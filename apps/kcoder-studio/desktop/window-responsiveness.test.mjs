@@ -15,6 +15,10 @@ function fixture({ paint = async () => true, response = 0 } = {}) {
   const controller = createWindowResponsiveness({ powerMonitor: monitor, getGatewayOrigin: () => origin, timeoutMs: 10, focusAwayMs: 0,
     dialog: { showMessageBox: async (_window, options) => { dialogs.push(options); return { response: await response }; } } });
   controller.attach(window);
+  Object.defineProperty(window, 'webContents', { get() {
+    if (destroyed) throw new TypeError('Object has been destroyed');
+    return contents;
+  } });
   return { controller, window, contents, monitor, dialogs, reloads, focus: value => { focused = value; window.emit(value ? 'focus' : 'blur'); },
     hide: () => { visible = false; }, destroy: () => { destroyed = true; window.emit('closed'); } };
 }
@@ -60,7 +64,10 @@ test('a late successful paint prevents an unnecessary reload after the dialog', 
 test('window closure cancels the pending timeout and never opens a recovery dialog', async () => {
   const f = fixture({ paint: () => new Promise(() => {}) });
   const probe = f.controller.probe(f.window); await Promise.resolve(); f.destroy();
-  assert.equal(await probe, 'stale'); assert.equal(f.dialogs.length, 0); f.controller.dispose();
+  assert.equal(await probe, 'stale'); assert.equal(f.dialogs.length, 0);
+  for (const event of ['did-start-navigation', 'did-finish-load', 'render-process-gone'])
+    assert.equal(f.contents.listenerCount(event), 0);
+  f.controller.dispose();
 });
 
 test('a crashed renderer uses the same guarded recovery action', async () => {

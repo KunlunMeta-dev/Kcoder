@@ -60,6 +60,15 @@ class QualityContracts(unittest.TestCase):
         self.assertIn("Unreviewed ignored cases: new_case", errors)
         self.assertEqual(ignored_differences(["known"], "known: test\n"), [])
 
+    def test_shared_test_name_requires_the_reviewed_multiplicity(self):
+        line = "owned_hook_helper: test\n"
+        expected = ["owned_hook_helper"] * 3
+        self.assertEqual(ignored_differences(expected, line * 3), [])
+        self.assertEqual(ignored_differences(expected, line * 2),
+                         ["Ignored cases disappeared: owned_hook_helper"])
+        self.assertEqual(ignored_differences(expected, line * 4),
+                         ["Unreviewed ignored cases: owned_hook_helper"])
+
     def test_policy_and_named_roster_must_agree(self):
         root = self.workspace()
         (root / "tests/ignored-tests.linux.json").write_text('{"cases":["new_case"]}')

@@ -24,6 +24,14 @@ await runE2E(import.meta.url, {
   const origin = new URL(page.url()).origin;
   await page.getByTestId('desktop-sidebar').waitFor({ timeout: 60_000 });
   await page.goto(`${origin}/settings/about`, { waitUntil: 'domcontentloaded' });
+  const logo = page.getByRole('img', { name: 'KCoder', exact: true });
+  for (const colorScheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
+    await expect(logo).toBeVisible();
+    await expect.poll(() => logo.evaluate(img => img.complete && img.naturalWidth === 256)).toBe(true);
+    await page.screenshot({ path: context.pathInArtifacts(`about-${colorScheme}.png`) });
+  }
   const windowCount = page.context().pages().length;
   await page.getByRole('link', { name: /使用指南|User guide/ }).click();
   const guideDialog = page.getByTestId('about-user-guide');

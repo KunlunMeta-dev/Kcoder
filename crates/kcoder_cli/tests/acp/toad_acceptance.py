@@ -7,6 +7,7 @@ Only its unrelated automatic update check is disabled for this offline probe.
 
 import argparse
 import asyncio
+import ctypes
 import hashlib
 import importlib.metadata
 import json
@@ -17,6 +18,20 @@ import shlex
 import signal
 import sys
 import tempfile
+
+
+def open_pidfd(pid):
+    if hasattr(os, "pidfd_open"):
+        return os.pidfd_open(pid)
+    # Some Python builds omit the wrapper even when the host libc supports pidfds.
+    libc = ctypes.CDLL(None, use_errno=True)
+    libc.pidfd_open.argtypes = (ctypes.c_int, ctypes.c_uint)
+    libc.pidfd_open.restype = ctypes.c_int
+    fd = libc.pidfd_open(pid, 0)
+    if fd < 0:
+        error = ctypes.get_errno()
+        raise OSError(error, os.strerror(error))
+    return fd
 
 
 class OwnedProcesses:
@@ -36,7 +51,10 @@ class OwnedProcesses:
         if before is None or before[0] != parent:
             return
         if pid not in self.references:
-            fd = os.pidfd_open(pid)
+            try:
+                fd = open_pidfd(pid)
+            except ProcessLookupError:
+                return
             if self.identity(pid) != before:
                 os.close(fd)
                 return
@@ -97,6 +115,12 @@ async def acceptance(binary, root, evidence):
     toad_config.mkdir(parents=True)
     (toad_config / "toad.json").write_text(json.dumps({"statistics": {"allow_collect": False}, "notifications": {"system": "never"}}))
     target = workspace / "审核结果.txt"
+    # The direct loopback transport has no model catalog to supply token limits.
+    profile = Path(os.environ["KCODER_CONFIG_DIR"])
+    profile.mkdir(parents=True, exist_ok=True)
+    (profile / "settings.json").write_text(json.dumps({
+        "context_window_tokens": 128000, "context_output_headroom": 16000, "max_tokens": 8192,
+    }))
     trust = await asyncio.create_subprocess_exec(
         str(binary), "trust", "add", "--path", str(workspace),
         cwd=workspace, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
@@ -236,7 +260,9 @@ async def acceptance(binary, root, evidence):
         report["assertions"].append("all_observed_owned_processes_exited")
         report["status"] = "passed"
     finally:
-        if report.get("status") != "passed":
+        # Textual can already have unmounted every screen after a failed run.
+        # Keep the original exception and still close owned processes and sockets.
+        if report.get("status") != "passed" and app.screen_stack:
             report["screen"] = type(app.screen).__name__
             report["screen_widgets"] = [type(widget).__name__ for widget in app.screen.walk_children()][:100]
         if process is not None and process.returncode is None:

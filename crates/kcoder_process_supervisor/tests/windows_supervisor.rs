@@ -71,7 +71,16 @@ fn powershell() -> PathBuf {
 }
 
 fn explicit_environment() -> BTreeMap<OsString, OsString> {
-    std::env::vars_os().collect()
+    SpawnSpec::from_command_inherit_environment(&Command::new(powershell()))
+        .unwrap()
+        .env
+}
+
+fn protocol_environment() -> BTreeMap<String, String> {
+    explicit_environment()
+        .into_iter()
+        .map(|(name, value)| (name.into_string().unwrap(), value.into_string().unwrap()))
+        .collect()
 }
 
 fn wait_until(timeout: Duration, mut condition: impl FnMut() -> bool) {
@@ -131,7 +140,7 @@ fn launch_without_start(
     nonce: &str,
     extra_env: &[(&str, &str)],
 ) -> (Child, std::process::ChildStdin) {
-    let mut env = std::env::vars().collect::<BTreeMap<_, _>>();
+    let mut env = protocol_environment();
     env.extend(
         extra_env
             .iter()
@@ -332,22 +341,27 @@ fn invalid_start_nonce_never_resumes_target() {
 #[test]
 fn exact_environment_honors_env_clear_and_inherited_override_is_case_insensitive() {
     const SECRET: &str = "KCODER_SUPERVISOR_UNRELATED_SECRET_7A21";
+    const CHILD: &str = "KCODER_TEST_SUPERVISOR_EXACT_ENV_CHILD";
+    if std::env::var(CHILD).as_deref() == Ok("1") {
+        assert!(std::env::var_os(SECRET).is_none());
+        assert_eq!(std::env::var("ONLY_VALUE").unwrap(), "exact");
+        println!("exact-child-environment-confirmed");
+        return;
+    }
     unsafe { std::env::set_var(SECRET, "must-not-leak") };
-    let mut command = Command::new(powershell());
+    let system_root = std::env::var_os("SystemRoot").unwrap();
+    let mut command = Command::new(std::env::current_exe().unwrap());
     command
         .args([
-            "-NoLogo",
-            "-NoProfile",
-            "-NonInteractive",
-            "-Command",
-            "if ($env:KCODER_SUPERVISOR_UNRELATED_SECRET_7A21) { exit 91 }; [Console]::Out.Write($env:ONLY_VALUE)",
+            "--exact",
+            "exact_environment_honors_env_clear_and_inherited_override_is_case_insensitive",
+            "--nocapture",
         ])
         .current_dir(std::env::current_dir().unwrap())
         .env_clear()
+        .env("SystemRoot", system_root)
+        .env(CHILD, "1")
         .env("ONLY_VALUE", "exact");
-    if let Some(system_root) = std::env::var_os("SystemRoot") {
-        command.env("SystemRoot", system_root);
-    }
     let spec = SpawnSpec::from_command_exact_environment(&command).unwrap();
     assert!(!spec.env.keys().any(|name| name == SECRET));
     let mut child = SupervisedChild::spawn(spec, &supervisor()).unwrap();
@@ -358,7 +372,12 @@ fn exact_environment_honors_env_clear_and_inherited_override_is_case_insensitive
         output
     });
     assert!(child.wait().unwrap().success());
-    assert_eq!(reader.join().unwrap(), "exact");
+    assert!(
+        reader
+            .join()
+            .unwrap()
+            .contains("exact-child-environment-confirmed")
+    );
 
     let mut inherited = Command::new(powershell());
     inherited.env("Path", "case-insensitive-override");
@@ -654,7 +673,7 @@ fn embedded_run_joins_control_owner_before_input_closes() {
         .into_iter()
         .map(str::to_owned)
         .collect(),
-        env: std::env::vars().collect(),
+        env: protocol_environment(),
     };
     let exit_code = kcoder_process_supervisor::windows::run(request, BufReader::new(reader))
         .expect("embedded supervisor run");
