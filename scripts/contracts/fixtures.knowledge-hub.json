@@ -1,0 +1,985 @@
+{
+  "KnowledgeHubConnectionListParams": {
+    "valid": [
+      {
+        "name": "empty",
+        "value": {}
+      }
+    ],
+    "invalid": [
+      {
+        "name": "unknown-field",
+        "value": {
+          "profile": "/other"
+        }
+      }
+    ]
+  },
+  "KnowledgeHubConnectionListResult": {
+    "valid": [
+      {
+        "name": "empty",
+        "value": {
+          "connections": []
+        }
+      },
+      {
+        "name": "https-and-private-http",
+        "value": {
+          "connections": [
+            {
+              "connectionId": "khc-1",
+              "displayName": "alice @ kb.example",
+              "adapter": "kunlun-kb",
+              "baseUrl": "https://kb.example",
+              "insecureTransport": false,
+              "principal": {
+                "userId": "u-1",
+                "login": "alice",
+                "displayName": "Alice",
+                "role": "user",
+                "clearance": 1,
+                "mustChangePassword": false
+              },
+              "workspaces": [
+                {
+                  "id": "ws-1",
+                  "name": "Main",
+                  "role": "editor",
+                  "implicit": false
+                }
+              ],
+              "activeWorkspaceId": "ws-1",
+              "serverIdentity": {
+                "product": "kunlun-kb",
+                "version": "0.1.0",
+                "apiVersion": "1"
+              },
+              "state": "active",
+              "tokenStorage": "file",
+              "revision": 3,
+              "createdAtMs": 1764489600000,
+              "lastSuccessAtMs": 1764489600000
+            },
+            {
+              "connectionId": "khc-1",
+              "displayName": "alice @ kb.example",
+              "adapter": "kunlun-kb",
+              "baseUrl": "http://10.0.0.8:8080",
+              "insecureTransport": true,
+              "principal": {
+                "userId": "u-1",
+                "login": "alice",
+                "displayName": "Alice",
+                "role": "user",
+                "clearance": 1,
+                "mustChangePassword": false
+              },
+              "workspaces": [
+                {
+                  "id": "ws-1",
+                  "name": "Main",
+                  "role": "editor",
+                  "implicit": false
+                }
+              ],
+              "activeWorkspaceId": "ws-1",
+              "serverIdentity": {
+                "product": "kunlun-kb",
+                "version": "0.1.0",
+                "apiVersion": "1"
+              },
+              "state": "reloginRequired",
+              "tokenStorage": "keyring",
+              "revision": 3,
+              "createdAtMs": 1764489600000
+            }
+          ]
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "token-ref-missing-shape",
+        "value": {
+          "connections": [
+            {
+              "connectionId": "khc-1",
+              "displayName": "alice @ kb.example",
+              "adapter": "kunlun-kb",
+              "baseUrl": "https://kb.example",
+              "insecureTransport": false,
+              "workspaces": [
+                {
+                  "id": "ws-1",
+                  "name": "Main",
+                  "role": "editor",
+                  "implicit": false
+                }
+              ],
+              "activeWorkspaceId": "ws-1",
+              "serverIdentity": {
+                "product": "kunlun-kb",
+                "version": "0.1.0",
+                "apiVersion": "1"
+              },
+              "state": "active",
+              "tokenStorage": "file",
+              "revision": 3,
+              "createdAtMs": 1764489600000,
+              "lastSuccessAtMs": 1764489600000
+            }
+          ]
+        }
+      },
+      {
+        "name": "unknown-state",
+        "value": {
+          "connections": [
+            {
+              "connectionId": "khc-1",
+              "displayName": "alice @ kb.example",
+              "adapter": "kunlun-kb",
+              "baseUrl": "https://kb.example",
+              "insecureTransport": false,
+              "principal": {
+                "userId": "u-1",
+                "login": "alice",
+                "displayName": "Alice",
+                "role": "user",
+                "clearance": 1,
+                "mustChangePassword": false
+              },
+              "workspaces": [
+                {
+                  "id": "ws-1",
+                  "name": "Main",
+                  "role": "editor",
+                  "implicit": false
+                }
+              ],
+              "activeWorkspaceId": "ws-1",
+              "serverIdentity": {
+                "product": "kunlun-kb",
+                "version": "0.1.0",
+                "apiVersion": "1"
+              },
+              "state": "paused",
+              "tokenStorage": "file",
+              "revision": 3,
+              "createdAtMs": 1764489600000,
+              "lastSuccessAtMs": 1764489600000
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "KnowledgeHubLoginParams": {
+    "valid": [
+      {
+        "name": "new",
+        "value": {
+          "baseUrl": "https://kb.example",
+          "username": "alice",
+          "password": "fixture-only"
+        }
+      },
+      {
+        "name": "relogin",
+        "value": {
+          "baseUrl": "https://kb.example",
+          "username": "alice@example.com",
+          "password": "fixture-only",
+          "connectionId": "khc-1",
+          "displayName": "Team"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "missing-password",
+        "value": {
+          "baseUrl": "https://kb.example",
+          "username": "alice"
+        }
+      },
+      {
+        "name": "unknown-field",
+        "value": {
+          "baseUrl": "https://kb.example",
+          "username": "alice",
+          "password": "fixture-only",
+          "token": "x"
+        }
+      },
+      {
+        "name": "numeric-password",
+        "value": {
+          "baseUrl": "https://kb.example",
+          "username": "alice",
+          "password": 1
+        }
+      }
+    ]
+  },
+  "KnowledgeHubLoginResult": {
+    "valid": [
+      {
+        "name": "created",
+        "value": {
+          "connection": {
+            "connectionId": "khc-1",
+            "displayName": "alice @ kb.example",
+            "adapter": "kunlun-kb",
+            "baseUrl": "https://kb.example",
+            "insecureTransport": false,
+            "principal": {
+              "userId": "u-1",
+              "login": "alice",
+              "displayName": "Alice",
+              "role": "user",
+              "clearance": 1,
+              "mustChangePassword": false
+            },
+            "workspaces": [
+              {
+                "id": "ws-1",
+                "name": "Main",
+                "role": "editor",
+                "implicit": false
+              }
+            ],
+            "activeWorkspaceId": "ws-1",
+            "serverIdentity": {
+              "product": "kunlun-kb",
+              "version": "0.1.0",
+              "apiVersion": "1"
+            },
+            "state": "active",
+            "tokenStorage": "file",
+            "revision": 3,
+            "createdAtMs": 1764489600000,
+            "lastSuccessAtMs": 1764489600000
+          },
+          "created": true
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "missing-created",
+        "value": {
+          "connection": {
+            "connectionId": "khc-1",
+            "displayName": "alice @ kb.example",
+            "adapter": "kunlun-kb",
+            "baseUrl": "https://kb.example",
+            "insecureTransport": false,
+            "principal": {
+              "userId": "u-1",
+              "login": "alice",
+              "displayName": "Alice",
+              "role": "user",
+              "clearance": 1,
+              "mustChangePassword": false
+            },
+            "workspaces": [
+              {
+                "id": "ws-1",
+                "name": "Main",
+                "role": "editor",
+                "implicit": false
+              }
+            ],
+            "activeWorkspaceId": "ws-1",
+            "serverIdentity": {
+              "product": "kunlun-kb",
+              "version": "0.1.0",
+              "apiVersion": "1"
+            },
+            "state": "active",
+            "tokenStorage": "file",
+            "revision": 3,
+            "createdAtMs": 1764489600000,
+            "lastSuccessAtMs": 1764489600000
+          }
+        }
+      }
+    ]
+  },
+  "KnowledgeHubLogoutParams": {
+    "valid": [
+      {
+        "name": "plain",
+        "value": {
+          "connectionId": "khc-1"
+        }
+      },
+      {
+        "name": "revision",
+        "value": {
+          "connectionId": "khc-1",
+          "expectedRevision": 3
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "missing-id",
+        "value": {}
+      },
+      {
+        "name": "negative-revision",
+        "value": {
+          "connectionId": "khc-1",
+          "expectedRevision": -1
+        }
+      }
+    ]
+  },
+  "KnowledgeHubLogoutResult": {
+    "valid": [
+      {
+        "name": "confirmed",
+        "value": {
+          "connection": {
+            "connectionId": "khc-1",
+            "displayName": "alice @ kb.example",
+            "adapter": "kunlun-kb",
+            "baseUrl": "https://kb.example",
+            "insecureTransport": false,
+            "principal": {
+              "userId": "u-1",
+              "login": "alice",
+              "displayName": "Alice",
+              "role": "user",
+              "clearance": 1,
+              "mustChangePassword": false
+            },
+            "workspaces": [
+              {
+                "id": "ws-1",
+                "name": "Main",
+                "role": "editor",
+                "implicit": false
+              }
+            ],
+            "activeWorkspaceId": "ws-1",
+            "serverIdentity": {
+              "product": "kunlun-kb",
+              "version": "0.1.0",
+              "apiVersion": "1"
+            },
+            "state": "signedOut",
+            "tokenStorage": "file",
+            "revision": 4,
+            "createdAtMs": 1764489600000,
+            "lastSuccessAtMs": 1764489600000
+          },
+          "serverConfirmed": true
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "missing-confirmation",
+        "value": {
+          "connection": {
+            "connectionId": "khc-1",
+            "displayName": "alice @ kb.example",
+            "adapter": "kunlun-kb",
+            "baseUrl": "https://kb.example",
+            "insecureTransport": false,
+            "principal": {
+              "userId": "u-1",
+              "login": "alice",
+              "displayName": "Alice",
+              "role": "user",
+              "clearance": 1,
+              "mustChangePassword": false
+            },
+            "workspaces": [
+              {
+                "id": "ws-1",
+                "name": "Main",
+                "role": "editor",
+                "implicit": false
+              }
+            ],
+            "activeWorkspaceId": "ws-1",
+            "serverIdentity": {
+              "product": "kunlun-kb",
+              "version": "0.1.0",
+              "apiVersion": "1"
+            },
+            "state": "active",
+            "tokenStorage": "file",
+            "revision": 3,
+            "createdAtMs": 1764489600000,
+            "lastSuccessAtMs": 1764489600000
+          }
+        }
+      }
+    ]
+  },
+  "KnowledgeHubConnectionRemoveParams": {
+    "valid": [
+      {
+        "name": "revision",
+        "value": {
+          "connectionId": "khc-1",
+          "expectedRevision": 3
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "missing-revision",
+        "value": {
+          "connectionId": "khc-1"
+        }
+      }
+    ]
+  },
+  "KnowledgeHubConnectionRemoveResult": {
+    "valid": [
+      {
+        "name": "removed",
+        "value": {
+          "connectionId": "khc-1",
+          "serverConfirmed": false
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "missing-id",
+        "value": {
+          "serverConfirmed": false
+        }
+      }
+    ]
+  },
+  "KnowledgeHubConnectionRenameParams": {
+    "valid": [
+      {
+        "name": "rename",
+        "value": {
+          "connectionId": "khc-1",
+          "displayName": "Team KB",
+          "expectedRevision": 3
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "missing-name",
+        "value": {
+          "connectionId": "khc-1",
+          "expectedRevision": 3
+        }
+      }
+    ]
+  },
+  "KnowledgeHubConnectionRefreshParams": {
+    "valid": [
+      {
+        "name": "minimal",
+        "value": {
+          "connectionId": "khc-1"
+        }
+      },
+      {
+        "name": "revised",
+        "value": {
+          "connectionId": "khc-1",
+          "expectedRevision": 3
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "attempt-to-redirect",
+        "value": {
+          "connectionId": "khc-1",
+          "baseUrl": "https://unexpected.example"
+        }
+      }
+    ]
+  },
+  "KnowledgeHubConnectionRefreshResult": {
+    "valid": [
+      {
+        "name": "changed",
+        "value": {
+          "connection": {
+            "connectionId": "khc-1",
+            "displayName": "alice @ kb.example",
+            "adapter": "kunlun-kb",
+            "baseUrl": "https://kb.example",
+            "insecureTransport": false,
+            "principal": {
+              "userId": "u-1",
+              "login": "alice",
+              "displayName": "Alice",
+              "role": "user",
+              "clearance": 1,
+              "mustChangePassword": false
+            },
+            "workspaces": [
+              {
+                "id": "ws-1",
+                "name": "Main",
+                "role": "editor",
+                "implicit": false
+              }
+            ],
+            "activeWorkspaceId": "ws-1",
+            "serverIdentity": {
+              "product": "kunlun-kb",
+              "version": "0.1.0",
+              "apiVersion": "1"
+            },
+            "state": "active",
+            "tokenStorage": "file",
+            "revision": 3,
+            "createdAtMs": 1764489600000,
+            "lastSuccessAtMs": 1764489600000
+          },
+          "changed": true
+        }
+      },
+      {
+        "name": "unchanged",
+        "value": {
+          "connection": {
+            "connectionId": "khc-1",
+            "displayName": "alice @ kb.example",
+            "adapter": "kunlun-kb",
+            "baseUrl": "https://kb.example",
+            "insecureTransport": false,
+            "principal": {
+              "userId": "u-1",
+              "login": "alice",
+              "displayName": "Alice",
+              "role": "user",
+              "clearance": 1,
+              "mustChangePassword": false
+            },
+            "workspaces": [
+              {
+                "id": "ws-1",
+                "name": "Main",
+                "role": "editor",
+                "implicit": false
+              }
+            ],
+            "activeWorkspaceId": "ws-1",
+            "serverIdentity": {
+              "product": "kunlun-kb",
+              "version": "0.1.0",
+              "apiVersion": "1"
+            },
+            "state": "active",
+            "tokenStorage": "file",
+            "revision": 3,
+            "createdAtMs": 1764489600000,
+            "lastSuccessAtMs": 1764489600000
+          },
+          "changed": false
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "missing-changed",
+        "value": {
+          "connection": {
+            "connectionId": "khc-1",
+            "displayName": "alice @ kb.example",
+            "adapter": "kunlun-kb",
+            "baseUrl": "https://kb.example",
+            "insecureTransport": false,
+            "principal": {
+              "userId": "u-1",
+              "login": "alice",
+              "displayName": "Alice",
+              "role": "user",
+              "clearance": 1,
+              "mustChangePassword": false
+            },
+            "workspaces": [
+              {
+                "id": "ws-1",
+                "name": "Main",
+                "role": "editor",
+                "implicit": false
+              }
+            ],
+            "activeWorkspaceId": "ws-1",
+            "serverIdentity": {
+              "product": "kunlun-kb",
+              "version": "0.1.0",
+              "apiVersion": "1"
+            },
+            "state": "active",
+            "tokenStorage": "file",
+            "revision": 3,
+            "createdAtMs": 1764489600000,
+            "lastSuccessAtMs": 1764489600000
+          }
+        }
+      }
+    ]
+  },
+  "KnowledgeHubWorkspaceSelectParams": {
+    "valid": [
+      {
+        "name": "select",
+        "value": {
+          "connectionId": "khc-1",
+          "workspaceId": "ws-2"
+        }
+      },
+      {
+        "name": "revision",
+        "value": {
+          "connectionId": "khc-1",
+          "workspaceId": "ws-2",
+          "expectedRevision": 3
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "tenant-alias",
+        "value": {
+          "connectionId": "khc-1",
+          "tenantId": "ws-2"
+        }
+      }
+    ]
+  },
+  "KnowledgeHubConnectionResult": {
+    "valid": [
+      {
+        "name": "connection",
+        "value": {
+          "connection": {
+            "connectionId": "khc-1",
+            "displayName": "alice @ kb.example",
+            "adapter": "kunlun-kb",
+            "baseUrl": "https://kb.example",
+            "insecureTransport": false,
+            "principal": {
+              "userId": "u-1",
+              "login": "alice",
+              "displayName": "Alice",
+              "role": "user",
+              "clearance": 1,
+              "mustChangePassword": false
+            },
+            "workspaces": [
+              {
+                "id": "ws-1",
+                "name": "Main",
+                "role": "editor",
+                "implicit": false
+              }
+            ],
+            "activeWorkspaceId": "ws-1",
+            "serverIdentity": {
+              "product": "kunlun-kb",
+              "version": "0.1.0",
+              "apiVersion": "1"
+            },
+            "state": "active",
+            "tokenStorage": "file",
+            "revision": 3,
+            "createdAtMs": 1764489600000,
+            "lastSuccessAtMs": 1764489600000
+          }
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "missing",
+        "value": {}
+      }
+    ]
+  },
+  "KnowledgeHubCapabilitiesReadParams": {
+    "valid": [
+      {
+        "name": "connection",
+        "value": {
+          "connectionId": "khc-1"
+        }
+      },
+      {
+        "name": "kb",
+        "value": {
+          "connectionId": "khc-1",
+          "kbId": "kb-1"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "url",
+        "value": {
+          "connectionId": "khc-1",
+          "url": "https://elsewhere"
+        }
+      }
+    ]
+  },
+  "KnowledgeHubCapabilitiesResult": {
+    "valid": [
+      {
+        "name": "connection",
+        "value": {
+          "connectionId": "khc-1",
+          "workspaceId": "ws-1",
+          "connectionRevision": 3,
+          "capabilities": {
+            "operations": {
+              "search": {
+                "supported": true
+              },
+              "doc.upload": {
+                "supported": false,
+                "reason": "adapterUnsupported"
+              }
+            },
+            "limits": {
+              "maxUploadBytes": 52428800,
+              "maxSearchTopK": 30,
+              "maxPageSize": 100,
+              "maxBatchIds": 100,
+              "supportedFileTypes": [
+                "docx",
+                "md",
+                "pdf"
+              ]
+            },
+            "classificationLevels": [
+              {
+                "level": 0,
+                "key": "public",
+                "label": "Public"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "signed-out-no-workspace",
+        "value": {
+          "connectionId": "khc-1",
+          "connectionRevision": 4,
+          "capabilities": {
+            "operations": {
+              "search": {
+                "supported": true
+              },
+              "doc.upload": {
+                "supported": false,
+                "reason": "adapterUnsupported"
+              }
+            },
+            "limits": {
+              "maxUploadBytes": 52428800,
+              "maxSearchTopK": 30,
+              "maxPageSize": 100,
+              "maxBatchIds": 100
+            },
+            "classificationLevels": [
+              {
+                "level": 0,
+                "key": "public",
+                "label": "Public"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "kb",
+        "value": {
+          "connectionId": "khc-1",
+          "workspaceId": "ws-1",
+          "connectionRevision": 3,
+          "capabilities": {
+            "operations": {
+              "search": {
+                "supported": true
+              },
+              "doc.upload": {
+                "supported": false,
+                "reason": "adapterUnsupported"
+              }
+            },
+            "limits": {
+              "maxUploadBytes": 52428800,
+              "maxSearchTopK": 30,
+              "maxPageSize": 100,
+              "maxBatchIds": 100
+            },
+            "classificationLevels": [
+              {
+                "level": 0,
+                "key": "public",
+                "label": "Public"
+              }
+            ],
+            "kbAccess": {
+              "role": "editor",
+              "canRead": true,
+              "canUpload": true,
+              "canEdit": true,
+              "canManage": false
+            }
+          }
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "unknown-reason",
+        "value": {
+          "connectionId": "khc-1",
+          "workspaceId": "ws-1",
+          "connectionRevision": 3,
+          "capabilities": {
+            "operations": {
+              "search": {
+                "supported": false,
+                "reason": "maybe"
+              }
+            },
+            "limits": {
+              "maxUploadBytes": 52428800,
+              "maxSearchTopK": 30,
+              "maxPageSize": 100,
+              "maxBatchIds": 100
+            },
+            "classificationLevels": [
+              {
+                "level": 0,
+                "key": "public",
+                "label": "Public"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "KnowledgeHubConnectionChangedNotification": {
+    "valid": [
+      {
+        "name": "updated",
+        "value": {
+          "connectionId": "khc-1",
+          "change": "updated",
+          "connection": {
+            "connectionId": "khc-1",
+            "displayName": "alice @ kb.example",
+            "adapter": "kunlun-kb",
+            "baseUrl": "http://10.0.0.8:8080",
+            "insecureTransport": true,
+            "principal": {
+              "userId": "u-1",
+              "login": "alice",
+              "displayName": "Alice",
+              "role": "user",
+              "clearance": 1,
+              "mustChangePassword": false
+            },
+            "workspaces": [
+              {
+                "id": "ws-1",
+                "name": "Main",
+                "role": "editor",
+                "implicit": false
+              }
+            ],
+            "activeWorkspaceId": "ws-1",
+            "serverIdentity": {
+              "product": "kunlun-kb",
+              "version": "0.1.0",
+              "apiVersion": "1"
+            },
+            "state": "reloginRequired",
+            "tokenStorage": "keyring",
+            "revision": 3,
+            "createdAtMs": 1764489600000
+          }
+        }
+      },
+      {
+        "name": "removed",
+        "value": {
+          "connectionId": "khc-1",
+          "change": "removed"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "unknown-change",
+        "value": {
+          "connectionId": "khc-1",
+          "change": "renamed"
+        }
+      }
+    ]
+  },
+  "KnowledgeHubErrorData": {
+    "valid": [
+      {
+        "name": "session-expired",
+        "value": {
+          "knowledgeHubError": {
+            "code": "sessionExpired",
+            "message": "the knowledge server session has expired; sign in again",
+            "retryable": false,
+            "reason": "tokenRevoked",
+            "upstreamCode": "token_revoked",
+            "requestId": "req-1"
+          }
+        }
+      },
+      {
+        "name": "rate-limited",
+        "value": {
+          "knowledgeHubError": {
+            "code": "rateLimited",
+            "message": "too many requests",
+            "retryable": true,
+            "reason": "accountLocked",
+            "retryAfterSecs": 900
+          }
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "unknown-code",
+        "value": {
+          "knowledgeHubError": {
+            "code": "teapot",
+            "message": "the knowledge server session has expired; sign in again",
+            "retryable": false,
+            "reason": "tokenRevoked",
+            "upstreamCode": "token_revoked",
+            "requestId": "req-1"
+          }
+        }
+      }
+    ]
+  }
+}

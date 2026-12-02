@@ -1,0 +1,88 @@
+//! Server knowledge base (Knowledge Hub) RPC: connections, sign-in, browsing, Q&A and writes.
+use kcoder_app_protocol::*;
+use serde_json::Value;
+use std::collections::BTreeMap;
+
+pub(super) fn register(
+    fixtures: &mut Value,
+    schemas: &mut BTreeMap<String, Value>,
+) -> Result<(), Box<dyn std::error::Error>> {
+    macro_rules! register_all {
+        ($($ty:ident),+ $(,)?) => {$(
+            super::register::<$ty>(stringify!($ty), fixtures, schemas)?;
+        )+};
+    }
+    register_all!(
+        KnowledgeHubConnectionListParams,
+        KnowledgeHubConnectionListResult,
+        KnowledgeHubLoginParams,
+        KnowledgeHubLoginResult,
+        KnowledgeHubLogoutParams,
+        KnowledgeHubLogoutResult,
+        KnowledgeHubConnectionRemoveParams,
+        KnowledgeHubConnectionRemoveResult,
+        KnowledgeHubConnectionRenameParams,
+        KnowledgeHubConnectionRefreshParams,
+        KnowledgeHubConnectionRefreshResult,
+        KnowledgeHubWorkspaceSelectParams,
+        KnowledgeHubConnectionResult,
+        KnowledgeHubCapabilitiesReadParams,
+        KnowledgeHubCapabilitiesResult,
+        KnowledgeHubKbListParams,
+        KnowledgeHubKbListResult,
+        KnowledgeHubKbReadParams,
+        KnowledgeHubKbReadResult,
+        KnowledgeHubDocListParams,
+        KnowledgeHubDocListResult,
+        KnowledgeHubDocReadParams,
+        KnowledgeHubDocReadResult,
+        KnowledgeHubDocStatusBatchParams,
+        KnowledgeHubDocStatusBatchResult,
+        KnowledgeHubDocPreviewParams,
+        KnowledgeHubDocPreviewResult,
+        KnowledgeHubChunkListParams,
+        KnowledgeHubChunkListResult,
+        KnowledgeHubChunkReadParams,
+        KnowledgeHubChunkReadResult,
+        KnowledgeHubSearchTestParams,
+        KnowledgeHubSearchTestResult,
+        KnowledgeHubCitationResolveParams,
+        KnowledgeHubCitationResolveResult,
+        KnowledgeHubConnectionChangedNotification,
+        KnowledgeHubErrorData,
+        KnowledgeHubChatSessionListParams,
+        KnowledgeHubChatSessionListResult,
+        KnowledgeHubChatSessionCreateParams,
+        KnowledgeHubChatSessionResult,
+        KnowledgeHubChatSessionDeleteParams,
+        KnowledgeHubChatSessionDeleteResult,
+        KnowledgeHubChatMessagesParams,
+        KnowledgeHubChatMessagesResult,
+        KnowledgeHubChatStartParams,
+        KnowledgeHubChatAttachParams,
+        KnowledgeHubChatStreamResult,
+        KnowledgeHubChatStopParams,
+        KnowledgeHubChatStopResult,
+        KnowledgeHubChatDetachParams,
+        KnowledgeHubChatDetachResult,
+        KnowledgeHubChatEventNotification,
+        KnowledgeHubKbCreateParams,
+        KnowledgeHubKbUpdateParams,
+        KnowledgeHubKbDeleteParams,
+        KnowledgeHubKbWriteResult,
+        KnowledgeHubDocUploadParams,
+        KnowledgeHubDocUploadResult,
+        KnowledgeHubDocUpdateParams,
+        KnowledgeHubDocActionParams,
+        KnowledgeHubDocWriteResult,
+        KnowledgeHubChunkUpdateParams,
+        KnowledgeHubChunkUpdateResult,
+        KnowledgeHubOperationListParams,
+        KnowledgeHubOperationListResult,
+        KnowledgeHubOperationParams,
+        KnowledgeHubOperationReadResult,
+        KnowledgeHubOperationReconcileResult,
+        KnowledgeHubOperationProgressNotification,
+    );
+    Ok(())
+}

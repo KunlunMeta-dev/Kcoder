@@ -1,0 +1,315 @@
+{
+  "KnowledgeHubOperationListParams": {
+    "valid": [
+      {
+        "name": "all",
+        "value": {
+          "connectionId": "khc-1"
+        }
+      },
+      {
+        "name": "open",
+        "value": {
+          "connectionId": "khc-1",
+          "unresolvedOnly": true,
+          "limit": 20
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "negative-limit",
+        "value": {
+          "connectionId": "khc-1",
+          "limit": -1
+        }
+      }
+    ]
+  },
+  "KnowledgeHubOperationListResult": {
+    "valid": [
+      {
+        "name": "mixed",
+        "value": {
+          "connectionId": "khc-1",
+          "items": [
+            {
+              "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+              "connectionId": "khc-1",
+              "workspaceId": "ws-1",
+              "kind": "docUpload",
+              "target": {
+                "kbId": "kb-1",
+                "docId": "doc-9"
+              },
+              "label": "install.md",
+              "source": {
+                "kind": "file",
+                "fileName": "install.md",
+                "relativePath": "guides/install.md",
+                "size": 1234,
+                "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+              },
+              "state": "accepted",
+              "receipt": {
+                "httpStatus": 201,
+                "requestId": "kcoder-0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d"
+              },
+              "attempts": 1,
+              "createdAtMs": 1796025600000,
+              "updatedAtMs": 1796025601000
+            },
+            {
+              "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7e",
+              "connectionId": "khc-1",
+              "workspaceId": "ws-1",
+              "kind": "docDelete",
+              "target": {
+                "docId": "doc-3"
+              },
+              "label": "Old notes",
+              "state": "unknown",
+              "error": {
+                "code": "unreachable",
+                "message": "the knowledge server did not answer in time",
+                "retryable": false,
+                "reason": "unknownOutcome",
+                "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7e"
+              },
+              "attempts": 1,
+              "createdAtMs": 1796025600000,
+              "updatedAtMs": 1796025630000
+            },
+            {
+              "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7e",
+              "connectionId": "khc-1",
+              "workspaceId": "ws-1",
+              "kind": "docDelete",
+              "target": {
+                "docId": "doc-3"
+              },
+              "label": "Old notes",
+              "state": "reconciled",
+              "attempts": 1,
+              "createdAtMs": 1796025600000,
+              "updatedAtMs": 1796025630000,
+              "outcome": "applied"
+            }
+          ]
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "unknown-state",
+        "value": {
+          "connectionId": "khc-1",
+          "items": [
+            {
+              "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+              "connectionId": "khc-1",
+              "workspaceId": "ws-1",
+              "kind": "docUpload",
+              "target": {
+                "kbId": "kb-1",
+                "docId": "doc-9"
+              },
+              "label": "install.md",
+              "source": {
+                "kind": "file",
+                "fileName": "install.md",
+                "relativePath": "guides/install.md",
+                "size": 1234,
+                "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+              },
+              "state": "pending",
+              "receipt": {
+                "httpStatus": 201,
+                "requestId": "kcoder-0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d"
+              },
+              "attempts": 1,
+              "createdAtMs": 1796025600000,
+              "updatedAtMs": 1796025601000
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "KnowledgeHubOperationParams": {
+    "valid": [
+      {
+        "name": "read",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "unknown-field",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "resend": true
+        }
+      }
+    ]
+  },
+  "KnowledgeHubOperationReadResult": {
+    "valid": [
+      {
+        "name": "unknown",
+        "value": {
+          "connectionId": "khc-1",
+          "operation": {
+            "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7e",
+            "connectionId": "khc-1",
+            "workspaceId": "ws-1",
+            "kind": "docDelete",
+            "target": {
+              "docId": "doc-3"
+            },
+            "label": "Old notes",
+            "state": "unknown",
+            "error": {
+              "code": "unreachable",
+              "message": "the knowledge server did not answer in time",
+              "retryable": false,
+              "reason": "unknownOutcome",
+              "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7e"
+            },
+            "attempts": 1,
+            "createdAtMs": 1796025600000,
+            "updatedAtMs": 1796025630000
+          }
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "missing-operation",
+        "value": {
+          "connectionId": "khc-1"
+        }
+      }
+    ]
+  },
+  "KnowledgeHubOperationReconcileResult": {
+    "valid": [
+      {
+        "name": "applied",
+        "value": {
+          "connectionId": "khc-1",
+          "workspaceId": "ws-1",
+          "connectionRevision": 3,
+          "operation": {
+            "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7e",
+            "connectionId": "khc-1",
+            "workspaceId": "ws-1",
+            "kind": "docDelete",
+            "target": {
+              "docId": "doc-3"
+            },
+            "label": "Old notes",
+            "state": "reconciled",
+            "attempts": 1,
+            "createdAtMs": 1796025600000,
+            "updatedAtMs": 1796025630000,
+            "outcome": "applied"
+          },
+          "document": {
+            "id": "doc-9",
+            "kbId": "kb-1",
+            "workspaceId": "ws-1",
+            "title": "install",
+            "sourceType": "file",
+            "fileName": "install.md",
+            "fileSize": 1234,
+            "classification": 1,
+            "status": "deleting",
+            "chunkCount": 0,
+            "createdAt": "2026-11-30T08:00:00Z",
+            "updatedAt": "2026-11-30T08:00:00Z",
+            "contentHash": "sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+          }
+        }
+      },
+      {
+        "name": "not-applied",
+        "value": {
+          "connectionId": "khc-1",
+          "workspaceId": "ws-1",
+          "connectionRevision": 3,
+          "operation": {
+            "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7e",
+            "connectionId": "khc-1",
+            "workspaceId": "ws-1",
+            "kind": "docDelete",
+            "target": {
+              "docId": "doc-3"
+            },
+            "label": "Old notes",
+            "state": "reconciled",
+            "attempts": 1,
+            "createdAtMs": 1796025600000,
+            "updatedAtMs": 1796025630000,
+            "outcome": "notApplied"
+          }
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "unknown-outcome",
+        "value": {
+          "connectionId": "khc-1",
+          "workspaceId": "ws-1",
+          "connectionRevision": 3,
+          "operation": {
+            "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7e",
+            "connectionId": "khc-1",
+            "workspaceId": "ws-1",
+            "kind": "docDelete",
+            "target": {
+              "docId": "doc-3"
+            },
+            "label": "Old notes",
+            "state": "reconciled",
+            "attempts": 1,
+            "createdAtMs": 1796025600000,
+            "updatedAtMs": 1796025630000,
+            "outcome": "maybe"
+          }
+        }
+      }
+    ]
+  },
+  "KnowledgeHubOperationProgressNotification": {
+    "valid": [
+      {
+        "name": "uploading",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "phase": "uploading",
+          "doneBytes": 262144,
+          "totalBytes": 1048576
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "unknown-phase",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "phase": "parsing",
+          "doneBytes": 0,
+          "totalBytes": 1
+        }
+      }
+    ]
+  }
+}

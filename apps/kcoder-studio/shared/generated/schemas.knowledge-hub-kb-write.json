@@ -1,0 +1,1270 @@
+{
+  "KnowledgeHubKbCreateParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "classification": {
+        "description": "At most the caller's clearance; the server refuses higher levels.",
+        "format": "uint8",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "connectionId": {
+        "type": "string"
+      },
+      "description": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "operationId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "connectionId",
+      "name",
+      "operationId"
+    ],
+    "title": "KnowledgeHubKbCreateParams",
+    "type": "object"
+  },
+  "KnowledgeHubKbDeleteParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "Delete a knowledge base and everything in it. `confirmName` must equal the knowledge base's current name; the server deletes asynchronously (`status: deleting`).",
+    "properties": {
+      "confirmName": {
+        "type": "string"
+      },
+      "connectionId": {
+        "type": "string"
+      },
+      "kbId": {
+        "type": "string"
+      },
+      "operationId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "confirmName",
+      "connectionId",
+      "kbId",
+      "operationId"
+    ],
+    "title": "KnowledgeHubKbDeleteParams",
+    "type": "object"
+  },
+  "KnowledgeHubKbUpdateParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "KnowledgeHubKbChunking": {
+        "additionalProperties": false,
+        "properties": {
+          "chunkOverlap": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "chunkSize": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "parentChild": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubKbParentChild"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "separators": {
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "strategy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "KnowledgeHubKbMmr": {
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "lambda": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "KnowledgeHubKbParentChild": {
+        "additionalProperties": false,
+        "properties": {
+          "childChunkSize": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "parentChunkSize": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "KnowledgeHubKbQa": {
+        "additionalProperties": false,
+        "properties": {
+          "maxContextChunks": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "noMatchReply": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "systemPrompt": {
+            "description": "Explicit null resets the server override. Omission leaves it unchanged.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "temperature": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "KnowledgeHubKbRerank": {
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "threshold": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "topK": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "KnowledgeHubKbRetrieval": {
+        "additionalProperties": false,
+        "properties": {
+          "keywordThreshold": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "keywordWeight": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "mmr": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubKbMmr"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "queryRewrite": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "rerank": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubKbRerank"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "topK": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "vectorThreshold": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "vectorWeight": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "KnowledgeHubKbSettings": {
+        "additionalProperties": false,
+        "description": "Server fields used to read and partially update a knowledge base's behavior.",
+        "properties": {
+          "chunking": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubKbChunking"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "qa": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubKbQa"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "retrieval": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubKbRetrieval"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object"
+      }
+    },
+    "properties": {
+      "classification": {
+        "format": "uint8",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "connectionId": {
+        "type": "string"
+      },
+      "description": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "kbId": {
+        "type": "string"
+      },
+      "label": {
+        "description": "Display label for the operations list (the current name).",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "operationId": {
+        "type": "string"
+      },
+      "settings": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/KnowledgeHubKbSettings"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "A partial edit, available with knowledgeHubKbSettingsV1."
+      }
+    },
+    "required": [
+      "connectionId",
+      "kbId",
+      "operationId"
+    ],
+    "title": "KnowledgeHubKbUpdateParams",
+    "type": "object"
+  },
+  "KnowledgeHubKbWriteResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+      "KnowledgeHubChunkingSettings": {
+        "properties": {
+          "chunkOverlap": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "chunkSize": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "strategy": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chunkOverlap",
+          "chunkSize",
+          "strategy"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubError": {
+        "description": "Redacted failure detail. Messages never contain credentials or token material.",
+        "properties": {
+          "code": {
+            "$ref": "#/definitions/KnowledgeHubErrorCode"
+          },
+          "endpoint": {
+            "description": "Endpoint family that returned an unexpected shape.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "operationId": {
+            "description": "Write operation this failure belongs to; with reason `unknownOutcome` the operation may have been applied and must be reconciled, never resent blindly.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "description": "Finer machine-readable cause, e.g. `accountLocked`, `httpsRequired`, `revisionMismatch`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retryAfterSecs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "supportedFileTypes": {
+            "description": "File extensions the server accepts, from an unsupported-media-type answer.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "upstreamCode": {
+            "description": "Server error code from its uniform envelope, when one was returned.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "retryable"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubErrorCode": {
+        "description": "Unified failure classes for every knowledge-server operation.",
+        "enum": [
+          "unreachable",
+          "tlsUntrusted",
+          "invalidCredentials",
+          "sessionExpired",
+          "forbidden",
+          "notFound",
+          "conflict",
+          "payloadTooLarge",
+          "rateLimited",
+          "serverError",
+          "incompatibleResponse",
+          "unsupported",
+          "invalidRequest"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubKbAccess": {
+        "description": "Caller's effective access to one knowledge base, as reported by the server.",
+        "properties": {
+          "canEdit": {
+            "type": "boolean"
+          },
+          "canManage": {
+            "type": "boolean"
+          },
+          "canRead": {
+            "type": "boolean"
+          },
+          "canUpload": {
+            "type": "boolean"
+          },
+          "role": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "canEdit",
+          "canManage",
+          "canRead",
+          "canUpload",
+          "role"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubKbChunking": {
+        "additionalProperties": false,
+        "properties": {
+          "chunkOverlap": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "chunkSize": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "parentChild": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubKbParentChild"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "separators": {
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "strategy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "KnowledgeHubKbMmr": {
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "lambda": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "KnowledgeHubKbParentChild": {
+        "additionalProperties": false,
+        "properties": {
+          "childChunkSize": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "parentChunkSize": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "KnowledgeHubKbQa": {
+        "additionalProperties": false,
+        "properties": {
+          "maxContextChunks": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "noMatchReply": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "systemPrompt": {
+            "description": "Explicit null resets the server override. Omission leaves it unchanged.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "temperature": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "KnowledgeHubKbRerank": {
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "threshold": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "topK": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "KnowledgeHubKbRetrieval": {
+        "additionalProperties": false,
+        "properties": {
+          "keywordThreshold": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "keywordWeight": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "mmr": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubKbMmr"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "queryRewrite": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "rerank": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubKbRerank"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "topK": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "vectorThreshold": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "vectorWeight": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "KnowledgeHubKbSettings": {
+        "additionalProperties": false,
+        "description": "Server fields used to read and partially update a knowledge base's behavior.",
+        "properties": {
+          "chunking": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubKbChunking"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "qa": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubKbQa"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "retrieval": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubKbRetrieval"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "KnowledgeHubKbStats": {
+        "properties": {
+          "chunkCount": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "documentCount": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "failedCount": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "processingCount": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "storageBytes": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "chunkCount",
+          "documentCount",
+          "failedCount",
+          "processingCount",
+          "storageBytes"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubKnowledgeBase": {
+        "properties": {
+          "access": {
+            "$ref": "#/definitions/KnowledgeHubKbAccess"
+          },
+          "chunking": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubChunkingSettings"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "classification": {
+            "format": "uint8",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "rerankModelConfigured": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "retrieval": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubRetrievalSettings"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "settings": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubKbSettings"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Editable server settings are returned with a manager's detail read."
+          },
+          "stats": {
+            "$ref": "#/definitions/KnowledgeHubKbStats"
+          },
+          "status": {
+            "description": "`active` or `deleting`.",
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "access",
+          "classification",
+          "createdAt",
+          "id",
+          "name",
+          "stats",
+          "status",
+          "updatedAt",
+          "workspaceId"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubOperation": {
+        "description": "One journaled write operation.",
+        "properties": {
+          "attempts": {
+            "description": "Network attempts, counting an explicit resubmission after reconciliation.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "connectionId": {
+            "type": "string"
+          },
+          "createdAtMs": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubError"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why the operation was rejected or why its outcome is unknown."
+          },
+          "kind": {
+            "$ref": "#/definitions/KnowledgeHubOperationKind"
+          },
+          "label": {
+            "description": "Display label chosen by the user: knowledge base name, document title or file name.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "operationId": {
+            "type": "string"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubReconcileOutcome"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set once a lost receipt was reconciled."
+          },
+          "priorDigest": {
+            "description": "Digest of the object before the change, when the request was conditional.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "receipt": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubOperationReceipt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requestDigest": {
+            "description": "Digest of the requested change, compared with the server object when a lost receipt is reconciled (`sha256:<hex>` of edited chunk content, or of the canonical fields).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubOperationSource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "$ref": "#/definitions/KnowledgeHubOperationState"
+          },
+          "target": {
+            "$ref": "#/definitions/KnowledgeHubOperationTarget"
+          },
+          "updatedAtMs": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "attempts",
+          "connectionId",
+          "createdAtMs",
+          "kind",
+          "operationId",
+          "state",
+          "target",
+          "updatedAtMs",
+          "workspaceId"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubOperationKind": {
+        "description": "What a write operation does on the knowledge server.",
+        "enum": [
+          "kbCreate",
+          "kbUpdate",
+          "kbDelete",
+          "docUpload",
+          "docUpdate",
+          "docDelete",
+          "docReparse",
+          "docCancel",
+          "chunkUpdate"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubOperationReceipt": {
+        "description": "What the server answered for the last attempt.",
+        "properties": {
+          "httpStatus": {
+            "format": "uint16",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "replayed": {
+            "description": "The server answered from its idempotency record instead of creating again.",
+            "type": "boolean"
+          },
+          "requestId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "KnowledgeHubOperationSource": {
+        "description": "Identity of uploaded content: enough to find the document again, never the content.",
+        "properties": {
+          "fileName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "$ref": "#/definitions/KnowledgeHubUploadSourceKind"
+          },
+          "relativePath": {
+            "description": "Path inside the uploaded folder, when the file came from a folder.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sha256": {
+            "description": "Lowercase hex SHA-256 of the bytes sent (file bytes or UTF-8 Markdown).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "size": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "urlHost": {
+            "description": "Host of an imported URL; the full URL is not journaled.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubOperationState": {
+        "description": "Journal state of a write operation.\n\n- `sending`: journaled and handed to the network; an entry left in `sending` by a process that is gone is reported as `unknown`. - `accepted`: the server confirmed the change. - `duplicate`: the server already had the same content and returned the existing item. - `rejected`: the server refused it, or it was never sent; nothing changed. - `unknown`: the receipt was lost; the change may or may not exist. - `reconciled`: an `unknown` operation was checked against the server (see `outcome`).",
+        "enum": [
+          "sending",
+          "accepted",
+          "duplicate",
+          "rejected",
+          "unknown",
+          "reconciled"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubOperationTarget": {
+        "description": "Server objects an operation addresses or produced.",
+        "properties": {
+          "chunkId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "docId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kbId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "KnowledgeHubReconcileOutcome": {
+        "description": "Result of reconciling an operation whose receipt was lost.",
+        "oneOf": [
+          {
+            "description": "The server state shows the change was applied.",
+            "enum": [
+              "applied"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The server state shows the change was not applied; it may be submitted again.",
+            "enum": [
+              "notApplied"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The server state cannot tell (for example, someone else changed the item since).",
+            "enum": [
+              "indeterminate"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "KnowledgeHubRetrievalSettings": {
+        "properties": {
+          "mode": {
+            "type": "string"
+          },
+          "queryRewrite": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "rerankEnabled": {
+            "type": "boolean"
+          },
+          "topK": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "mode",
+          "rerankEnabled",
+          "topK"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubUploadSourceKind": {
+        "description": "Where an uploaded document came from.",
+        "enum": [
+          "file",
+          "url",
+          "text"
+        ],
+        "type": "string"
+      }
+    },
+    "description": "Result of a knowledge base write. `knowledgeBase` is absent when the operation had already settled and was answered from the journal.",
+    "properties": {
+      "connectionId": {
+        "type": "string"
+      },
+      "connectionRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "knowledgeBase": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/KnowledgeHubKnowledgeBase"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "operation": {
+        "$ref": "#/definitions/KnowledgeHubOperation"
+      },
+      "workspaceId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "connectionId",
+      "connectionRevision",
+      "operation",
+      "workspaceId"
+    ],
+    "title": "KnowledgeHubKbWriteResult",
+    "type": "object"
+  }
+}

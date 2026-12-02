@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>使用指南 · KCoder Studio</title>
+  <style>
+    :root { color-scheme: light dark; --bg:#f9f9f6; --panel:#fff; --text:#202522; --muted:#505f56; --line:#d6ded7; --accent:#176044; --tint:#eaf3ec; }
+    @media (prefers-color-scheme:dark) {
+      :root { --bg:#171c19; --panel:#202722; --text:#e7eee8; --muted:#b5c3b8; --line:#39453c; --accent:#9cd7af; --tint:#283c30; }
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--text); background:var(--bg); font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif; overflow-wrap:anywhere; }
+    a { color:var(--accent); text-underline-offset:.2em; }
+    a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+    .skip { position:absolute; left:1rem; top:-5rem; padding:.4rem .8rem; background:var(--panel); }
+    .skip:focus { top:.5rem; }
+    header,.layout,footer { width:min(100% - 3rem,66rem); margin:auto; }
+    header { padding:3rem 0 1.65rem; border-bottom:1px solid var(--line); }
+    header p { margin:0; color:var(--muted); }
+    h1 { margin:.15em 0 .25em; font-size:clamp(2rem,5vw,3.4rem); line-height:1.16; letter-spacing:-.04em; }
+    .layout { display:grid; grid-template-columns:12rem minmax(0,1fr); gap:clamp(2rem,6vw,5rem); align-items:start; padding:2rem 0; }
+    nav { position:sticky; top:1rem; }
+    nav ul { list-style:none; margin:.4rem 0; padding:0; }
+    nav a { display:block; border-radius:.4rem; padding:.2rem .55rem; color:var(--muted); text-decoration:none; }
+    nav a:hover,nav a:focus-visible { color:var(--accent); background:var(--tint); }
+    main { max-width:45rem; }
+    section { scroll-margin-top:1.5rem; border-bottom:1px solid var(--line); padding:0 0 1.6rem; margin:0 0 1.65rem; }
+    section:last-child { border:0; }
+    h2 { margin:0 0 .6rem; font-size:1.5rem; line-height:1.4; }
+    p,ul,ol { margin:.6rem 0; }
+    main ul,main ol { padding-left:1.65em; }
+    li + li { margin-top:.35em; }
+    .example { padding:.7rem 1rem; margin:.8rem 0; border-left:3px solid var(--accent); background:var(--tint); }
+    code { font: .93em ui-monospace,monospace; }
+    details { border-top:1px solid var(--line); padding:.65rem 0; }
+    summary { cursor:pointer; font-weight:600; }
+    details p { color:var(--muted); }
+    footer { padding:0 0 2rem; }
+    @media(max-width:720px) {
+      header,.layout,footer { width:calc(100% - 2.25rem); }
+      header { padding-top:1.75rem; }
+      .layout { display:block; padding-top:1.25rem; }
+      nav { position:static; margin-bottom:1.75rem; }
+      nav ul { display:flex; flex-wrap:wrap; gap:.25rem .35rem; }
+      nav li + li { margin:0; }
+      nav a { background:var(--panel); border:1px solid var(--line); }
+    }
+    @media print { nav,.skip,footer { display:none; } .layout { display:block; } header,.layout { width:100%; } .example { break-inside:avoid; } }
+  </style>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<header>
+  <p>KCoder Studio</p>
+  <h1>使用指南</h1>
+  <p>连接模型，选好工作区，从一个可以核对结果的小任务开始。</p>
+</header>
+<div class="layout">
+  <nav aria-label="指南目录">
+    <strong>目录</strong>
+    <ul>
+      <li><a href="#start">首次配置</a></li>
+      <li><a href="#conversation">会话与图片</a></li>
+      <li><a href="#remote">远程工作区</a></li>
+      <li><a href="#experts">创建与使用专家</a></li>
+      <li><a href="#rooms">群聊与成员记录</a></li>
+      <li><a href="#wiki">个人Wiki 与记忆</a></li>
+      <li><a href="#knowledge-hub">服务器知识库</a></li>
+      <li><a href="#help">常见问题</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <section id="start">
+      <h2>首次配置</h2>
+      <ol>
+        <li>打开 Studio，在工作区选择器中选「当前计算机」，再选择存放项目文件的目录。模型配置和可读取的文件都与运行目标有关。</li>
+        <li>进入<strong>设置 → 模型与 API</strong>，添加 API 连接。按服务商提供的信息选择协议、填写服务地址，并在凭证栏保存 API 密钥。</li>
+        <li>获取模型列表，或手动填写服务商提供的模型 ID。设置默认模型；上下文窗口和最大输出长度按该服务的实际额度填写。</li>
+        <li>回到工作区，新建会话。核对输入框附近的工作区与模型，发送一条只读请求。读取自己的项目时，可用下面这句话验证目录是否正确。</li>
+      </ol>
+      <p class="example">列出当前目录的顶层文件，并说明哪个文件是项目入口。请保留文件路径供我核对。</p>
+    </section>
+    <section id="conversation">
+      <h2>会话与图片</h2>
+      <p>在左侧项目下打开已有会话，可以接着原来的上下文提问。需要独立完成另一项任务时，在对应项目新建会话。KCoder 适合代码库工作，KWorker 可用于资料整理与办公任务。</p>
+      <p>把图片粘贴到输入框，或通过附件入口选取文件。看到缩略图后发送，图片会随消息显示。如果要让模型识图，所选模型和 API 协议须支持图像输入。</p>
+      <p>展开工具记录可以检查执行状态与结果。向上阅读历史后，点击会话中的向下箭头即可回到最新消息。</p>
+    </section>
+    <section id="remote">
+      <h2>远程工作区</h2>
+      <p>进入<strong>设置 → 运行目标</strong>，添加 SSH 连接并选择远程账户可访问的项目目录。连接成功后，回到工作区选择器选中该目标，再创建会话。</p>
+      <p>SSH 终端窗口和会话的运行目标分别选择。发送前可核对输入框显示的目标和项目，或让助手报告当前工作目录。远程会话使用远程账户的模型配置和文件权限。</p>
+    </section>
+    <section id="experts">
+      <h2>创建与使用专家</h2>
+      <ol>
+        <li>进入专家页面，从模板开始或新建专家，填写名称、职责和工作指令；按任务需要添加技能。</li>
+        <li>在「首个版本号」下拉菜单选择版本，例如 <code>1.0.0</code>，或选择「自定义版本号」并填写有效版本。点击「创建」保存。</li>
+        <li>在会话输入栏打开专家选择器，选择专家及其已保存版本并确认，然后发送任务。</li>
+      </ol>
+    </section>
+    <section id="rooms">
+      <h2>群聊与成员记录</h2>
+      <p>在侧栏打开「群聊」并创建房间。要带着已有会话继续讨论，可右键会话选择「拉群讨论」。房间归属于创建时选择的运行目标和工作区。</p>
+      <p>日常讨论可以直接发消息。输入 <code>@</code> 指定答话成员，需要综合结论时选择「汇总各方观点」。要设置议题并组织正式会议，在输入区的「＋」菜单选择「发起会议」。</p>
+      <p>在「更多」的成员列表选择「查看过程」，或从一条发言打开对应记录。成员阅读页按时间展示已保存的消息、模型公开返回的内容和工具结果，向上滚动可读更早的记录。</p>
+    </section>
+    <section id="wiki">
+      <h2>个人Wiki 与记忆</h2>
+      <p>打开「个人Wiki」，选择运行目标，在知识库中创建或打开资料库。添加 Markdown 或 Word 等资料后查看原文和整理任务状态。整理完成后打开生成的页面，通过引用核对来源。</p>
+      <p>如果资料已经导入而整理失败，在资料详情查看错误，修正模型或权限后点击「重新整理」。检索与整理可以分别设置。在「记忆」页签可启用记忆并管理希望助手沿用的偏好。</p>
+    </section>
+    <section id="knowledge-hub">
+      <h2>服务器知识库</h2>
+      <p>通过服务器知识库访问团队部署的 Kunlun KB。可见的知识库、文档和操作由登录账号的权限决定。</p>
+      <ol>
+        <li>在侧栏打开「服务器知识库」，选择运行目标，点击「连接服务器」并填写服务器地址、用户名和密码。使用远程目标时，请确认该目标能访问服务器地址。</li>
+        <li>选择知识库，在「检索测试」检查命中分块，或在「问答」向服务器提问。两个页签都可在同一工作空间内多选知识库，并分别记住选择。服务器支持时，可在「检索测试」开启「查询改写」。</li>
+        <li>在普通会话的输入框打开<strong>添加上下文 → 服务器知识库</strong>，勾选要使用的知识库并确认。新会话可以在发送第一条消息前选择。已有会话的修改从下一轮生效。助手用 <code>local_knowledge_search</code> 以你的账号只读检索，默认每次返回最多 10 个分块，可以来自同一篇文档。</li>
+      </ol>
+      <p>Studio 会匹配本轮和同一会话已加载的前几轮检索结果，把回答里的对应句柄显示为编号。点击编号可在当前会话预览原文分块。在普通会话和知识库问答末尾，「引用知识库」按库统计回答实际引用的分块，同一分块在一条回答中只计一次。</p>
+      <p>有管理权限时，可在知识库标题旁的「设置」调整分块策略、高级检索参数和问答设置。新建知识库默认按标题分块，块大小为 1024，重叠为 0。</p>
+    </section>
+    <section id="help">
+      <h2>常见问题</h2>
+      <details><summary>找不到刚才的会话或群聊房间</summary><p>先切回创建时的运行目标、账户和项目目录，然后刷新列表。远程目标恢复在线后，可用「查询创建状态」核对先前的创建请求。</p></details>
+      <details><summary>群聊停在连接工作区</summary><p>检查该目标能否打开普通会话、目录是否已受信任，以及远端后台是否支持群聊并启用历史记录。恢复连接后点击「重试群聊连接」。</p></details>
+      <details><summary>出现模型服务异常</summary><p>展开错误详情，核对失败阶段、当前运行目标、协议、模型 ID、凭证和额度。若会话提供继续选项，可在确认已保存步骤后使用原配置继续，或选择其他可用模型。</p></details>
+      <details><summary>旧会话的引用仍显示为句柄</summary><p>如果原检索发生在更早的消息中，向上滚动并点击「加载更早记录」。Studio 会用加载后的工具结果匹配引用。若点击编号后提示分块不可用，请按提示检查知识库登录、账号权限或源文档状态。</p></details>
+      <details><summary>如何找到版本和指南</summary><p>打开<strong>设置 → 关于</strong>查看 Studio 版本，点击「使用指南」可再次打开本页。反馈时附上版本、运行目标、复现步骤与错误提示，并移除凭证和私有内容。</p></details>
+    </section>
+  </main>
+</div>
+<footer><a href="#top">回到顶部</a></footer>
+</body>
+</html>
