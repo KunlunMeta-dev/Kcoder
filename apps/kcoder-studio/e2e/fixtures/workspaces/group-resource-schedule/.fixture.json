@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"group-resource-schedule","version":1,"description":"Two-day release staffing with skill, dependency, availability and cost constraints.","tags":["group-chat","scheduling","real-model"],"materializer":"copy"}

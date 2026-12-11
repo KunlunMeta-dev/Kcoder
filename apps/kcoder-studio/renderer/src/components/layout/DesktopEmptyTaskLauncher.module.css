@@ -1,0 +1,115 @@
+.home::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 34%, rgb(var(--color-focus) / 0.08), transparent 66%);
+  pointer-events: none;
+  content: '';
+}
+
+.heroSpace {
+  padding-block: 1.5rem;
+}
+
+.scope {
+  border-color: rgb(var(--color-focus) / 0.24);
+  background: rgb(var(--color-focus) / 0.08);
+  color: color-mix(in srgb, rgb(var(--color-focus)) 60%, rgb(var(--color-text-primary)));
+}
+
+.scope:hover {
+  background: rgb(var(--color-focus) / 0.15);
+}
+
+.suggestionContainer {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.suggestionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Both modes contribute to the same track, including when text wraps. */
+.modeSlot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.modeSlot > * {
+  grid-area: 1 / 1;
+}
+
+.inactiveMode {
+  visibility: hidden;
+}
+
+.card {
+  --task-accent: 2 133 255;
+  min-height: 11rem;
+  border-color: rgb(var(--color-border) / 0.8);
+  background: linear-gradient(145deg, rgb(var(--color-bg-base)) 30%,
+      color-mix(in srgb, rgb(var(--task-accent)) 4%, rgb(var(--color-bg-base))));
+  box-shadow: 0 3px 12px -9px rgb(var(--color-text-primary) / 0.35);
+  transition: border-color var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+.card[data-tone='purple'] { --task-accent: 146 79 247; }
+.card[data-tone='green'] { --task-accent: 4 184 76; }
+.card[data-tone='orange'] { --task-accent: 251 106 34; }
+
+.card:hover {
+  border-color: rgb(var(--task-accent) / 0.45);
+  box-shadow: 0 6px 16px -10px rgb(var(--task-accent) / 0.35);
+}
+
+.cardIcon,
+.cardExample {
+  border-color: rgb(var(--task-accent) / 0.17);
+  background: rgb(var(--task-accent) / 0.07);
+  color: color-mix(in srgb, rgb(var(--task-accent)) 58%, rgb(var(--color-text-primary)));
+}
+
+.cardArt {
+  margin-inline-end: 0.25rem;
+  color: rgb(var(--task-accent) / 0.35);
+  transform: rotate(-8deg);
+}
+
+.modeEntry {
+  animation: mode-content-enter var(--duration-base) var(--ease-standard) both;
+}
+
+@keyframes mode-content-enter {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@container (min-width: 42rem) {
+  .suggestionGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 22rem) {
+  .suggestionGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (forced-colors: active) {
+  .home::before {
+    display: none;
+  }
+
+  .card,
+  .scope {
+    border-color: ButtonText;
+  }
+}

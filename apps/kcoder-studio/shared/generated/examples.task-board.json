@@ -1,0 +1,186 @@
+{
+  "TaskBoardEndpointRequest": [
+    {
+      "decoded": {
+        "request": {
+          "scope": {
+            "kind": "visible"
+          }
+        },
+        "sourceThreadId": "source",
+        "verifyOnly": true,
+        "workspace": {
+          "targetId": "host-b",
+          "workspaceId": "project-b"
+        }
+      },
+      "name": "reauthorize-workspace",
+      "value": {
+        "request": {
+          "scope": {
+            "kind": "visible"
+          }
+        },
+        "sourceThreadId": "source",
+        "verifyOnly": true,
+        "workspace": {
+          "targetId": "host-b",
+          "workspaceId": "project-b"
+        }
+      }
+    }
+  ],
+  "TaskBoardEndpointResult": [
+    {
+      "decoded": {
+        "items": [
+          {
+            "address": {
+              "targetId": "host-b",
+              "threadId": "original",
+              "workspaceId": "project-b"
+            },
+            "goal": {
+              "availability": "unavailable"
+            },
+            "latestTurnStatus": null,
+            "pendingApprovals": null,
+            "pendingQuestions": 1,
+            "state": "waiting",
+            "stateReason": "answer",
+            "threadId": "original",
+            "title": "Owned work",
+            "updatedAtMs": 200,
+            "work": null
+          }
+        ],
+        "observedAtMs": 300,
+        "status": "observed",
+        "workspace": {
+          "targetId": "host-b",
+          "workspaceId": "project-b"
+        }
+      },
+      "name": "authorized-workspace-row",
+      "value": {
+        "items": [
+          {
+            "address": {
+              "targetId": "host-b",
+              "threadId": "original",
+              "workspaceId": "project-b"
+            },
+            "goal": {
+              "availability": "unavailable"
+            },
+            "latestTurnStatus": null,
+            "pendingApprovals": null,
+            "pendingQuestions": 1,
+            "state": "waiting",
+            "stateReason": "answer",
+            "threadId": "original",
+            "title": "Owned work",
+            "updatedAtMs": 200,
+            "work": null
+          }
+        ],
+        "observedAtMs": 300,
+        "status": "observed",
+        "workspace": {
+          "targetId": "host-b",
+          "workspaceId": "project-b"
+        }
+      }
+    }
+  ],
+  "TaskBoardRequest": [
+    {
+      "decoded": {
+        "scope": {
+          "kind": "current_workspace"
+        }
+      },
+      "name": "current-workspace-default",
+      "value": {}
+    },
+    {
+      "decoded": {
+        "limit": 10,
+        "scope": {
+          "kind": "workspace",
+          "targetId": "host-a",
+          "workspaceId": "project-a"
+        },
+        "states": [
+          "waiting",
+          "replyCompleted"
+        ],
+        "updatedBeforeMs": 200,
+        "updatedFromMs": 100
+      },
+      "name": "authorized-workspace-selector",
+      "value": {
+        "limit": 10,
+        "scope": {
+          "kind": "workspace",
+          "targetId": "host-a",
+          "workspaceId": "project-a"
+        },
+        "states": [
+          "waiting",
+          "replyCompleted"
+        ],
+        "updatedBeforeMs": 200,
+        "updatedFromMs": 100
+      }
+    },
+    {
+      "decoded": {
+        "scope": {
+          "kind": "visible"
+        }
+      },
+      "name": "visible-across-targets",
+      "value": {
+        "scope": {
+          "kind": "visible"
+        }
+      }
+    }
+  ],
+  "TaskBoardResult": [
+    {
+      "decoded": {
+        "coverage": "partial",
+        "items": [],
+        "nextCursor": null,
+        "scopes": [
+          {
+            "observedAtMs": null,
+            "status": "unavailable",
+            "workspace": {
+              "targetId": "host-b",
+              "workspaceId": "project-b"
+            }
+          }
+        ]
+      },
+      "name": "partial-distinct-from-empty",
+      "value": {
+        "coverage": "partial",
+        "items": [],
+        "nextCursor": null,
+        "scopes": [
+          {
+            "observedAtMs": null,
+            "status": "unavailable",
+            "workspace": {
+              "targetId": "host-b",
+              "workspaceId": "project-b"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,572 @@
+{
+  "localModels": {
+    "title": "Local models",
+    "beta": "Beta",
+    "subtitle": "Download and manage AI models that run on this computer",
+    "loading": "Reading local models…",
+    "loadFailed": "Local model status could not be read.",
+    "empty": "No models are available.",
+    "remoteTargetNotice": "Local models are available only for this computer. Switch to “This computer” to manage them.",
+    "deleteReferencedNote": "Only the entry is removed; the file stays where it is.",
+    "firstDownloadConfirm": "Will download to {{path}} ({{free}} free, {{need}} needed)",
+    "agentUnsuitable": "Small context; not recommended for agent tasks.",
+    "progressBytes": "{{done}} of {{total}}",
+    "progressSource": "from {{source}}",
+    "progressLabel": "Progress for {{name}}",
+    "unsupported": {
+      "platform": "Local models are not supported on this operating system.",
+      "arch": "Local models are not supported on this processor architecture."
+    },
+    "readOnly": {
+      "locked": "Another KCoder instance is using this models folder; this card is read-only.",
+      "blocked": "The models folder cannot be written right now."
+    },
+    "host": {
+      "system": "System",
+      "cpu": "CPU",
+      "cpuThreads_one": "{{count}} logical processor",
+      "cpuThreads_other": "{{count}} logical processors",
+      "memory": "Memory",
+      "systemMemory": "System memory",
+      "unifiedMemory": "Unified memory",
+      "gpuSharedMemory": "Shared GPU memory",
+      "vram": "GPU memory",
+      "engine": "Inference engine",
+      "directory": "Models folder",
+      "unknown": "Unknown",
+      "gpuUnknown": "No supported GPU detected",
+      "integrated": "Integrated",
+      "recommendation": "Recommendation"
+    },
+    "requirement": {
+      "atLeast": "At least {{value}}",
+      "ram": "Memory at least {{value}}",
+      "vram": "GPU memory {{value}} needed",
+      "unified": "Unified memory {{value}} needed",
+      "disk": "Disk {{value}} needed",
+      "unmet": " (this computer: {{actual}}, not met)",
+      "actualUnknown": " (this computer: unknown)",
+      "unknown": "Unknown",
+      "estimated": "Estimated"
+    },
+    "fit": {
+      "full": "Fits in GPU memory",
+      "partial": "Partially offloaded to RAM",
+      "cpu": "Runs on the CPU",
+      "unlikely": "May not run",
+      "unknown": "Fit unknown"
+    },
+    "architecture": {
+      "dense": "Dense",
+      "moe": "MoE"
+    },
+    "capability": {
+      "text": "Text",
+      "tools": "Tool calling",
+      "vision": "Image input",
+      "reasoning": "Reasoning",
+      "structured_output": "Structured output",
+      "toolsUnverified": "Tool calling not verified",
+      "toolsEnabledUnverified": "Tool calling (not verified)"
+    },
+    "table": {
+      "name": "Model",
+      "description": "Description",
+      "status": "Status",
+      "actions": "Actions",
+      "actionsFor": "Actions for {{name}}"
+    },
+    "source": {
+      "auto": "Automatic",
+      "autoOrder": "Tries Hugging Face, HF Mirror, then ModelScope.",
+      "huggingface": "Hugging Face",
+      "modelscope": "ModelScope",
+      "model": {
+        "custom": "Custom",
+        "imported": "Imported"
+      }
+    },
+    "status": {
+      "notDownloaded": "Not downloaded",
+      "waitingRuntime": "Waiting for engine install {{percent}}%",
+      "downloading": "Downloading",
+      "paused": "Paused at {{percent}}%",
+      "verifying": "Verifying",
+      "downloaded": "Downloaded · not loaded",
+      "startingPlain": "Loading…",
+      "starting": "Loading · {{seconds}} s",
+      "running": "Running · {{backend}} · {{context}} context",
+      "stopping": "Stopping",
+      "failed": "Failed",
+      "fileChanged": "File changed",
+      "missing": "File missing",
+      "conflict": "Registration conflict",
+      "withReason": "{{status}}: {{reason}}"
+    },
+    "registration": {
+      "registered": "Registered as a Provider model",
+      "registeredDefault": "Registered · target default model",
+      "registering": "Registering with the Provider…",
+      "unregistered": "Not registered",
+      "conflict": "The Provider list already has a declaration with this name (not created by this feature)",
+      "staleEndpoint": "The Provider endpoint is out of date.",
+      "unsupported": "The target KCoder cannot register local models; upgrade the target. Download and running still work.",
+      "readFailed": "The target Provider configuration could not be read.",
+      "outcomeUnknown": "Whether the Provider change was saved is unknown; the target configuration was read again.",
+      "refused_conflict": "A Provider declaration with this name was not created by this feature; nothing was changed.",
+      "refused_unsupported": "The target KCoder cannot register local models; upgrade the target.",
+      "refused_endpoint-unavailable": "The local endpoint is not ready yet; try again shortly."
+    },
+    "endpoint": {
+      "failed": "The local endpoint failed to start.",
+      "starting": "The local endpoint is starting…"
+    },
+    "engine": {
+      "summary": "{{backend}} (llama.cpp {{build}}) · {{state}}",
+      "none": "No inference engine is available",
+      "state": {
+        "installed": "Installed",
+        "notInstalled": "Not installed",
+        "needsReinstall": "Needs reinstall"
+      },
+      "actions": "Inference engine actions",
+      "install": "Install {{backend}} ({{size}})",
+      "installSelected": "Install {{backend}}",
+      "use": "Use {{backend}}",
+      "optionWithNote": "{{label}} ({{note}})",
+      "recommended": "Recommended",
+      "experimental": "Experimental",
+      "cancelInstall": "Cancel install",
+      "checkUpdate": "Check official stable release",
+      "installUpdate": "Install {{version}} ({{build}} · {{size}})",
+      "stableCurrent": "The selected build {{build}} matches official stable release {{version}}.",
+      "useVersion": "Use installed {{build}}",
+      "remove": "Remove inference engine",
+      "removeBlocked": "Remove inference engine (stop running models first)",
+      "progressLabel": "Inference engine install progress",
+      "phase": {
+        "downloading": "Downloading {{backend}}",
+        "verifying": "Verifying {{backend}}",
+        "extracting": "Extracting {{backend}}",
+        "probing": "Detecting {{backend}} devices"
+      },
+      "warning": {
+        "gpu-unused": "{{backend}} will not use this computer's GPU; models run on the CPU.",
+        "vendor-mismatch": "{{backend}} does not match this computer's GPU vendor.",
+        "no-devices": "{{backend}} did not detect a usable device.",
+        "rocm-runtime-missing": "{{backend}} needs a ROCm runtime, but none was detected on this computer.",
+        "rocm-kfd-missing": "{{backend}} needs /dev/kfd, which was not found (the amdgpu kernel driver does not expose ROCm).",
+        "rocm-no-permission": "This user cannot access /dev/kfd, so {{backend}} cannot use the GPU. Add the user to the render and video groups, then sign in again.",
+        "rocm-gfx-unsupported": "This GPU's architecture is not in {{backend}}'s supported list; Vulkan is recommended instead.",
+        "vulkan-loader-missing": "No Vulkan loader was detected, so {{backend}} may not be able to use the GPU. Install the graphics driver's Vulkan support (on Linux, libvulkan1 and the matching ICD)."
+      }
+    },
+    "backend": {
+      "rocmLabel": "ROCm {{version}}",
+      "hipDriverLabel": "HIP {{major}} (graphics driver)",
+      "rocm": {
+        "supported": "{{label}} · {{gfx}} · Supported",
+        "partial": "{{label}} · {{gfx}} · Some GPUs supported",
+        "runtime-missing": "No ROCm runtime detected",
+        "kfd-missing": "{{label}} · /dev/kfd not found (the amdgpu kernel driver does not expose ROCm)",
+        "no-permission": "{{label}} · This user cannot access /dev/kfd (join the render and video groups)",
+        "gfx-unsupported": "{{label}} · {{gfx}} is not in this build's supported list",
+        "gfx-unconfirmed": "{{label}} · GPU architecture (gfx) not confirmed"
+      },
+      "cuda": {
+        "detected": "Driver supports CUDA {{version}}",
+        "unconfirmed": "CUDA driver support is unconfirmed"
+      },
+      "vulkan": {
+        "devices": "Vulkan · {{devices}}",
+        "detected": "Vulkan · Loader detected",
+        "loader-missing": "Vulkan · Loader not detected ({{file}})",
+        "no-gpu-device": "Vulkan · Only software rendering devices found"
+      },
+      "readiness": {
+        "ready": "Ready",
+        "verified": "Devices detected",
+        "host-unknown": "Hardware not detected yet",
+        "no-devices": "No devices detected",
+        "cuda-no-nvidia-gpu": "No NVIDIA GPU detected",
+        "cuda-version-unconfirmed": "CUDA support is unconfirmed",
+        "cuda-driver-too-old": "NVIDIA driver version is too old",
+        "cuda-driver-compatible": "Driver version is compatible",
+        "rocm-no-amd-gpu": "No AMD GPU detected",
+        "rocm-runtime-missing": "No ROCm runtime detected",
+        "rocm-kfd-missing": "/dev/kfd not found",
+        "rocm-no-permission": "No access to /dev/kfd",
+        "rocm-gfx-unsupported": "GPU architecture not supported",
+        "rocm-gfx-unconfirmed": "GPU architecture not confirmed",
+        "rocm-gfx-partial": "Some GPUs supported",
+        "vulkan-loader-missing": "Vulkan loader not detected",
+        "vulkan-no-gpu-device": "Software rendering only"
+      },
+      "details": "Detection details",
+      "detail": {
+        "cudaDriver": "NVIDIA driver {{version}} (nvidia-smi)",
+        "rocmSource": "ROCm source: {{source}} ({{root}})",
+        "hipMajor": "HIP runtime major version: {{major}}",
+        "kfd": {
+          "ok": "/dev/kfd: accessible",
+          "missing": "/dev/kfd: not present",
+          "no-permission": "/dev/kfd: permission denied"
+        },
+        "gfx": "GPU architecture ({{source}}): {{gfx}}",
+        "support": {
+          "supported": "Supported",
+          "unsupported": "Not supported",
+          "unconfirmed": "Not confirmed"
+        },
+        "targets": "{{backend}} build supports: {{targets}}",
+        "vulkanLoader": "Vulkan loader: {{loader}}",
+        "vulkanIcds": "Vulkan ICDs: {{icds}}",
+        "vulkanDevices": "Vulkan devices: {{devices}}",
+        "hintOnly": "These are local detection hints; after an engine is installed, the devices it detects take precedence."
+      }
+    },
+    "runtimeRequirement": {
+      "system-vulkan": "Requires a system Vulkan driver",
+      "system-cuda": "Requires an NVIDIA driver supporting this CUDA version",
+      "system-rocm": "Requires ROCm installed on the system",
+      "amd-rocm-gpu": "Requires an AMD GPU supported by ROCm",
+      "other": "Requires additional system components"
+    },
+    "directory": {
+      "usage": "{{used}} used · {{free}} free",
+      "runtimeCache": "Engines {{size}}",
+      "locked": "Another KCoder instance is using this models folder.",
+      "unwritable": "The models folder is not writable; downloads and imports are unavailable.",
+      "pathTooLong": "The path is too long and some files may fail to write. Choose a shorter location.",
+      "outsideDefault": "The models folder is outside the current cache location and is not moved with storage migrations.",
+      "residue": "The previous location still holds {{size}}: {{path}}",
+      "deleteResidue": "Delete old files…"
+    },
+    "directoryDialog": {
+      "title": "Change models folder",
+      "move": "Move to a new location",
+      "moveHelp": "You can create a folder beside the current one. The app copies downloaded models before switching.",
+      "repoint": "Use an existing models folder",
+      "repointHelp": "Points to a folder that already contains these model files; nothing is copied.",
+      "choose": "Choose folder…",
+      "from": "From",
+      "to": "To",
+      "space": "Space",
+      "spaceValue": "{{need}} needed · {{free}} free",
+      "matchedMove": "{{n}} file(s) will be copied.",
+      "matchedRepoint": "{{n}} file(s) matched in the new location.",
+      "missing": "{{n}} file(s) are missing in the new location: {{names}}",
+      "conflicts": "{{n}} file(s) with the same name already exist: {{names}}",
+      "diskShort": "The new location does not have enough free space.",
+      "residueNote": "After the move, files in the old location are kept until you confirm their deletion.",
+      "applyMove": "Move",
+      "applyRepoint": "Use this folder"
+    },
+    "residueDialog": {
+      "title": "Delete model files in the old location?",
+      "description": "Model files downloaded by KCoder in {{path}} ({{size}}) will be deleted. This cannot be undone."
+    },
+    "advanced": {
+      "title": "Advanced settings",
+      "idleUnload": "Unload when idle",
+      "idleOff": "Never",
+      "idleMinutes": "{{n}} min",
+      "downloadSource": "Model download source"
+    },
+    "mirrors": {
+      "title": "Inference engine download mirrors",
+      "help": "These https base URLs are tried in order before GitHub. Every file is checked by sha256.",
+      "entry": "Mirror {{index}}",
+      "remove": "Remove mirror {{index}}",
+      "add": "Add mirror",
+      "invalid": "A mirror must be an https URL without credentials, query or fragment.",
+      "duplicate": "Mirror URLs must be unique."
+    },
+    "download": {
+      "title": "Download {{name}}",
+      "target": "Will download to {{path}} ({{free}} free, {{need}} needed)",
+      "firstPinned": "This location is kept after the first download; you can change it later under Models folder.",
+      "diskShort": "Not enough free space ({{free}} free, {{need}} needed).",
+      "runtimeNeeded": "The {{backend}} inference engine ({{size}}) will also be downloaded.",
+      "requirementsUnmet": "This computer does not meet the recommended requirements; the model may run slowly or not at all.",
+      "acknowledge": "I understand and want to download anyway"
+    },
+    "delete": {
+      "title": "Delete {{name}}",
+      "ownedFiles": "These files will be deleted from disk ({{total}} in total).",
+      "running": "The model is running and will be stopped first.",
+      "providerNote": "The model is also removed from the kcoder-local Provider.",
+      "defaultBlocked": "This model is the target default. Change the default model first.",
+      "replacementLabel": "New default model for kcoder-local",
+      "replacementPlaceholder": "Choose a model"
+    },
+    "list": {
+      "more": "{{n}} more"
+    },
+    "market": {
+      "title": "Model marketplace",
+      "searchLabel": "Search models",
+      "searchPlaceholder": "Model keyword or author/repository",
+      "search": "Search",
+      "results": "Models",
+      "sortedByDownloads": "Hugging Face · Sorted by downloads",
+      "mirror": "Mirror source",
+      "loading": "Loading models…",
+      "empty": "No matching public GGUF models on this page.",
+      "more": "Load more",
+      "files": "Model files",
+      "chooseRepo": "Select a model to see available quantizations.",
+      "resolving": "Loading model files…",
+      "license": "License {{license}}",
+      "downloadCount": "{{n}} downloads",
+      "installed": "This model is already in your local models list.",
+      "downloading": "Download in progress. View its progress in Local Models."
+    },
+    "custom": {
+      "title": "Add custom model",
+      "url": "Model URL",
+      "urlHelp": "Public huggingface.co or modelscope.cn repositories or .gguf file URLs are supported.",
+      "resolve": "Look up",
+      "repo": "{{repo}} @ {{revision}}",
+      "noFiles": "No usable GGUF model file was found at this address.",
+      "file": "Model file",
+      "shards": "{{n}} shards",
+      "mmproj": "Vision projector (optional)",
+      "noMmproj": "None",
+      "add": "Add and download…"
+    },
+    "import": {
+      "title": "Import local GGUF",
+      "file": "File",
+      "architecture": "Architecture",
+      "contextLength": "Training context",
+      "mmproj": "Vision projector",
+      "referenceNote": "Imported files are referenced in place and are not copied.",
+      "noChatTemplate": "The file has no chat template; conversations may not work correctly.",
+      "attachMmproj": "Attach mmproj…",
+      "confirm": "Import"
+    },
+    "form": {
+      "modelId": "Model ID",
+      "modelIdHelp": "Used in the Provider and model picker; letters, digits, dots, underscores and hyphens only.",
+      "contextTokens": "Context window (tokens)",
+      "useAutomaticContext": "Estimate context from hardware",
+      "contextAutomatic": "Estimate after download",
+      "contextSuggestion": "Estimated context for this hardware is {{context}}. Saved changes apply the next time the model starts.",
+      "useContextSuggestion": "Use suggested context",
+      "maxOutputTokens": "Maximum output (tokens)",
+      "limitsInvalid": "Context must be at least 1024; maximum output must be above 0 and below the context.",
+      "idInvalid": "The model ID is not valid.",
+      "idExists": "A model with this ID already exists.",
+      "fileRequired": "Choose a model file.",
+      "capabilities": "Model capabilities",
+      "toolsHelp": "Tool calling is off by default; local tool calling is unverified, so enable it deliberately.",
+      "toolsSuggested": "The chat template mentions tools, but tool calling is unverified; enable it deliberately.",
+      "visionNeedsMmproj": "Image input requires a vision projector file."
+    },
+    "launch": {
+      "default": "Use launch plan",
+      "auto": "Automatic",
+      "allLayers": "All layers",
+      "layerCount": "Set layer count",
+      "threads": "CPU threads (--threads)",
+      "gpuLayers": "GPU layers (-ngl)",
+      "nCpuMoe": "MoE layers on CPU (--n-cpu-moe)",
+      "fit": "Fit to available memory (--fit)",
+      "flashAttn": "Flash Attention (--flash-attn)",
+      "speculativeDecoding": "Speculative decoding",
+      "speculativeMode": {
+        "none": "Off",
+        "ngram-simple": "N-gram text lookup",
+        "draft-mtp": "Built-in MTP head"
+      },
+      "speculativeHint": "N-gram works best with repeated text. MTP requires a built-in head in the main GGUF and uses additional memory. Save and restart the model to apply the change.",
+      "on": "On",
+      "off": "Off",
+      "invalid": "Enter valid whole numbers for threads and layers."
+    },
+    "details": {
+      "launchEditor": "Launch settings",
+      "enableTools": "Enable tool calling",
+      "toolsVerified": "Tool calling has been verified.",
+      "toolsUnverified": "End-to-end tool calling validation is pending.",
+      "toolProfileHint": "The core or nano tool profile is recommended.",
+      "queueNote": "A local model handles one request at a time; others wait in a queue.",
+      "provider": "Provider",
+      "origin": "Origin",
+      "file": {
+        "model": "Model file",
+        "mmproj": "Vision projector"
+      },
+      "fileMissing": "missing",
+      "limits": "Context and capabilities",
+      "diagnostics": "Diagnostics",
+      "launchArgs": "Last launch arguments",
+      "runningSpeculativeMode": "The running process uses {{mode}} for speculative decoding",
+      "draftAcceptance": "Most recent draft acceptance was {{accepted}} / {{generated}} tokens",
+      "lastExit": "Last exit: code {{code}}, signal {{signal}}, {{at}}",
+      "logTail": "Log tail",
+      "none": "None"
+    },
+    "recovery": {
+      "retry": "Retry",
+      "redownload": "Download again",
+      "reinstall-runtime": "Reinstall engine",
+      "relocate": "Locate…",
+      "verify": "Verify again",
+      "choose-directory": "Change location…",
+      "free-space": "Open models folder",
+      "view-log": "View log"
+    },
+    "action": {
+      "download": "Download",
+      "pause": "Pause",
+      "resume": "Resume",
+      "cancel": "Cancel",
+      "close": "Close",
+      "back": "Back",
+      "start": "Start",
+      "stop": "Stop",
+      "retry": "Retry",
+      "delete": "Delete",
+      "removeRecord": "Remove entry",
+      "openFolder": "Open folder",
+      "openContainingFolder": "Show in folder",
+      "openRuntimeFolder": "Open engines folder",
+      "openLogs": "Open logs folder",
+      "changeLocation": "Change location…",
+      "relocate": "Locate…",
+      "verify": "Verify again",
+      "setDefault": "Set as default",
+      "addCustom": "Add custom model…",
+      "importLocal": "Import local GGUF…",
+      "register": "Register",
+      "reregister": "Register again",
+      "updateRegistration": "Update registration",
+      "details": "Details",
+      "hideDetails": "Hide details",
+      "refresh": "Refresh",
+      "refreshHardware": "Detect hardware again",
+      "save": "Save",
+      "saveRestart": "Save and restart",
+      "discard": "Discard changes"
+    },
+    "error": {
+      "unknown": "The operation failed. Try again.",
+      "LOCAL_MODEL_INVALID_REQUEST": "The request is not valid.",
+      "LOCAL_MODEL_LOCAL_TARGET_REQUIRED": "Local models can only be managed for this computer.",
+      "LOCAL_MODEL_UNSUPPORTED_PLATFORM": "Local models are not supported on this platform.",
+      "LOCAL_MODEL_BUSY": "Another operation is in progress; try again shortly.",
+      "LOCAL_MODEL_NOT_FOUND": "The model was not found.",
+      "LOCAL_MODEL_TOKEN_EXPIRED": "The confirmation expired; start again.",
+      "LOCAL_MODEL_REVISION_CONFLICT": "Settings changed elsewhere; refresh and try again.",
+      "LOCAL_MODEL_DISK_SPACE": "Not enough disk space.",
+      "LOCAL_MODEL_CHECKSUM_MISMATCH": "File verification failed; download again.",
+      "LOCAL_MODEL_SOURCE_UNAVAILABLE": "The download source is unavailable.",
+      "LOCAL_MODEL_SOURCE_CHANGED": "The file at the download source changed.",
+      "LOCAL_MODEL_SOURCE_UNAUTHORIZED": "Repositories that require authorization are not supported yet.",
+      "LOCAL_MODEL_MARKET_FILE_CONFLICT": "Another model uses this file path. Check your local models or choose a different file.",
+      "LOCAL_MODEL_URL_UNSUPPORTED": "Only huggingface.co or modelscope.cn addresses are supported.",
+      "LOCAL_MODEL_NOT_GGUF": "The file is not a valid GGUF model.",
+      "LOCAL_MODEL_PATH_TOO_LONG": "The path is too long.",
+      "LOCAL_MODEL_PATH_UNSAFE": "The path is unsafe and was rejected.",
+      "LOCAL_MODEL_FOLDER_NOT_FOUND": "The folder could not be found. Check that the path is available.",
+      "LOCAL_MODEL_FOLDER_OPEN_FAILED": "The folder could not be opened. Check your access permissions and try again.",
+      "LOCAL_MODEL_DIRECTORY_LOCKED": "Another KCoder instance is using the models folder.",
+      "LOCAL_MODEL_DIRECTORY_UNWRITABLE": "The models folder is not writable.",
+      "LOCAL_MODEL_DIRECTORY_OVERLAP": "The new folder overlaps the current models folder. Create a folder beside the current one or choose another drive.",
+      "LOCAL_MODEL_RUNTIME_MISSING": "The inference engine is not installed.",
+      "LOCAL_MODEL_RUNTIME_CORRUPT": "The inference engine files are damaged; reinstall it.",
+      "LOCAL_MODEL_RUNTIME_IN_USE": "The inference engine is in use; stop the model first.",
+      "LOCAL_MODEL_RUNTIME_INSTALL_FAILED": "The inference engine could not be installed.",
+      "LOCAL_MODEL_RUNTIME_UPDATE_UNAVAILABLE": "Could not confirm an official stable update for this backend. Check for updates again.",
+      "LOCAL_MODEL_RUNTIME_BACKEND_MISMATCH": "The inference engine does not match this hardware.",
+      "LOCAL_MODEL_RUNTIME_NO_DEVICES": "The inference engine found no usable device.",
+      "LOCAL_MODEL_FILE_CHANGED": "The model file changed.",
+      "LOCAL_MODEL_FILE_MISSING": "The model file is missing.",
+      "LOCAL_MODEL_GPU_OOM": "Not enough GPU memory.",
+      "LOCAL_MODEL_RAM_OOM": "Not enough memory.",
+      "LOCAL_MODEL_MISSING_LIBRARY": "A required system library is missing.",
+      "LOCAL_MODEL_DRIVER_TOO_OLD": "The graphics driver is too old.",
+      "LOCAL_MODEL_UNSUPPORTED_ARCHITECTURE": "The inference engine does not support this model architecture.",
+      "LOCAL_MODEL_MTP_UNAVAILABLE": "Could not load a built-in MTP head for this model. Choose a main GGUF with MTP weights or switch speculative decoding modes.",
+      "LOCAL_MODEL_SPECULATIVE_UNAVAILABLE": "The inference engine could not confirm that speculative decoding was active. Check diagnostics or turn speculative decoding off and retry.",
+      "LOCAL_MODEL_LOAD_TIMEOUT": "Loading the model timed out.",
+      "LOCAL_MODEL_CRASHED": "The model process exited unexpectedly.",
+      "LOCAL_MODEL_CRASH_LOOP": "The model crashed repeatedly; automatic restarts stopped.",
+      "LOCAL_MODEL_CONTEXT_MISMATCH": "The actual context differs from the declared value.",
+      "LOCAL_MODEL_START_FAILED": "The model could not start.",
+      "LOCAL_MODEL_ENDPOINT_UNAVAILABLE": "The local endpoint is unavailable.",
+      "LOCAL_MODEL_REGISTRATION_CONFLICT": "A Provider declaration with this name was not created by this feature.",
+      "LOCAL_MODEL_STOP_UNCONFIRMED": "The model process could not be confirmed as stopped; check the log and try again.",
+      "LOCAL_MODEL_MEDIA_URL_REJECTED": "Local models accept only embedded image data; an external media URL was rejected.",
+      "LOCAL_MODEL_SUPERVISOR_UNAVAILABLE": "The local model manager is unavailable; restart KCoder Studio."
+    },
+    "plan": {
+      "badge": {
+        "recommended": "Recommended",
+        "runnable": "Runs",
+        "slow": "Slow",
+        "insufficient": "Memory budget too small"
+      },
+      "placement": {
+        "full-gpu": "All in VRAM",
+        "full-unified": "All in unified memory",
+        "moe-offload": "MoE experts in RAM",
+        "layer-offload": "Some layers in RAM",
+        "cpu": "CPU only",
+        "none": "Does not fit"
+      },
+      "speed": {
+        "fast": "fast",
+        "good": "good speed",
+        "slow": "slow",
+        "very-slow": "very slow"
+      },
+      "line": "{{placement}} · about {{context}} context · {{speed}}",
+      "lineNone": "Not enough {{memory}}; about {{shortfall}} short",
+      "lineNoneUnknown": "Not enough {{memory}}",
+      "budget": {
+        "discrete": "VRAM",
+        "unified": "unified memory",
+        "cpu": "system memory"
+      },
+      "memory": {
+        "discrete": "{{vram}} VRAM",
+        "unified": "{{memory}} unified memory",
+        "cpu": "{{ram}} RAM"
+      },
+      "summary": {
+        "recommended": "Recommended for {{memory}}: {{name}} ({{plan}}, about {{context}} context)",
+        "vramUnconfirmed": "GPU memory is unconfirmed. No model recommendation is available yet.",
+        "cpuOnly": "{{memory}} · CPU inference. Runnable models are available for manual selection.",
+        "none": "With {{memory}}, no catalog model fits (the smallest, {{name}}, is about {{shortfall}} short). You can import a smaller GGUF model.",
+        "noFullFit": "{{memory}} · No recommended model fits entirely.",
+        "estimate": "Estimated from your hardware; actual memory use and speed may differ."
+      },
+      "details": {
+        "title": "Run plan (estimate)",
+        "placement": "Plan",
+        "speed": "Speed",
+        "context": "Context",
+        "gpu": "Estimated VRAM use",
+        "unified": "Estimated unified memory use",
+        "ram": "Estimated RAM use",
+        "shortfall": "Capacity shortfall",
+        "gpuLayers": "GPU layers (-ngl)",
+        "nCpuMoe": "Layers with experts in RAM (--n-cpu-moe)",
+        "confidence": "Confidence",
+        "layout": "Model layout",
+        "layoutMeasured": "Read from the GGUF header",
+        "layoutEstimated": "Estimated from file size",
+        "autoLayers": "Automatic (--fit)",
+        "allLayers": "All"
+      },
+      "confidence": {
+        "known": "Higher",
+        "estimated": "Estimate",
+        "unknown": "Low (VRAM unknown)"
+      }
+    }
+  }
+}

@@ -1,0 +1,1979 @@
+{
+  "KnowledgeHubCapabilitiesReadParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "connectionId": {
+        "type": "string"
+      },
+      "kbId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "connectionId"
+    ],
+    "title": "KnowledgeHubCapabilitiesReadParams",
+    "type": "object"
+  },
+  "KnowledgeHubCapabilitiesResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+      "KnowledgeHubCapabilities": {
+        "description": "Capability description: adapter ∩ server ∩ account ∩ negotiated protocol. A hint only; the server's 403 remains authoritative.",
+        "properties": {
+          "classificationLevels": {
+            "items": {
+              "$ref": "#/definitions/KnowledgeHubClassificationLevel"
+            },
+            "type": "array"
+          },
+          "kbAccess": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubKbAccess"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limits": {
+            "$ref": "#/definitions/KnowledgeHubServerLimits"
+          },
+          "operations": {
+            "additionalProperties": {
+              "$ref": "#/definitions/KnowledgeHubCapability"
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "classificationLevels",
+          "limits",
+          "operations"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubCapability": {
+        "properties": {
+          "reason": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubCapabilityReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "supported": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "supported"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubCapabilityReason": {
+        "description": "Why an operation is unavailable. Clients translate this into one sentence.",
+        "enum": [
+          "adapterUnsupported",
+          "serverFeatureDisabled",
+          "roleRequired",
+          "sessionExpired"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubClassificationLevel": {
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "level": {
+            "format": "uint8",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "level"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubKbAccess": {
+        "description": "Caller's effective access to one knowledge base, as reported by the server.",
+        "properties": {
+          "canEdit": {
+            "type": "boolean"
+          },
+          "canManage": {
+            "type": "boolean"
+          },
+          "canRead": {
+            "type": "boolean"
+          },
+          "canUpload": {
+            "type": "boolean"
+          },
+          "role": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "canEdit",
+          "canManage",
+          "canRead",
+          "canUpload",
+          "role"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubServerLimits": {
+        "properties": {
+          "maxBatchIds": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxPageSize": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxSearchTopK": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxUploadBytes": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "supportedFileTypes": {
+            "description": "Lowercase file extensions (without dots) the server accepts for file uploads, sorted. Absent when the server does not publish them: the type is then unknown and only the server's answer decides.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "maxBatchIds",
+          "maxPageSize",
+          "maxSearchTopK",
+          "maxUploadBytes"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "capabilities": {
+        "$ref": "#/definitions/KnowledgeHubCapabilities"
+      },
+      "connectionId": {
+        "type": "string"
+      },
+      "connectionRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "workspaceId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "capabilities",
+      "connectionId",
+      "connectionRevision"
+    ],
+    "title": "KnowledgeHubCapabilitiesResult",
+    "type": "object"
+  },
+  "KnowledgeHubConnectionChangedNotification": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+      "KnowledgeHubAdapterKind": {
+        "description": "Adapter that maps the KCoder knowledge-server contract to a concrete server.",
+        "enum": [
+          "kunlun-kb"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubConnection": {
+        "description": "Non-secret connection summary. Token references never leave the target.",
+        "properties": {
+          "activeWorkspaceId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "adapter": {
+            "$ref": "#/definitions/KnowledgeHubAdapterKind"
+          },
+          "baseUrl": {
+            "description": "Normalized origin (scheme, host and port) plus an optional base path.",
+            "type": "string"
+          },
+          "connectionId": {
+            "type": "string"
+          },
+          "createdAtMs": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "insecureTransport": {
+            "description": "Plain HTTP to a private-network address; clients show a one-line warning.",
+            "type": "boolean"
+          },
+          "lastSuccessAtMs": {
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "principal": {
+            "$ref": "#/definitions/KnowledgeHubPrincipal"
+          },
+          "revision": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "serverIdentity": {
+            "$ref": "#/definitions/KnowledgeHubServerIdentity"
+          },
+          "state": {
+            "$ref": "#/definitions/KnowledgeHubConnectionState"
+          },
+          "tokenStorage": {
+            "$ref": "#/definitions/KnowledgeHubTokenStorage"
+          },
+          "workspaces": {
+            "items": {
+              "$ref": "#/definitions/KnowledgeHubWorkspace"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "adapter",
+          "baseUrl",
+          "connectionId",
+          "createdAtMs",
+          "displayName",
+          "insecureTransport",
+          "principal",
+          "revision",
+          "serverIdentity",
+          "state",
+          "tokenStorage",
+          "workspaces"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubConnectionChange": {
+        "enum": [
+          "created",
+          "updated",
+          "removed"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubConnectionState": {
+        "description": "Local view of a connection's session. Server facts are confirmed only by requests.",
+        "oneOf": [
+          {
+            "description": "Tokens are stored and were last accepted (or not yet rejected).",
+            "enum": [
+              "active"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Refresh failed or tokens were lost; only a new login can continue.",
+            "enum": [
+              "reloginRequired"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The user signed out; tokens were deleted and the record is kept for re-login.",
+            "enum": [
+              "signedOut"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The server no longer satisfies the adapter's minimum contract.",
+            "enum": [
+              "incompatible"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "KnowledgeHubPrincipal": {
+        "description": "The server account a connection is pinned to.",
+        "properties": {
+          "clearance": {
+            "format": "uint8",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "login": {
+            "description": "Account name as reported by the server (not necessarily what was typed).",
+            "type": "string"
+          },
+          "mustChangePassword": {
+            "default": false,
+            "type": "boolean"
+          },
+          "role": {
+            "description": "Server-level role, e.g. `admin` or `user`.",
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "displayName",
+          "login",
+          "role",
+          "userId"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubServerIdentity": {
+        "description": "Silently recorded server identity.",
+        "properties": {
+          "apiVersion": {
+            "type": "string"
+          },
+          "product": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "apiVersion",
+          "product",
+          "version"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubTokenStorage": {
+        "description": "Where a connection's token pair is stored on the target.",
+        "oneOf": [
+          {
+            "description": "Operating-system credential store.",
+            "enum": [
+              "keyring"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Private target file (not encrypted).",
+            "enum": [
+              "file"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "KnowledgeHubWorkspace": {
+        "description": "A workspace (tenant) the principal belongs to.",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "implicit": {
+            "default": false,
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "description": "Workspace role, e.g. `owner`, `editor` or `viewer`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "role"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "change": {
+        "$ref": "#/definitions/KnowledgeHubConnectionChange"
+      },
+      "connection": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/KnowledgeHubConnection"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Present unless the connection was removed."
+      },
+      "connectionId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "change",
+      "connectionId"
+    ],
+    "title": "KnowledgeHubConnectionChangedNotification",
+    "type": "object"
+  },
+  "KnowledgeHubConnectionListParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "title": "KnowledgeHubConnectionListParams",
+    "type": "object"
+  },
+  "KnowledgeHubConnectionListResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+      "KnowledgeHubAdapterKind": {
+        "description": "Adapter that maps the KCoder knowledge-server contract to a concrete server.",
+        "enum": [
+          "kunlun-kb"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubConnection": {
+        "description": "Non-secret connection summary. Token references never leave the target.",
+        "properties": {
+          "activeWorkspaceId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "adapter": {
+            "$ref": "#/definitions/KnowledgeHubAdapterKind"
+          },
+          "baseUrl": {
+            "description": "Normalized origin (scheme, host and port) plus an optional base path.",
+            "type": "string"
+          },
+          "connectionId": {
+            "type": "string"
+          },
+          "createdAtMs": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "insecureTransport": {
+            "description": "Plain HTTP to a private-network address; clients show a one-line warning.",
+            "type": "boolean"
+          },
+          "lastSuccessAtMs": {
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "principal": {
+            "$ref": "#/definitions/KnowledgeHubPrincipal"
+          },
+          "revision": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "serverIdentity": {
+            "$ref": "#/definitions/KnowledgeHubServerIdentity"
+          },
+          "state": {
+            "$ref": "#/definitions/KnowledgeHubConnectionState"
+          },
+          "tokenStorage": {
+            "$ref": "#/definitions/KnowledgeHubTokenStorage"
+          },
+          "workspaces": {
+            "items": {
+              "$ref": "#/definitions/KnowledgeHubWorkspace"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "adapter",
+          "baseUrl",
+          "connectionId",
+          "createdAtMs",
+          "displayName",
+          "insecureTransport",
+          "principal",
+          "revision",
+          "serverIdentity",
+          "state",
+          "tokenStorage",
+          "workspaces"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubConnectionState": {
+        "description": "Local view of a connection's session. Server facts are confirmed only by requests.",
+        "oneOf": [
+          {
+            "description": "Tokens are stored and were last accepted (or not yet rejected).",
+            "enum": [
+              "active"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Refresh failed or tokens were lost; only a new login can continue.",
+            "enum": [
+              "reloginRequired"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The user signed out; tokens were deleted and the record is kept for re-login.",
+            "enum": [
+              "signedOut"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The server no longer satisfies the adapter's minimum contract.",
+            "enum": [
+              "incompatible"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "KnowledgeHubPrincipal": {
+        "description": "The server account a connection is pinned to.",
+        "properties": {
+          "clearance": {
+            "format": "uint8",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "login": {
+            "description": "Account name as reported by the server (not necessarily what was typed).",
+            "type": "string"
+          },
+          "mustChangePassword": {
+            "default": false,
+            "type": "boolean"
+          },
+          "role": {
+            "description": "Server-level role, e.g. `admin` or `user`.",
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "displayName",
+          "login",
+          "role",
+          "userId"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubServerIdentity": {
+        "description": "Silently recorded server identity.",
+        "properties": {
+          "apiVersion": {
+            "type": "string"
+          },
+          "product": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "apiVersion",
+          "product",
+          "version"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubTokenStorage": {
+        "description": "Where a connection's token pair is stored on the target.",
+        "oneOf": [
+          {
+            "description": "Operating-system credential store.",
+            "enum": [
+              "keyring"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Private target file (not encrypted).",
+            "enum": [
+              "file"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "KnowledgeHubWorkspace": {
+        "description": "A workspace (tenant) the principal belongs to.",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "implicit": {
+            "default": false,
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "description": "Workspace role, e.g. `owner`, `editor` or `viewer`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "role"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "connections": {
+        "items": {
+          "$ref": "#/definitions/KnowledgeHubConnection"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "connections"
+    ],
+    "title": "KnowledgeHubConnectionListResult",
+    "type": "object"
+  },
+  "KnowledgeHubConnectionRefreshParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "connectionId": {
+        "type": "string"
+      },
+      "expectedRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "connectionId"
+    ],
+    "title": "KnowledgeHubConnectionRefreshParams",
+    "type": "object"
+  },
+  "KnowledgeHubConnectionRefreshResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+      "KnowledgeHubAdapterKind": {
+        "description": "Adapter that maps the KCoder knowledge-server contract to a concrete server.",
+        "enum": [
+          "kunlun-kb"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubConnection": {
+        "description": "Non-secret connection summary. Token references never leave the target.",
+        "properties": {
+          "activeWorkspaceId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "adapter": {
+            "$ref": "#/definitions/KnowledgeHubAdapterKind"
+          },
+          "baseUrl": {
+            "description": "Normalized origin (scheme, host and port) plus an optional base path.",
+            "type": "string"
+          },
+          "connectionId": {
+            "type": "string"
+          },
+          "createdAtMs": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "insecureTransport": {
+            "description": "Plain HTTP to a private-network address; clients show a one-line warning.",
+            "type": "boolean"
+          },
+          "lastSuccessAtMs": {
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "principal": {
+            "$ref": "#/definitions/KnowledgeHubPrincipal"
+          },
+          "revision": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "serverIdentity": {
+            "$ref": "#/definitions/KnowledgeHubServerIdentity"
+          },
+          "state": {
+            "$ref": "#/definitions/KnowledgeHubConnectionState"
+          },
+          "tokenStorage": {
+            "$ref": "#/definitions/KnowledgeHubTokenStorage"
+          },
+          "workspaces": {
+            "items": {
+              "$ref": "#/definitions/KnowledgeHubWorkspace"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "adapter",
+          "baseUrl",
+          "connectionId",
+          "createdAtMs",
+          "displayName",
+          "insecureTransport",
+          "principal",
+          "revision",
+          "serverIdentity",
+          "state",
+          "tokenStorage",
+          "workspaces"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubConnectionState": {
+        "description": "Local view of a connection's session. Server facts are confirmed only by requests.",
+        "oneOf": [
+          {
+            "description": "Tokens are stored and were last accepted (or not yet rejected).",
+            "enum": [
+              "active"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Refresh failed or tokens were lost; only a new login can continue.",
+            "enum": [
+              "reloginRequired"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The user signed out; tokens were deleted and the record is kept for re-login.",
+            "enum": [
+              "signedOut"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The server no longer satisfies the adapter's minimum contract.",
+            "enum": [
+              "incompatible"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "KnowledgeHubPrincipal": {
+        "description": "The server account a connection is pinned to.",
+        "properties": {
+          "clearance": {
+            "format": "uint8",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "login": {
+            "description": "Account name as reported by the server (not necessarily what was typed).",
+            "type": "string"
+          },
+          "mustChangePassword": {
+            "default": false,
+            "type": "boolean"
+          },
+          "role": {
+            "description": "Server-level role, e.g. `admin` or `user`.",
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "displayName",
+          "login",
+          "role",
+          "userId"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubServerIdentity": {
+        "description": "Silently recorded server identity.",
+        "properties": {
+          "apiVersion": {
+            "type": "string"
+          },
+          "product": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "apiVersion",
+          "product",
+          "version"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubTokenStorage": {
+        "description": "Where a connection's token pair is stored on the target.",
+        "oneOf": [
+          {
+            "description": "Operating-system credential store.",
+            "enum": [
+              "keyring"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Private target file (not encrypted).",
+            "enum": [
+              "file"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "KnowledgeHubWorkspace": {
+        "description": "A workspace (tenant) the principal belongs to.",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "implicit": {
+            "default": false,
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "description": "Workspace role, e.g. `owner`, `editor` or `viewer`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "role"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "changed": {
+        "type": "boolean"
+      },
+      "connection": {
+        "$ref": "#/definitions/KnowledgeHubConnection"
+      }
+    },
+    "required": [
+      "changed",
+      "connection"
+    ],
+    "title": "KnowledgeHubConnectionRefreshResult",
+    "type": "object"
+  },
+  "KnowledgeHubConnectionRemoveParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "connectionId": {
+        "type": "string"
+      },
+      "expectedRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "connectionId",
+      "expectedRevision"
+    ],
+    "title": "KnowledgeHubConnectionRemoveParams",
+    "type": "object"
+  },
+  "KnowledgeHubConnectionRemoveResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "connectionId": {
+        "type": "string"
+      },
+      "serverConfirmed": {
+        "description": "Whether a server session existed and the server confirmed revoking it.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "connectionId",
+      "serverConfirmed"
+    ],
+    "title": "KnowledgeHubConnectionRemoveResult",
+    "type": "object"
+  },
+  "KnowledgeHubConnectionRenameParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "connectionId": {
+        "type": "string"
+      },
+      "displayName": {
+        "type": "string"
+      },
+      "expectedRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "connectionId",
+      "displayName",
+      "expectedRevision"
+    ],
+    "title": "KnowledgeHubConnectionRenameParams",
+    "type": "object"
+  },
+  "KnowledgeHubConnectionResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+      "KnowledgeHubAdapterKind": {
+        "description": "Adapter that maps the KCoder knowledge-server contract to a concrete server.",
+        "enum": [
+          "kunlun-kb"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubConnection": {
+        "description": "Non-secret connection summary. Token references never leave the target.",
+        "properties": {
+          "activeWorkspaceId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "adapter": {
+            "$ref": "#/definitions/KnowledgeHubAdapterKind"
+          },
+          "baseUrl": {
+            "description": "Normalized origin (scheme, host and port) plus an optional base path.",
+            "type": "string"
+          },
+          "connectionId": {
+            "type": "string"
+          },
+          "createdAtMs": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "insecureTransport": {
+            "description": "Plain HTTP to a private-network address; clients show a one-line warning.",
+            "type": "boolean"
+          },
+          "lastSuccessAtMs": {
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "principal": {
+            "$ref": "#/definitions/KnowledgeHubPrincipal"
+          },
+          "revision": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "serverIdentity": {
+            "$ref": "#/definitions/KnowledgeHubServerIdentity"
+          },
+          "state": {
+            "$ref": "#/definitions/KnowledgeHubConnectionState"
+          },
+          "tokenStorage": {
+            "$ref": "#/definitions/KnowledgeHubTokenStorage"
+          },
+          "workspaces": {
+            "items": {
+              "$ref": "#/definitions/KnowledgeHubWorkspace"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "adapter",
+          "baseUrl",
+          "connectionId",
+          "createdAtMs",
+          "displayName",
+          "insecureTransport",
+          "principal",
+          "revision",
+          "serverIdentity",
+          "state",
+          "tokenStorage",
+          "workspaces"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubConnectionState": {
+        "description": "Local view of a connection's session. Server facts are confirmed only by requests.",
+        "oneOf": [
+          {
+            "description": "Tokens are stored and were last accepted (or not yet rejected).",
+            "enum": [
+              "active"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Refresh failed or tokens were lost; only a new login can continue.",
+            "enum": [
+              "reloginRequired"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The user signed out; tokens were deleted and the record is kept for re-login.",
+            "enum": [
+              "signedOut"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The server no longer satisfies the adapter's minimum contract.",
+            "enum": [
+              "incompatible"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "KnowledgeHubPrincipal": {
+        "description": "The server account a connection is pinned to.",
+        "properties": {
+          "clearance": {
+            "format": "uint8",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "login": {
+            "description": "Account name as reported by the server (not necessarily what was typed).",
+            "type": "string"
+          },
+          "mustChangePassword": {
+            "default": false,
+            "type": "boolean"
+          },
+          "role": {
+            "description": "Server-level role, e.g. `admin` or `user`.",
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "displayName",
+          "login",
+          "role",
+          "userId"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubServerIdentity": {
+        "description": "Silently recorded server identity.",
+        "properties": {
+          "apiVersion": {
+            "type": "string"
+          },
+          "product": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "apiVersion",
+          "product",
+          "version"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubTokenStorage": {
+        "description": "Where a connection's token pair is stored on the target.",
+        "oneOf": [
+          {
+            "description": "Operating-system credential store.",
+            "enum": [
+              "keyring"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Private target file (not encrypted).",
+            "enum": [
+              "file"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "KnowledgeHubWorkspace": {
+        "description": "A workspace (tenant) the principal belongs to.",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "implicit": {
+            "default": false,
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "description": "Workspace role, e.g. `owner`, `editor` or `viewer`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "role"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "connection": {
+        "$ref": "#/definitions/KnowledgeHubConnection"
+      }
+    },
+    "required": [
+      "connection"
+    ],
+    "title": "KnowledgeHubConnectionResult",
+    "type": "object"
+  },
+  "KnowledgeHubErrorData": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+      "KnowledgeHubError": {
+        "description": "Redacted failure detail. Messages never contain credentials or token material.",
+        "properties": {
+          "code": {
+            "$ref": "#/definitions/KnowledgeHubErrorCode"
+          },
+          "endpoint": {
+            "description": "Endpoint family that returned an unexpected shape.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "operationId": {
+            "description": "Write operation this failure belongs to; with reason `unknownOutcome` the operation may have been applied and must be reconciled, never resent blindly.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "description": "Finer machine-readable cause, e.g. `accountLocked`, `httpsRequired`, `revisionMismatch`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retryAfterSecs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "supportedFileTypes": {
+            "description": "File extensions the server accepts, from an unsupported-media-type answer.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "upstreamCode": {
+            "description": "Server error code from its uniform envelope, when one was returned.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "retryable"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubErrorCode": {
+        "description": "Unified failure classes for every knowledge-server operation.",
+        "enum": [
+          "unreachable",
+          "tlsUntrusted",
+          "invalidCredentials",
+          "sessionExpired",
+          "forbidden",
+          "notFound",
+          "conflict",
+          "payloadTooLarge",
+          "rateLimited",
+          "serverError",
+          "incompatibleResponse",
+          "unsupported",
+          "invalidRequest"
+        ],
+        "type": "string"
+      }
+    },
+    "description": "JSON-RPC `error.data` for Knowledge Hub failures: `{\"knowledgeHubError\": KnowledgeHubError}`.",
+    "properties": {
+      "knowledgeHubError": {
+        "$ref": "#/definitions/KnowledgeHubError"
+      }
+    },
+    "required": [
+      "knowledgeHubError"
+    ],
+    "title": "KnowledgeHubErrorData",
+    "type": "object"
+  },
+  "KnowledgeHubLoginParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "Sign in with the server's own account. `password` is sensitive: it is used for one login request on the target and never stored, logged or echoed.",
+    "properties": {
+      "baseUrl": {
+        "type": "string"
+      },
+      "connectionId": {
+        "description": "Re-login into an existing connection; the account must stay the same.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "displayName": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "password": {
+        "type": "string"
+      },
+      "username": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "baseUrl",
+      "password",
+      "username"
+    ],
+    "title": "KnowledgeHubLoginParams",
+    "type": "object"
+  },
+  "KnowledgeHubLoginResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+      "KnowledgeHubAdapterKind": {
+        "description": "Adapter that maps the KCoder knowledge-server contract to a concrete server.",
+        "enum": [
+          "kunlun-kb"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubConnection": {
+        "description": "Non-secret connection summary. Token references never leave the target.",
+        "properties": {
+          "activeWorkspaceId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "adapter": {
+            "$ref": "#/definitions/KnowledgeHubAdapterKind"
+          },
+          "baseUrl": {
+            "description": "Normalized origin (scheme, host and port) plus an optional base path.",
+            "type": "string"
+          },
+          "connectionId": {
+            "type": "string"
+          },
+          "createdAtMs": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "insecureTransport": {
+            "description": "Plain HTTP to a private-network address; clients show a one-line warning.",
+            "type": "boolean"
+          },
+          "lastSuccessAtMs": {
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "principal": {
+            "$ref": "#/definitions/KnowledgeHubPrincipal"
+          },
+          "revision": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "serverIdentity": {
+            "$ref": "#/definitions/KnowledgeHubServerIdentity"
+          },
+          "state": {
+            "$ref": "#/definitions/KnowledgeHubConnectionState"
+          },
+          "tokenStorage": {
+            "$ref": "#/definitions/KnowledgeHubTokenStorage"
+          },
+          "workspaces": {
+            "items": {
+              "$ref": "#/definitions/KnowledgeHubWorkspace"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "adapter",
+          "baseUrl",
+          "connectionId",
+          "createdAtMs",
+          "displayName",
+          "insecureTransport",
+          "principal",
+          "revision",
+          "serverIdentity",
+          "state",
+          "tokenStorage",
+          "workspaces"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubConnectionState": {
+        "description": "Local view of a connection's session. Server facts are confirmed only by requests.",
+        "oneOf": [
+          {
+            "description": "Tokens are stored and were last accepted (or not yet rejected).",
+            "enum": [
+              "active"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Refresh failed or tokens were lost; only a new login can continue.",
+            "enum": [
+              "reloginRequired"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The user signed out; tokens were deleted and the record is kept for re-login.",
+            "enum": [
+              "signedOut"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The server no longer satisfies the adapter's minimum contract.",
+            "enum": [
+              "incompatible"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "KnowledgeHubPrincipal": {
+        "description": "The server account a connection is pinned to.",
+        "properties": {
+          "clearance": {
+            "format": "uint8",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "login": {
+            "description": "Account name as reported by the server (not necessarily what was typed).",
+            "type": "string"
+          },
+          "mustChangePassword": {
+            "default": false,
+            "type": "boolean"
+          },
+          "role": {
+            "description": "Server-level role, e.g. `admin` or `user`.",
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "displayName",
+          "login",
+          "role",
+          "userId"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubServerIdentity": {
+        "description": "Silently recorded server identity.",
+        "properties": {
+          "apiVersion": {
+            "type": "string"
+          },
+          "product": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "apiVersion",
+          "product",
+          "version"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubTokenStorage": {
+        "description": "Where a connection's token pair is stored on the target.",
+        "oneOf": [
+          {
+            "description": "Operating-system credential store.",
+            "enum": [
+              "keyring"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Private target file (not encrypted).",
+            "enum": [
+              "file"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "KnowledgeHubWorkspace": {
+        "description": "A workspace (tenant) the principal belongs to.",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "implicit": {
+            "default": false,
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "description": "Workspace role, e.g. `owner`, `editor` or `viewer`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "role"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "connection": {
+        "$ref": "#/definitions/KnowledgeHubConnection"
+      },
+      "created": {
+        "description": "`true` when this login created a new connection record.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "connection",
+      "created"
+    ],
+    "title": "KnowledgeHubLoginResult",
+    "type": "object"
+  },
+  "KnowledgeHubLogoutParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "connectionId": {
+        "type": "string"
+      },
+      "expectedRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "connectionId"
+    ],
+    "title": "KnowledgeHubLogoutParams",
+    "type": "object"
+  },
+  "KnowledgeHubLogoutResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+      "KnowledgeHubAdapterKind": {
+        "description": "Adapter that maps the KCoder knowledge-server contract to a concrete server.",
+        "enum": [
+          "kunlun-kb"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubConnection": {
+        "description": "Non-secret connection summary. Token references never leave the target.",
+        "properties": {
+          "activeWorkspaceId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "adapter": {
+            "$ref": "#/definitions/KnowledgeHubAdapterKind"
+          },
+          "baseUrl": {
+            "description": "Normalized origin (scheme, host and port) plus an optional base path.",
+            "type": "string"
+          },
+          "connectionId": {
+            "type": "string"
+          },
+          "createdAtMs": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "insecureTransport": {
+            "description": "Plain HTTP to a private-network address; clients show a one-line warning.",
+            "type": "boolean"
+          },
+          "lastSuccessAtMs": {
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "principal": {
+            "$ref": "#/definitions/KnowledgeHubPrincipal"
+          },
+          "revision": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "serverIdentity": {
+            "$ref": "#/definitions/KnowledgeHubServerIdentity"
+          },
+          "state": {
+            "$ref": "#/definitions/KnowledgeHubConnectionState"
+          },
+          "tokenStorage": {
+            "$ref": "#/definitions/KnowledgeHubTokenStorage"
+          },
+          "workspaces": {
+            "items": {
+              "$ref": "#/definitions/KnowledgeHubWorkspace"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "adapter",
+          "baseUrl",
+          "connectionId",
+          "createdAtMs",
+          "displayName",
+          "insecureTransport",
+          "principal",
+          "revision",
+          "serverIdentity",
+          "state",
+          "tokenStorage",
+          "workspaces"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubConnectionState": {
+        "description": "Local view of a connection's session. Server facts are confirmed only by requests.",
+        "oneOf": [
+          {
+            "description": "Tokens are stored and were last accepted (or not yet rejected).",
+            "enum": [
+              "active"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Refresh failed or tokens were lost; only a new login can continue.",
+            "enum": [
+              "reloginRequired"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The user signed out; tokens were deleted and the record is kept for re-login.",
+            "enum": [
+              "signedOut"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The server no longer satisfies the adapter's minimum contract.",
+            "enum": [
+              "incompatible"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "KnowledgeHubPrincipal": {
+        "description": "The server account a connection is pinned to.",
+        "properties": {
+          "clearance": {
+            "format": "uint8",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "login": {
+            "description": "Account name as reported by the server (not necessarily what was typed).",
+            "type": "string"
+          },
+          "mustChangePassword": {
+            "default": false,
+            "type": "boolean"
+          },
+          "role": {
+            "description": "Server-level role, e.g. `admin` or `user`.",
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "displayName",
+          "login",
+          "role",
+          "userId"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubServerIdentity": {
+        "description": "Silently recorded server identity.",
+        "properties": {
+          "apiVersion": {
+            "type": "string"
+          },
+          "product": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "apiVersion",
+          "product",
+          "version"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubTokenStorage": {
+        "description": "Where a connection's token pair is stored on the target.",
+        "oneOf": [
+          {
+            "description": "Operating-system credential store.",
+            "enum": [
+              "keyring"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Private target file (not encrypted).",
+            "enum": [
+              "file"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "KnowledgeHubWorkspace": {
+        "description": "A workspace (tenant) the principal belongs to.",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "implicit": {
+            "default": false,
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "description": "Workspace role, e.g. `owner`, `editor` or `viewer`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "role"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "connection": {
+        "$ref": "#/definitions/KnowledgeHubConnection"
+      },
+      "serverConfirmed": {
+        "description": "Whether the server confirmed revoking the session. Local tokens are deleted either way.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "connection",
+      "serverConfirmed"
+    ],
+    "title": "KnowledgeHubLogoutResult",
+    "type": "object"
+  },
+  "KnowledgeHubWorkspaceSelectParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "connectionId": {
+        "type": "string"
+      },
+      "expectedRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "workspaceId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "connectionId",
+      "workspaceId"
+    ],
+    "title": "KnowledgeHubWorkspaceSelectParams",
+    "type": "object"
+  }
+}

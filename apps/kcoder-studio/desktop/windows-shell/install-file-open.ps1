@@ -1,0 +1,273 @@
+param(
+    [Parameter(Mandatory=$true)][string]$InstallDir,
+    [Parameter(Mandatory=$true)][string]$ExecutableName,
+    [Parameter(Mandatory=$true)][ValidateSet('Install', 'Uninstall')][string]$Mode
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+$progId = 'KCoderStudio.WorkspaceFile'
+$description = 'KCoder Studio Workspace File'
+$ownerName = 'KCoderFileOpenOwnerV1'
+$classes = 'Software\Classes'
+$programKey = "$classes\$progId"
+$shellKey = "$programKey\shell"
+$openKey = "$shellKey\open"
+$commandKey = "$openKey\command"
+$none = [Microsoft.Win32.RegistryValueKind]::None
+$string = [Microsoft.Win32.RegistryValueKind]::String
+
+function Get-RegistryValue([string]$Path, [string]$Name) {
+    $key = $registry.OpenSubKey($Path)
+    try {
+        if ($null -eq $key -or $key.GetValueNames() -notcontains $Name) {
+            return @{ Present = $false; Kind = $null; Value = $null }
+        }
+        return @{
+            Present = $true
+            Kind = $key.GetValueKind($Name)
+            Value = $key.GetValue($Name, $null, [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)
+        }
+    } finally {
+        if ($null -ne $key) { $key.Dispose() }
+    }
+}
+
+function Same-RegistryValue($Left, $Right) {
+    if ($Left.Present -ne $Right.Present) { return $false }
+    if (!$Left.Present) { return $true }
+    if ($Left.Kind -ne $Right.Kind) { return $false }
+    if ($Left.Kind -eq $none) {
+        return $Left.Value -is [byte[]] -and $Right.Value -is [byte[]] -and
+            $Left.Value.Length -eq 0 -and $Right.Value.Length -eq 0
+    }
+    return $Left.Value -is [string] -and $Right.Value -is [string] -and $Left.Value -ceq $Right.Value
+}
+
+function Remove-EmptyKey([string]$Path) {
+    $key = $registry.OpenSubKey($Path)
+    if ($null -eq $key) { return }
+    try {
+        $empty = $key.ValueCount -eq 0 -and $key.SubKeyCount -eq 0
+    } finally { $key.Dispose() }
+    if ($empty) { $registry.DeleteSubKey($Path, $false) }
+}
+
+function RegistryKey-Exists([string]$Path) {
+    $key = $registry.OpenSubKey($Path)
+    if ($null -eq $key) { return $false }
+    $key.Dispose()
+    return $true
+}
+
+function Write-RegistryValue([string]$Path, [string]$Name, $Value) {
+    $key = $registry.OpenSubKey($Path, $true)
+    if ($null -eq $key -and $Value.Present) {
+        $key = $registry.CreateSubKey($Path)
+    }
+    if ($null -eq $key) { return }
+    try {
+        if ($Value.Present) { $key.SetValue($Name, $Value.Value, $Value.Kind) }
+        else { $key.DeleteValue($Name, $false) }
+    } finally { $key.Dispose() }
+}
+
+function Set-RegistryValue([string]$Path, [string]$Name, $Before, $After) {
+    if (!(Same-RegistryValue (Get-RegistryValue $Path $Name) $Before)) {
+        throw 'An Open With value changed during setup.'
+    }
+    if (Same-RegistryValue $Before $After) { return }
+    $changes.Add(@{ Path = $Path; Name = $Name; Before = $Before; After = $After })
+    Write-RegistryValue $Path $Name $After
+    if (!(Same-RegistryValue (Get-RegistryValue $Path $Name) $After)) {
+        throw 'Unable to verify an Open With value.'
+    }
+}
+
+function Checked-Extensions($Extensions, [switch]$AllowEmpty) {
+    $all = @($Extensions)
+    if ((!$AllowEmpty -and $all.Count -lt 1) -or $all.Count -gt 256) { throw 'Invalid Open With format list.' }
+    $seen = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    foreach ($extension in $all) {
+        if ($extension -isnot [string] -or $extension -cnotmatch '\A[a-z0-9]{1,20}\z' -or !$seen.Add($extension)) {
+            throw 'Invalid Open With format list.'
+        }
+        $extension
+    }
+}
+
+function Assert-ProgramKey([string]$Path, [string[]]$SubKeys, [string[]]$Names) {
+    $key = $registry.OpenSubKey($Path)
+    if ($null -eq $key) { throw 'KCoder Open With ownership changed.' }
+    try {
+        if ($key.SubKeyCount -ne $SubKeys.Count -or $key.ValueCount -ne $Names.Count) {
+            throw 'KCoder Open With registration contains other values.'
+        }
+        foreach ($subKey in $SubKeys) {
+            if ($key.GetSubKeyNames() -notcontains $subKey) { throw 'KCoder Open With ownership changed.' }
+        }
+        foreach ($name in $Names) {
+            if ($key.GetValueNames() -notcontains $name) { throw 'KCoder Open With ownership changed.' }
+        }
+    } finally { $key.Dispose() }
+}
+
+function Notify-Shell {
+    Add-Type -Namespace KCoder -Name OpenWithShell -MemberDefinition @'
+[System.Runtime.InteropServices.DllImport("shell32.dll")]
+public static extern void SHChangeNotify(int eventId, uint flags, System.IntPtr first, System.IntPtr second);
+'@
+    [KCoder.OpenWithShell]::SHChangeNotify(0x08000000, 0, [IntPtr]::Zero, [IntPtr]::Zero)
+}
+
+$registry = $null
+$mutex = $null
+$acquired = $false
+$committed = $false
+$changes = [System.Collections.Generic.List[object]]::new()
+$cleanup = [System.Collections.Generic.List[string]]::new()
+try {
+    $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+    $principal = [Security.Principal.WindowsPrincipal]::new($identity)
+    if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+        throw 'Open With candidates require a non-elevated current-user installation.'
+    }
+    if ($InstallDir -notmatch '\A[A-Za-z]:[\\/]' -or $ExecutableName -notmatch '\A[^\\/:"<>*?|\x00-\x1f]+\.exe\z') {
+        throw 'Invalid KCoder installation path.'
+    }
+    $sid = $identity.User.Value
+    $directory = [IO.Path]::GetFullPath($InstallDir)
+    $exe = Join-Path $directory $ExecutableName
+    $command = '"' + $exe + '" --open-file "%1"'
+    $expectedCommand = @{ Present = $true; Kind = $string; Value = $command }
+    $expectedDescription = @{ Present = $true; Kind = $string; Value = $description }
+    $absent = @{ Present = $false; Kind = $null; Value = $null }
+    $candidate = @{ Present = $true; Kind = $none; Value = [byte[]]@() }
+    $mutex = [Threading.Mutex]::new($false, "Local\KCoderWorkspaceOpenWith-$sid")
+    $acquired = $mutex.WaitOne(10000)
+    if (!$acquired) { throw 'Another KCoder Open With operation is running.' }
+    $registry = [Microsoft.Win32.RegistryKey]::OpenBaseKey(
+        [Microsoft.Win32.RegistryHive]::CurrentUser, [Microsoft.Win32.RegistryView]::Registry64)
+
+    $owner = Get-RegistryValue $programKey $ownerName
+    $oldExtensions = @()
+    $oldCreatedOpenWith = @()
+    $oldCreatedExtensions = @()
+    if ($owner.Present) {
+        if ($owner.Kind -ne $string -or $owner.Value.Length -gt 8192) { throw 'Invalid Open With ownership record.' }
+        $receipt = ConvertFrom-Json $owner.Value
+        if ($receipt.version -ne 1 -or $receipt.sid -cne $sid -or $receipt.exe -ine $exe) {
+            throw 'Another installation owns the KCoder Open With registration.'
+        }
+        $oldExtensions = @(Checked-Extensions $receipt.extensions)
+        $oldCreatedOpenWith = @(Checked-Extensions $receipt.createdOpenWith -AllowEmpty)
+        $oldCreatedExtensions = @(Checked-Extensions $receipt.createdExtensions -AllowEmpty)
+        foreach ($extension in ($oldCreatedOpenWith + $oldCreatedExtensions)) {
+            if ($oldExtensions -notcontains $extension) { throw 'Invalid Open With ownership record.' }
+        }
+        Assert-ProgramKey $programKey @('shell') @('', $ownerName)
+        Assert-ProgramKey $shellKey @('open') @()
+        Assert-ProgramKey $openKey @('command') @()
+        Assert-ProgramKey $commandKey @() @('')
+        if (!(Same-RegistryValue (Get-RegistryValue $programKey '') $expectedDescription) -or
+            !(Same-RegistryValue (Get-RegistryValue $commandKey '') $expectedCommand)) {
+            throw 'KCoder Open With registration was changed outside the installer.'
+        }
+    } else {
+        if ($Mode -eq 'Uninstall') { return }
+        $existing = $registry.OpenSubKey($programKey)
+        if ($null -ne $existing) {
+            $existing.Dispose()
+            throw 'An unowned KCoder Open With program ID already exists.'
+        }
+    }
+    $newExtensions = @()
+    if ($Mode -eq 'Install') {
+        $item = Get-Item -LiteralPath $exe
+        if ($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            throw 'KCoder Studio must be an installed executable.'
+        }
+        $manifest = Get-Item -LiteralPath (Join-Path $directory 'resources\shell\file-open-candidates.json')
+        if ($manifest.Length -gt 8192 -or ($manifest.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            throw 'Invalid Open With manifest.'
+        }
+        $manifestValue = Get-Content -LiteralPath $manifest.FullName -Raw | ConvertFrom-Json
+        if ($manifestValue.version -ne 1) { throw 'Unsupported Open With manifest.' }
+        $newExtensions = @(Checked-Extensions $manifestValue.extensions)
+    }
+    $newCreatedOpenWith = @($oldCreatedOpenWith | Where-Object { $newExtensions -contains $_ })
+    $newCreatedExtensions = @($oldCreatedExtensions | Where-Object { $newExtensions -contains $_ })
+    $allExtensions = @($oldExtensions + $newExtensions | Sort-Object -Unique)
+    foreach ($extension in $allExtensions) {
+        $key = "$classes\.$extension\OpenWithProgids"
+        $before = if ($oldExtensions -contains $extension) { $candidate } else { $absent }
+        if (!(Same-RegistryValue (Get-RegistryValue $key $progId) $before)) {
+            throw 'An Open With candidate was changed outside the installer.'
+        }
+    }
+    if ($Mode -eq 'Install' -and !$owner.Present) {
+        foreach ($key in @($commandKey, $openKey, $shellKey, $programKey)) { $cleanup.Add($key) }
+        Set-RegistryValue $programKey '' $absent $expectedDescription
+        Set-RegistryValue $commandKey '' $absent $expectedCommand
+    }
+    foreach ($extension in $allExtensions) {
+        $extensionKey = "$classes\.$extension"
+        $key = "$extensionKey\OpenWithProgids"
+        $before = if ($oldExtensions -contains $extension) { $candidate } else { $absent }
+        $after = if ($newExtensions -contains $extension) { $candidate } else { $absent }
+        if ($after.Present -and !$before.Present) {
+            if (!(RegistryKey-Exists $key)) {
+                $cleanup.Add($key)
+                $newCreatedOpenWith += $extension
+            }
+            if (!(RegistryKey-Exists $extensionKey)) {
+                $cleanup.Add($extensionKey)
+                $newCreatedExtensions += $extension
+            }
+        }
+        Set-RegistryValue $key $progId $before $after
+        if (!$after.Present) {
+            if ($oldCreatedOpenWith -contains $extension) { Remove-EmptyKey $key }
+            if ($oldCreatedExtensions -contains $extension) { Remove-EmptyKey $extensionKey }
+        }
+    }
+    if ($Mode -eq 'Install') {
+        $receipt = @{
+            version = 1
+            sid = $sid
+            exe = $exe
+            extensions = $newExtensions
+            createdOpenWith = $newCreatedOpenWith
+            createdExtensions = $newCreatedExtensions
+        } | ConvertTo-Json -Compress
+        if ($receipt.Length -gt 8192) { throw 'Open With ownership record exceeds its limit.' }
+        Set-RegistryValue $programKey $ownerName $owner @{ Present = $true; Kind = $string; Value = $receipt }
+    } else {
+        Set-RegistryValue $commandKey '' $expectedCommand $absent
+        Set-RegistryValue $programKey '' $expectedDescription $absent
+        Set-RegistryValue $programKey $ownerName $owner $absent
+        foreach ($key in @($commandKey, $openKey, $shellKey, $programKey)) { Remove-EmptyKey $key }
+    }
+    $committed = $true
+    Notify-Shell
+} catch {
+    if (!$committed -and $null -ne $registry) {
+        for ($index = $changes.Count - 1; $index -ge 0; $index--) {
+            $change = $changes[$index]
+            try {
+                if (Same-RegistryValue (Get-RegistryValue $change.Path $change.Name) $change.After) {
+                    Write-RegistryValue $change.Path $change.Name $change.Before
+                }
+            } catch { [Console]::Error.WriteLine('An Open With registry rollback was not confirmed.') }
+        }
+        foreach ($key in $cleanup) {
+            try { Remove-EmptyKey $key } catch { }
+        }
+    }
+    [Console]::Error.WriteLine('Unable to confirm the KCoder Open With operation.')
+    exit 1
+} finally {
+    if ($null -ne $registry) { $registry.Dispose() }
+    if ($acquired) { $mutex.ReleaseMutex() }
+    if ($null -ne $mutex) { $mutex.Dispose() }
+}

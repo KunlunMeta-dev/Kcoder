@@ -1,0 +1,71 @@
+{
+  "expo": {
+    "name": "KCoder",
+    "slug": "kcoder-studio",
+    "scheme": "kcoder-studio",
+    "version": "2.0.66",
+    "icon": "./assets/k-icon.png",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "dev.kcoder.studio"
+    },
+    "android": {
+      "package": "dev.kcoder.studio",
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.BLUETOOTH"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/k-adaptive-foreground.png",
+        "backgroundColor": "#ffffff"
+      },
+      "versionCode": 76
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/k-icon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-system-ui",
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "允许 KCoder Studio 使用相机扫描 Gateway 配对二维码或拍摄任务附件",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "允许 KCoder Studio 从照片图库选择任务附件",
+          "cameraPermission": "允许 KCoder Studio 拍摄任务附件",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "@config-plugins/react-native-webrtc",
+        {
+          "cameraPermission": "允许 KCoder Studio 使用相机扫描 Gateway 配对二维码或拍摄任务附件"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

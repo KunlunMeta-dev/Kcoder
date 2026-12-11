@@ -1,0 +1,1291 @@
+{
+  "KnowledgeHubChatAttachParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "Re-attach to the session's active run, e.g. after a reload. Events after `afterSeq` are replayed while the server still buffers them.",
+    "properties": {
+      "afterSeq": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "connectionId": {
+        "type": "string"
+      },
+      "sessionId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "connectionId",
+      "sessionId"
+    ],
+    "title": "KnowledgeHubChatAttachParams",
+    "type": "object"
+  },
+  "KnowledgeHubChatDetachParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "Close the stream without stopping the run; the server finishes and saves the answer.",
+    "properties": {
+      "streamId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "streamId"
+    ],
+    "title": "KnowledgeHubChatDetachParams",
+    "type": "object"
+  },
+  "KnowledgeHubChatDetachResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "detached": {
+        "description": "`false` when this client owns no such open stream.",
+        "type": "boolean"
+      },
+      "streamId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "detached",
+      "streamId"
+    ],
+    "title": "KnowledgeHubChatDetachResult",
+    "type": "object"
+  },
+  "KnowledgeHubChatEventNotification": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+      "KnowledgeHubChatEvent": {
+        "description": "One event of a workspace Q&A stream. Upstream events of other kinds are never forwarded; the target counts them in `unknownEvents` and never renders them as answer text.",
+        "oneOf": [
+          {
+            "description": "The server accepted the turn and created its messages.",
+            "properties": {
+              "assistantMessageId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "started"
+                ],
+                "type": "string"
+              },
+              "runId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "userMessageId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "progress"
+                ],
+                "type": "string"
+              },
+              "stage": {
+                "$ref": "#/definitions/KnowledgeHubChatStage"
+              }
+            },
+            "required": [
+              "kind",
+              "stage"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "Sent once before the first answer delta.",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "references"
+                ],
+                "type": "string"
+              },
+              "references": {
+                "items": {
+                  "$ref": "#/definitions/KnowledgeHubChatReference"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "kind",
+              "references"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "Model reasoning, shown collapsed.",
+            "properties": {
+              "delta": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "thinking"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "delta",
+              "kind"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "Markdown answer text.",
+            "properties": {
+              "delta": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "answer"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "delta",
+              "kind"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "sessionTitle"
+                ],
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "title"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "The server reported a failure for this answer; `complete` follows.",
+            "properties": {
+              "error": {
+                "$ref": "#/definitions/KnowledgeHubChatFailure"
+              },
+              "kind": {
+                "enum": [
+                  "error"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "error",
+              "kind"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "The run finished on the server (also after a stop). Always the last event.",
+            "properties": {
+              "duplicateEvents": {
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "finishReason": {
+                "$ref": "#/definitions/KnowledgeHubChatFinishReason"
+              },
+              "kind": {
+                "enum": [
+                  "complete"
+                ],
+                "type": "string"
+              },
+              "messageId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "unknownEvents": {
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "usage": {
+                "anyOf": [
+                  {
+                    "$ref": "#/definitions/KnowledgeHubChatUsage"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "duplicateEvents",
+              "finishReason",
+              "kind",
+              "unknownEvents"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "The stream to the server ended before the run finished (network loss, idle timeout, size limit). The run may continue on the server: attach again or read the messages.",
+            "properties": {
+              "duplicateEvents": {
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "error": {
+                "$ref": "#/definitions/KnowledgeHubError"
+              },
+              "kind": {
+                "enum": [
+                  "interrupted"
+                ],
+                "type": "string"
+              },
+              "unknownEvents": {
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "duplicateEvents",
+              "error",
+              "kind",
+              "unknownEvents"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "KnowledgeHubChatFailure": {
+        "description": "A failure reported by the knowledge server for one answer, e.g. `timeout`, `interrupted` or `model_error`. The message is bounded display text.",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubChatFinishReason": {
+        "oneOf": [
+          {
+            "enum": [
+              "stop",
+              "cancelled",
+              "error",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The model hit its output limit; the answer may be cut off.",
+            "enum": [
+              "length"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Retrieval found nothing; the answer is the server's no-match reply.",
+            "enum": [
+              "noMatch"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "KnowledgeHubChatReference": {
+        "description": "One source of an answer. `index` matches the `[^n]` markers in the answer text. `available=false` means the caller can no longer read the chunk; the excerpt is empty.",
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "chunkId": {
+            "type": "string"
+          },
+          "chunkIndex": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "citationHandle": {
+            "description": "`kh1:` handle in the workspace the answer was produced in.",
+            "type": "string"
+          },
+          "docId": {
+            "type": "string"
+          },
+          "docTitle": {
+            "type": "string"
+          },
+          "endOffset": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "excerpt": {
+            "type": "string"
+          },
+          "index": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "kbId": {
+            "type": "string"
+          },
+          "kbName": {
+            "type": "string"
+          },
+          "score": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sourceLocator": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubSourceLocator"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "startOffset": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "available",
+          "chunkId",
+          "chunkIndex",
+          "citationHandle",
+          "docId",
+          "docTitle",
+          "excerpt",
+          "index",
+          "kbId",
+          "kbName"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubChatStage": {
+        "description": "Server-side stage of an answer run, shown as a status line.",
+        "enum": [
+          "rewriting",
+          "retrieving",
+          "reranking",
+          "generating",
+          "unknown"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubChatUsage": {
+        "properties": {
+          "completionTokens": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "promptTokens": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "completionTokens",
+          "promptTokens"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubError": {
+        "description": "Redacted failure detail. Messages never contain credentials or token material.",
+        "properties": {
+          "code": {
+            "$ref": "#/definitions/KnowledgeHubErrorCode"
+          },
+          "endpoint": {
+            "description": "Endpoint family that returned an unexpected shape.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "operationId": {
+            "description": "Write operation this failure belongs to; with reason `unknownOutcome` the operation may have been applied and must be reconciled, never resent blindly.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "description": "Finer machine-readable cause, e.g. `accountLocked`, `httpsRequired`, `revisionMismatch`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retryAfterSecs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "supportedFileTypes": {
+            "description": "File extensions the server accepts, from an unsupported-media-type answer.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "upstreamCode": {
+            "description": "Server error code from its uniform envelope, when one was returned.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "retryable"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubErrorCode": {
+        "description": "Unified failure classes for every knowledge-server operation.",
+        "enum": [
+          "unreachable",
+          "tlsUntrusted",
+          "invalidCredentials",
+          "sessionExpired",
+          "forbidden",
+          "notFound",
+          "conflict",
+          "payloadTooLarge",
+          "rateLimited",
+          "serverError",
+          "incompatibleResponse",
+          "unsupported",
+          "invalidRequest"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubSourceLocator": {
+        "description": "Where a chunk came from inside its original file, when the server knows.",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "page": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "`knowledgeHub/chat/event`. `seq` is the server's event sequence number for the run: strictly increasing within a stream, and the value to pass as `afterSeq` when attaching again. Terminal `interrupted` events repeat the last delivered `seq`.",
+    "properties": {
+      "connectionId": {
+        "type": "string"
+      },
+      "event": {
+        "$ref": "#/definitions/KnowledgeHubChatEvent"
+      },
+      "seq": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "sessionId": {
+        "type": "string"
+      },
+      "streamId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "connectionId",
+      "event",
+      "seq",
+      "sessionId",
+      "streamId"
+    ],
+    "title": "KnowledgeHubChatEventNotification",
+    "type": "object"
+  },
+  "KnowledgeHubChatMessagesParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "before": {
+        "description": "`nextCursor` of the previous page: loads older messages.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "connectionId": {
+        "type": "string"
+      },
+      "pageSize": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "sessionId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "connectionId",
+      "sessionId"
+    ],
+    "title": "KnowledgeHubChatMessagesParams",
+    "type": "object"
+  },
+  "KnowledgeHubChatMessagesResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+      "KnowledgeHubChatFailure": {
+        "description": "A failure reported by the knowledge server for one answer, e.g. `timeout`, `interrupted` or `model_error`. The message is bounded display text.",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubChatMessage": {
+        "properties": {
+          "content": {
+            "description": "Markdown; citations appear as `[^n]`.",
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubChatFailure"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/definitions/KnowledgeHubChatReference"
+            },
+            "type": "array"
+          },
+          "role": {
+            "$ref": "#/definitions/KnowledgeHubChatRole"
+          },
+          "sessionId": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/definitions/KnowledgeHubChatMessageStatus"
+          },
+          "usage": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubChatUsage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "content",
+          "createdAt",
+          "id",
+          "references",
+          "role",
+          "sessionId",
+          "status"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubChatMessageStatus": {
+        "oneOf": [
+          {
+            "enum": [
+              "complete",
+              "cancelled",
+              "failed",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The server is still generating; attach to the session's stream for the rest.",
+            "enum": [
+              "streaming"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "KnowledgeHubChatReference": {
+        "description": "One source of an answer. `index` matches the `[^n]` markers in the answer text. `available=false` means the caller can no longer read the chunk; the excerpt is empty.",
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "chunkId": {
+            "type": "string"
+          },
+          "chunkIndex": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "citationHandle": {
+            "description": "`kh1:` handle in the workspace the answer was produced in.",
+            "type": "string"
+          },
+          "docId": {
+            "type": "string"
+          },
+          "docTitle": {
+            "type": "string"
+          },
+          "endOffset": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "excerpt": {
+            "type": "string"
+          },
+          "index": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "kbId": {
+            "type": "string"
+          },
+          "kbName": {
+            "type": "string"
+          },
+          "score": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sourceLocator": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubSourceLocator"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "startOffset": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "available",
+          "chunkId",
+          "chunkIndex",
+          "citationHandle",
+          "docId",
+          "docTitle",
+          "excerpt",
+          "index",
+          "kbId",
+          "kbName"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubChatRole": {
+        "oneOf": [
+          {
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "A role this KCoder version does not know; rendered neutrally.",
+            "enum": [
+              "unknown"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "KnowledgeHubChatUsage": {
+        "properties": {
+          "completionTokens": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "promptTokens": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "completionTokens",
+          "promptTokens"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubSourceLocator": {
+        "description": "Where a chunk came from inside its original file, when the server knows.",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "page": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "The newest page (or the page before `before`) in chronological order.",
+    "properties": {
+      "connectionId": {
+        "type": "string"
+      },
+      "connectionRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "items": {
+        "items": {
+          "$ref": "#/definitions/KnowledgeHubChatMessage"
+        },
+        "type": "array"
+      },
+      "nextCursor": {
+        "description": "Pass as `before` to load older messages; absent on the oldest page.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "sessionId": {
+        "type": "string"
+      },
+      "workspaceId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "connectionId",
+      "connectionRevision",
+      "items",
+      "sessionId",
+      "workspaceId"
+    ],
+    "title": "KnowledgeHubChatMessagesResult",
+    "type": "object"
+  },
+  "KnowledgeHubChatSessionCreateParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "connectionId": {
+        "type": "string"
+      },
+      "kbIds": {
+        "description": "Default knowledge bases of the session's turns; a turn may override them.",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "connectionId",
+      "kbIds"
+    ],
+    "title": "KnowledgeHubChatSessionCreateParams",
+    "type": "object"
+  },
+  "KnowledgeHubChatSessionDeleteParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "connectionId": {
+        "type": "string"
+      },
+      "sessionId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "connectionId",
+      "sessionId"
+    ],
+    "title": "KnowledgeHubChatSessionDeleteParams",
+    "type": "object"
+  },
+  "KnowledgeHubChatSessionDeleteResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "description": "The server stops an active run and deletes the session's messages.",
+    "properties": {
+      "connectionId": {
+        "type": "string"
+      },
+      "connectionRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "sessionId": {
+        "type": "string"
+      },
+      "workspaceId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "connectionId",
+      "connectionRevision",
+      "sessionId",
+      "workspaceId"
+    ],
+    "title": "KnowledgeHubChatSessionDeleteResult",
+    "type": "object"
+  },
+  "KnowledgeHubChatSessionListParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "connectionId": {
+        "type": "string"
+      },
+      "cursor": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pageSize": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "connectionId"
+    ],
+    "title": "KnowledgeHubChatSessionListParams",
+    "type": "object"
+  },
+  "KnowledgeHubChatSessionListResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+      "KnowledgeHubChatSession": {
+        "description": "A workspace Q&A session on the knowledge server. Sessions are private to the account that created them and live on the server; KCoder keeps no copy.",
+        "properties": {
+          "createdAt": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "kbIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "lastMessageAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "running": {
+            "description": "Whether the server reports an active answer run in this session.",
+            "type": "boolean"
+          },
+          "title": {
+            "description": "Empty until the user or the server's title generation sets one.",
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "createdAt",
+          "id",
+          "kbIds",
+          "running",
+          "title",
+          "updatedAt",
+          "workspaceId"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "Sessions in the connection's active workspace, most recent first.",
+    "properties": {
+      "connectionId": {
+        "type": "string"
+      },
+      "connectionRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "items": {
+        "items": {
+          "$ref": "#/definitions/KnowledgeHubChatSession"
+        },
+        "type": "array"
+      },
+      "nextCursor": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "workspaceId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "connectionId",
+      "connectionRevision",
+      "items",
+      "workspaceId"
+    ],
+    "title": "KnowledgeHubChatSessionListResult",
+    "type": "object"
+  },
+  "KnowledgeHubChatSessionResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+      "KnowledgeHubChatSession": {
+        "description": "A workspace Q&A session on the knowledge server. Sessions are private to the account that created them and live on the server; KCoder keeps no copy.",
+        "properties": {
+          "createdAt": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "kbIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "lastMessageAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "running": {
+            "description": "Whether the server reports an active answer run in this session.",
+            "type": "boolean"
+          },
+          "title": {
+            "description": "Empty until the user or the server's title generation sets one.",
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "createdAt",
+          "id",
+          "kbIds",
+          "running",
+          "title",
+          "updatedAt",
+          "workspaceId"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "connectionId": {
+        "type": "string"
+      },
+      "connectionRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "session": {
+        "$ref": "#/definitions/KnowledgeHubChatSession"
+      },
+      "workspaceId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "connectionId",
+      "connectionRevision",
+      "session",
+      "workspaceId"
+    ],
+    "title": "KnowledgeHubChatSessionResult",
+    "type": "object"
+  },
+  "KnowledgeHubChatStartParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "Ask one question. The answer streams as `knowledgeHub/chat/event` notifications to the calling client connection only. Not read-only: after a lost response the run may exist.",
+    "properties": {
+      "connectionId": {
+        "type": "string"
+      },
+      "docIds": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "kbIds": {
+        "description": "Knowledge bases for this turn only; empty uses the session's.",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "query": {
+        "type": "string"
+      },
+      "sessionId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "connectionId",
+      "query",
+      "sessionId"
+    ],
+    "title": "KnowledgeHubChatStartParams",
+    "type": "object"
+  },
+  "KnowledgeHubChatStopParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "Cancel the run behind a stream this client owns. Only an explicit user action stops a run; disconnecting never does.",
+    "properties": {
+      "streamId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "streamId"
+    ],
+    "title": "KnowledgeHubChatStopParams",
+    "type": "object"
+  },
+  "KnowledgeHubChatStopResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "stopped": {
+        "description": "Whether the server cancelled an active run; the stream still ends with `complete`.",
+        "type": "boolean"
+      },
+      "streamId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "stopped",
+      "streamId"
+    ],
+    "title": "KnowledgeHubChatStopResult",
+    "type": "object"
+  },
+  "KnowledgeHubChatStreamResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "description": "A stream owned by the calling client connection. `active=false` (attach only) means no run is active: read the messages instead.",
+    "properties": {
+      "active": {
+        "type": "boolean"
+      },
+      "connectionId": {
+        "type": "string"
+      },
+      "connectionRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "sessionId": {
+        "type": "string"
+      },
+      "streamId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "workspaceId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "active",
+      "connectionId",
+      "connectionRevision",
+      "sessionId",
+      "workspaceId"
+    ],
+    "title": "KnowledgeHubChatStreamResult",
+    "type": "object"
+  }
+}

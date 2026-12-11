@@ -1,0 +1,276 @@
+{
+  "KnowledgeHubKbCreateParams": {
+    "valid": [
+      {
+        "name": "minimal",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "name": "Product manual"
+        }
+      },
+      {
+        "name": "full",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "name": "Product manual",
+          "description": "Manuals",
+          "classification": 1
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "missing-operation",
+        "value": {
+          "connectionId": "khc-1",
+          "name": "x"
+        }
+      },
+      {
+        "name": "unknown-field",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "name": "x",
+          "embeddingModelId": "m"
+        }
+      }
+    ]
+  },
+  "KnowledgeHubKbUpdateParams": {
+    "valid": [
+      {
+        "name": "rename",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "kbId": "kb-1",
+          "name": "Manual v2"
+        }
+      },
+      {
+        "name": "advanced-settings-clear-and-edit",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "kbId": "kb-1",
+          "settings": {
+            "chunking": {
+              "strategy": "recursive",
+              "separators": [
+                "\n\n"
+              ]
+            },
+            "retrieval": {
+              "queryRewrite": false,
+              "rerank": {
+                "threshold": 0.3
+              }
+            },
+            "qa": {
+              "temperature": null,
+              "systemPrompt": null,
+              "maxContextChunks": 10
+            }
+          }
+        }
+      },
+      {
+        "name": "describeWithLabel",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "kbId": "kb-1",
+          "description": "Manuals",
+          "label": "Manual"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "unknown-setting",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "kbId": "kb-1",
+          "settings": {
+            "chunking": {
+              "strategy": "recursive",
+              "unknown": true
+            }
+          }
+        }
+      },
+      {
+        "name": "missing-kb",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "name": "x"
+        }
+      },
+      {
+        "name": "negative-classification",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "kbId": "kb-1",
+          "classification": -1
+        }
+      }
+    ]
+  },
+  "KnowledgeHubKbDeleteParams": {
+    "valid": [
+      {
+        "name": "confirmed",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "kbId": "kb-1",
+          "confirmName": "Product manual"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "missing-confirmation",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "kbId": "kb-1"
+        }
+      }
+    ]
+  },
+  "KnowledgeHubKbWriteResult": {
+    "valid": [
+      {
+        "name": "created",
+        "value": {
+          "connectionId": "khc-1",
+          "workspaceId": "ws-1",
+          "connectionRevision": 3,
+          "operation": {
+            "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+            "connectionId": "khc-1",
+            "workspaceId": "ws-1",
+            "kind": "kbCreate",
+            "target": {
+              "kbId": "kb-1"
+            },
+            "label": "Product manual",
+            "source": {
+              "kind": "file",
+              "fileName": "install.md",
+              "relativePath": "guides/install.md",
+              "size": 1234,
+              "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+            },
+            "state": "accepted",
+            "receipt": {
+              "httpStatus": 201,
+              "requestId": "kcoder-0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d"
+            },
+            "attempts": 1,
+            "createdAtMs": 1796025600000,
+            "updatedAtMs": 1796025601000
+          },
+          "knowledgeBase": {
+            "id": "kb-1",
+            "workspaceId": "ws-1",
+            "name": "Product manual",
+            "description": "",
+            "status": "active",
+            "classification": 1,
+            "stats": {
+              "documentCount": 0,
+              "chunkCount": 0,
+              "processingCount": 0,
+              "failedCount": 0,
+              "storageBytes": 0
+            },
+            "access": {
+              "role": "manager",
+              "canRead": true,
+              "canUpload": true,
+              "canEdit": true,
+              "canManage": true
+            },
+            "createdAt": "2026-11-30T08:00:00Z",
+            "updatedAt": "2026-11-30T08:00:00Z"
+          }
+        }
+      },
+      {
+        "name": "journaled",
+        "value": {
+          "connectionId": "khc-1",
+          "workspaceId": "ws-1",
+          "connectionRevision": 3,
+          "operation": {
+            "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+            "connectionId": "khc-1",
+            "workspaceId": "ws-1",
+            "kind": "kbCreate",
+            "target": {
+              "kbId": "kb-1"
+            },
+            "label": "install.md",
+            "source": {
+              "kind": "file",
+              "fileName": "install.md",
+              "relativePath": "guides/install.md",
+              "size": 1234,
+              "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+            },
+            "state": "accepted",
+            "receipt": {
+              "httpStatus": 201,
+              "requestId": "kcoder-0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d"
+            },
+            "attempts": 1,
+            "createdAtMs": 1796025600000,
+            "updatedAtMs": 1796025601000
+          }
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "missing-operation",
+        "value": {
+          "connectionId": "khc-1",
+          "workspaceId": "ws-1",
+          "connectionRevision": 3,
+          "knowledgeBase": {
+            "id": "kb-1",
+            "workspaceId": "ws-1",
+            "name": "Product manual",
+            "description": "",
+            "status": "active",
+            "classification": 1,
+            "stats": {
+              "documentCount": 0,
+              "chunkCount": 0,
+              "processingCount": 0,
+              "failedCount": 0,
+              "storageBytes": 0
+            },
+            "access": {
+              "role": "manager",
+              "canRead": true,
+              "canUpload": true,
+              "canEdit": true,
+              "canManage": true
+            },
+            "createdAt": "2026-11-30T08:00:00Z",
+            "updatedAt": "2026-11-30T08:00:00Z"
+          }
+        }
+      }
+    ]
+  }
+}

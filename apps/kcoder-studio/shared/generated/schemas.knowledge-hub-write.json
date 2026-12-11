@@ -1,0 +1,1953 @@
+{
+  "KnowledgeHubChunkUpdateParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "Conditional chunk edit: at least one of `expectedContentHash` (from the chunk as read) and `expectedUpdatedAt` is required, so an edit based on a stale version is refused.",
+    "properties": {
+      "chunkId": {
+        "type": "string"
+      },
+      "connectionId": {
+        "type": "string"
+      },
+      "content": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "enabled": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "expectedContentHash": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "expectedUpdatedAt": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "operationId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "chunkId",
+      "connectionId",
+      "operationId"
+    ],
+    "title": "KnowledgeHubChunkUpdateParams",
+    "type": "object"
+  },
+  "KnowledgeHubChunkUpdateResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+      "KnowledgeHubChunk": {
+        "properties": {
+          "chunkType": {
+            "type": "string"
+          },
+          "citationHandle": {
+            "description": "Stable citation handle `kh1:<connection>:<workspace>:<kb>:<doc>:<chunk>`.",
+            "type": "string"
+          },
+          "classification": {
+            "format": "uint8",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "content": {
+            "type": "string"
+          },
+          "contentHash": {
+            "description": "Server content digest (`sha256:<hex>`); conditional edits send it back as expected.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "docId": {
+            "type": "string"
+          },
+          "docTitle": {
+            "type": "string"
+          },
+          "edited": {
+            "default": false,
+            "description": "Whether a person edited the content after parsing.",
+            "type": "boolean"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "endOffset": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "index": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "kbId": {
+            "type": "string"
+          },
+          "kbName": {
+            "type": "string"
+          },
+          "parentId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceLocator": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubSourceLocator"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "startOffset": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chunkType",
+          "citationHandle",
+          "classification",
+          "content",
+          "docId",
+          "docTitle",
+          "enabled",
+          "id",
+          "index",
+          "kbId",
+          "kbName",
+          "updatedAt"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubChunkUpdateStatus": {
+        "oneOf": [
+          {
+            "description": "Saved; `chunk` is the new version.",
+            "enum": [
+              "updated"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The chunk changed since it was read; nothing was saved and `chunk` is the server's current version (absent when the server did not send it).",
+            "enum": [
+              "conflict"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The operation had already settled; read the chunk again.",
+            "enum": [
+              "recorded"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "KnowledgeHubError": {
+        "description": "Redacted failure detail. Messages never contain credentials or token material.",
+        "properties": {
+          "code": {
+            "$ref": "#/definitions/KnowledgeHubErrorCode"
+          },
+          "endpoint": {
+            "description": "Endpoint family that returned an unexpected shape.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "operationId": {
+            "description": "Write operation this failure belongs to; with reason `unknownOutcome` the operation may have been applied and must be reconciled, never resent blindly.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "description": "Finer machine-readable cause, e.g. `accountLocked`, `httpsRequired`, `revisionMismatch`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retryAfterSecs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "supportedFileTypes": {
+            "description": "File extensions the server accepts, from an unsupported-media-type answer.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "upstreamCode": {
+            "description": "Server error code from its uniform envelope, when one was returned.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "retryable"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubErrorCode": {
+        "description": "Unified failure classes for every knowledge-server operation.",
+        "enum": [
+          "unreachable",
+          "tlsUntrusted",
+          "invalidCredentials",
+          "sessionExpired",
+          "forbidden",
+          "notFound",
+          "conflict",
+          "payloadTooLarge",
+          "rateLimited",
+          "serverError",
+          "incompatibleResponse",
+          "unsupported",
+          "invalidRequest"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubOperation": {
+        "description": "One journaled write operation.",
+        "properties": {
+          "attempts": {
+            "description": "Network attempts, counting an explicit resubmission after reconciliation.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "connectionId": {
+            "type": "string"
+          },
+          "createdAtMs": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubError"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why the operation was rejected or why its outcome is unknown."
+          },
+          "kind": {
+            "$ref": "#/definitions/KnowledgeHubOperationKind"
+          },
+          "label": {
+            "description": "Display label chosen by the user: knowledge base name, document title or file name.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "operationId": {
+            "type": "string"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubReconcileOutcome"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set once a lost receipt was reconciled."
+          },
+          "priorDigest": {
+            "description": "Digest of the object before the change, when the request was conditional.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "receipt": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubOperationReceipt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requestDigest": {
+            "description": "Digest of the requested change, compared with the server object when a lost receipt is reconciled (`sha256:<hex>` of edited chunk content, or of the canonical fields).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubOperationSource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "$ref": "#/definitions/KnowledgeHubOperationState"
+          },
+          "target": {
+            "$ref": "#/definitions/KnowledgeHubOperationTarget"
+          },
+          "updatedAtMs": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "attempts",
+          "connectionId",
+          "createdAtMs",
+          "kind",
+          "operationId",
+          "state",
+          "target",
+          "updatedAtMs",
+          "workspaceId"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubOperationKind": {
+        "description": "What a write operation does on the knowledge server.",
+        "enum": [
+          "kbCreate",
+          "kbUpdate",
+          "kbDelete",
+          "docUpload",
+          "docUpdate",
+          "docDelete",
+          "docReparse",
+          "docCancel",
+          "chunkUpdate"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubOperationReceipt": {
+        "description": "What the server answered for the last attempt.",
+        "properties": {
+          "httpStatus": {
+            "format": "uint16",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "replayed": {
+            "description": "The server answered from its idempotency record instead of creating again.",
+            "type": "boolean"
+          },
+          "requestId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "KnowledgeHubOperationSource": {
+        "description": "Identity of uploaded content: enough to find the document again, never the content.",
+        "properties": {
+          "fileName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "$ref": "#/definitions/KnowledgeHubUploadSourceKind"
+          },
+          "relativePath": {
+            "description": "Path inside the uploaded folder, when the file came from a folder.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sha256": {
+            "description": "Lowercase hex SHA-256 of the bytes sent (file bytes or UTF-8 Markdown).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "size": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "urlHost": {
+            "description": "Host of an imported URL; the full URL is not journaled.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubOperationState": {
+        "description": "Journal state of a write operation.\n\n- `sending`: journaled and handed to the network; an entry left in `sending` by a process that is gone is reported as `unknown`. - `accepted`: the server confirmed the change. - `duplicate`: the server already had the same content and returned the existing item. - `rejected`: the server refused it, or it was never sent; nothing changed. - `unknown`: the receipt was lost; the change may or may not exist. - `reconciled`: an `unknown` operation was checked against the server (see `outcome`).",
+        "enum": [
+          "sending",
+          "accepted",
+          "duplicate",
+          "rejected",
+          "unknown",
+          "reconciled"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubOperationTarget": {
+        "description": "Server objects an operation addresses or produced.",
+        "properties": {
+          "chunkId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "docId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kbId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "KnowledgeHubReconcileOutcome": {
+        "description": "Result of reconciling an operation whose receipt was lost.",
+        "oneOf": [
+          {
+            "description": "The server state shows the change was applied.",
+            "enum": [
+              "applied"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The server state shows the change was not applied; it may be submitted again.",
+            "enum": [
+              "notApplied"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The server state cannot tell (for example, someone else changed the item since).",
+            "enum": [
+              "indeterminate"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "KnowledgeHubSourceLocator": {
+        "description": "Where a chunk came from inside its original file, when the server knows.",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "page": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubUploadSourceKind": {
+        "description": "Where an uploaded document came from.",
+        "enum": [
+          "file",
+          "url",
+          "text"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "chunk": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/KnowledgeHubChunk"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "connectionId": {
+        "type": "string"
+      },
+      "connectionRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "operation": {
+        "$ref": "#/definitions/KnowledgeHubOperation"
+      },
+      "status": {
+        "$ref": "#/definitions/KnowledgeHubChunkUpdateStatus"
+      },
+      "workspaceId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "connectionId",
+      "connectionRevision",
+      "operation",
+      "status",
+      "workspaceId"
+    ],
+    "title": "KnowledgeHubChunkUpdateResult",
+    "type": "object"
+  },
+  "KnowledgeHubDocActionParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "`doc/delete`, `doc/reparse` and `doc/cancel`.",
+    "properties": {
+      "connectionId": {
+        "type": "string"
+      },
+      "docId": {
+        "type": "string"
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "operationId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "connectionId",
+      "docId",
+      "operationId"
+    ],
+    "title": "KnowledgeHubDocActionParams",
+    "type": "object"
+  },
+  "KnowledgeHubDocUpdateParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "Rename a document or change its classification. Lowering the classification needs the knowledge base manager role; the server decides.",
+    "properties": {
+      "classification": {
+        "format": "uint8",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "connectionId": {
+        "type": "string"
+      },
+      "docId": {
+        "type": "string"
+      },
+      "label": {
+        "description": "Display label for the operations list (the current title).",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "operationId": {
+        "type": "string"
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "connectionId",
+      "docId",
+      "operationId"
+    ],
+    "title": "KnowledgeHubDocUpdateParams",
+    "type": "object"
+  },
+  "KnowledgeHubDocUploadParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "KnowledgeHubUploadSource": {
+        "description": "Content of a new document.\n\n- `stagedAttachment`: a file uploaded through `attachment/upload/*` by the same client connection; `attachmentPath` is the path `attachment/upload/finish` returned. - `workspaceFile`: a file on the run target inside the current workspace (absolute, or relative to the workspace root). Links and paths outside the workspace are refused. - `url`: the knowledge server fetches the page itself. - `text`: Markdown of at most 2 MiB.",
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "attachmentPath": {
+                "type": "string"
+              },
+              "fileName": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "stagedAttachment"
+                ],
+                "type": "string"
+              },
+              "relativePath": {
+                "description": "Path inside an uploaded folder, for display and the journal.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "attachmentPath",
+              "fileName",
+              "kind"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "workspaceFile"
+                ],
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "path"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "url"
+                ],
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "url"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "text"
+                ],
+                "type": "string"
+              },
+              "markdown": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "markdown",
+              "title"
+            ],
+            "type": "object"
+          }
+        ]
+      }
+    },
+    "properties": {
+      "classification": {
+        "format": "uint8",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "connectionId": {
+        "type": "string"
+      },
+      "kbId": {
+        "type": "string"
+      },
+      "operationId": {
+        "type": "string"
+      },
+      "source": {
+        "$ref": "#/definitions/KnowledgeHubUploadSource"
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "connectionId",
+      "kbId",
+      "operationId",
+      "source"
+    ],
+    "title": "KnowledgeHubDocUploadParams",
+    "type": "object"
+  },
+  "KnowledgeHubDocUploadResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+      "KnowledgeHubDocument": {
+        "properties": {
+          "chunkCount": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "classification": {
+            "format": "uint8",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "contentHash": {
+            "description": "Server content digest, e.g. `sha256:<hex>`; used to reconcile uploads.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubDocumentError"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fileName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fileSize": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "fileType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "kbId": {
+            "type": "string"
+          },
+          "mimeType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "processedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "progress": {
+            "format": "uint8",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sourceType": {
+            "description": "`file`, `url` or `text`.",
+            "type": "string"
+          },
+          "sourceUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "stage": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "$ref": "#/definitions/KnowledgeHubDocumentStatusKind"
+          },
+          "title": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chunkCount",
+          "classification",
+          "createdAt",
+          "id",
+          "kbId",
+          "sourceType",
+          "status",
+          "title",
+          "updatedAt",
+          "workspaceId"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubDocumentError": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "retryable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "retryable"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubDocumentStatusKind": {
+        "description": "Unified document status. Unknown future server values map to `unknown`.",
+        "enum": [
+          "queued",
+          "processing",
+          "finalizing",
+          "ready",
+          "failed",
+          "cancelled",
+          "deleting",
+          "unknown"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubError": {
+        "description": "Redacted failure detail. Messages never contain credentials or token material.",
+        "properties": {
+          "code": {
+            "$ref": "#/definitions/KnowledgeHubErrorCode"
+          },
+          "endpoint": {
+            "description": "Endpoint family that returned an unexpected shape.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "operationId": {
+            "description": "Write operation this failure belongs to; with reason `unknownOutcome` the operation may have been applied and must be reconciled, never resent blindly.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "description": "Finer machine-readable cause, e.g. `accountLocked`, `httpsRequired`, `revisionMismatch`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retryAfterSecs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "supportedFileTypes": {
+            "description": "File extensions the server accepts, from an unsupported-media-type answer.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "upstreamCode": {
+            "description": "Server error code from its uniform envelope, when one was returned.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "retryable"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubErrorCode": {
+        "description": "Unified failure classes for every knowledge-server operation.",
+        "enum": [
+          "unreachable",
+          "tlsUntrusted",
+          "invalidCredentials",
+          "sessionExpired",
+          "forbidden",
+          "notFound",
+          "conflict",
+          "payloadTooLarge",
+          "rateLimited",
+          "serverError",
+          "incompatibleResponse",
+          "unsupported",
+          "invalidRequest"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubOperation": {
+        "description": "One journaled write operation.",
+        "properties": {
+          "attempts": {
+            "description": "Network attempts, counting an explicit resubmission after reconciliation.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "connectionId": {
+            "type": "string"
+          },
+          "createdAtMs": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubError"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why the operation was rejected or why its outcome is unknown."
+          },
+          "kind": {
+            "$ref": "#/definitions/KnowledgeHubOperationKind"
+          },
+          "label": {
+            "description": "Display label chosen by the user: knowledge base name, document title or file name.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "operationId": {
+            "type": "string"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubReconcileOutcome"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set once a lost receipt was reconciled."
+          },
+          "priorDigest": {
+            "description": "Digest of the object before the change, when the request was conditional.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "receipt": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubOperationReceipt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requestDigest": {
+            "description": "Digest of the requested change, compared with the server object when a lost receipt is reconciled (`sha256:<hex>` of edited chunk content, or of the canonical fields).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubOperationSource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "$ref": "#/definitions/KnowledgeHubOperationState"
+          },
+          "target": {
+            "$ref": "#/definitions/KnowledgeHubOperationTarget"
+          },
+          "updatedAtMs": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "attempts",
+          "connectionId",
+          "createdAtMs",
+          "kind",
+          "operationId",
+          "state",
+          "target",
+          "updatedAtMs",
+          "workspaceId"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubOperationKind": {
+        "description": "What a write operation does on the knowledge server.",
+        "enum": [
+          "kbCreate",
+          "kbUpdate",
+          "kbDelete",
+          "docUpload",
+          "docUpdate",
+          "docDelete",
+          "docReparse",
+          "docCancel",
+          "chunkUpdate"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubOperationReceipt": {
+        "description": "What the server answered for the last attempt.",
+        "properties": {
+          "httpStatus": {
+            "format": "uint16",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "replayed": {
+            "description": "The server answered from its idempotency record instead of creating again.",
+            "type": "boolean"
+          },
+          "requestId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "KnowledgeHubOperationSource": {
+        "description": "Identity of uploaded content: enough to find the document again, never the content.",
+        "properties": {
+          "fileName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "$ref": "#/definitions/KnowledgeHubUploadSourceKind"
+          },
+          "relativePath": {
+            "description": "Path inside the uploaded folder, when the file came from a folder.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sha256": {
+            "description": "Lowercase hex SHA-256 of the bytes sent (file bytes or UTF-8 Markdown).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "size": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "urlHost": {
+            "description": "Host of an imported URL; the full URL is not journaled.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubOperationState": {
+        "description": "Journal state of a write operation.\n\n- `sending`: journaled and handed to the network; an entry left in `sending` by a process that is gone is reported as `unknown`. - `accepted`: the server confirmed the change. - `duplicate`: the server already had the same content and returned the existing item. - `rejected`: the server refused it, or it was never sent; nothing changed. - `unknown`: the receipt was lost; the change may or may not exist. - `reconciled`: an `unknown` operation was checked against the server (see `outcome`).",
+        "enum": [
+          "sending",
+          "accepted",
+          "duplicate",
+          "rejected",
+          "unknown",
+          "reconciled"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubOperationTarget": {
+        "description": "Server objects an operation addresses or produced.",
+        "properties": {
+          "chunkId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "docId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kbId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "KnowledgeHubReconcileOutcome": {
+        "description": "Result of reconciling an operation whose receipt was lost.",
+        "oneOf": [
+          {
+            "description": "The server state shows the change was applied.",
+            "enum": [
+              "applied"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The server state shows the change was not applied; it may be submitted again.",
+            "enum": [
+              "notApplied"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The server state cannot tell (for example, someone else changed the item since).",
+            "enum": [
+              "indeterminate"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "KnowledgeHubUploadSourceKind": {
+        "description": "Where an uploaded document came from.",
+        "enum": [
+          "file",
+          "url",
+          "text"
+        ],
+        "type": "string"
+      }
+    },
+    "description": "`duplicate=true`: the knowledge base already held the same content and `document` is the existing document. `document` is absent when the operation had already settled.",
+    "properties": {
+      "connectionId": {
+        "type": "string"
+      },
+      "connectionRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "document": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/KnowledgeHubDocument"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "duplicate": {
+        "type": "boolean"
+      },
+      "operation": {
+        "$ref": "#/definitions/KnowledgeHubOperation"
+      },
+      "workspaceId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "connectionId",
+      "connectionRevision",
+      "duplicate",
+      "operation",
+      "workspaceId"
+    ],
+    "title": "KnowledgeHubDocUploadResult",
+    "type": "object"
+  },
+  "KnowledgeHubDocWriteResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+      "KnowledgeHubDocument": {
+        "properties": {
+          "chunkCount": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "classification": {
+            "format": "uint8",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "contentHash": {
+            "description": "Server content digest, e.g. `sha256:<hex>`; used to reconcile uploads.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubDocumentError"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fileName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fileSize": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "fileType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "kbId": {
+            "type": "string"
+          },
+          "mimeType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "processedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "progress": {
+            "format": "uint8",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sourceType": {
+            "description": "`file`, `url` or `text`.",
+            "type": "string"
+          },
+          "sourceUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "stage": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "$ref": "#/definitions/KnowledgeHubDocumentStatusKind"
+          },
+          "title": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chunkCount",
+          "classification",
+          "createdAt",
+          "id",
+          "kbId",
+          "sourceType",
+          "status",
+          "title",
+          "updatedAt",
+          "workspaceId"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubDocumentError": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "retryable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "retryable"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubDocumentStatusKind": {
+        "description": "Unified document status. Unknown future server values map to `unknown`.",
+        "enum": [
+          "queued",
+          "processing",
+          "finalizing",
+          "ready",
+          "failed",
+          "cancelled",
+          "deleting",
+          "unknown"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubError": {
+        "description": "Redacted failure detail. Messages never contain credentials or token material.",
+        "properties": {
+          "code": {
+            "$ref": "#/definitions/KnowledgeHubErrorCode"
+          },
+          "endpoint": {
+            "description": "Endpoint family that returned an unexpected shape.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "operationId": {
+            "description": "Write operation this failure belongs to; with reason `unknownOutcome` the operation may have been applied and must be reconciled, never resent blindly.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "description": "Finer machine-readable cause, e.g. `accountLocked`, `httpsRequired`, `revisionMismatch`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retryAfterSecs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "supportedFileTypes": {
+            "description": "File extensions the server accepts, from an unsupported-media-type answer.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "upstreamCode": {
+            "description": "Server error code from its uniform envelope, when one was returned.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "retryable"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubErrorCode": {
+        "description": "Unified failure classes for every knowledge-server operation.",
+        "enum": [
+          "unreachable",
+          "tlsUntrusted",
+          "invalidCredentials",
+          "sessionExpired",
+          "forbidden",
+          "notFound",
+          "conflict",
+          "payloadTooLarge",
+          "rateLimited",
+          "serverError",
+          "incompatibleResponse",
+          "unsupported",
+          "invalidRequest"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubOperation": {
+        "description": "One journaled write operation.",
+        "properties": {
+          "attempts": {
+            "description": "Network attempts, counting an explicit resubmission after reconciliation.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "connectionId": {
+            "type": "string"
+          },
+          "createdAtMs": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubError"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why the operation was rejected or why its outcome is unknown."
+          },
+          "kind": {
+            "$ref": "#/definitions/KnowledgeHubOperationKind"
+          },
+          "label": {
+            "description": "Display label chosen by the user: knowledge base name, document title or file name.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "operationId": {
+            "type": "string"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubReconcileOutcome"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set once a lost receipt was reconciled."
+          },
+          "priorDigest": {
+            "description": "Digest of the object before the change, when the request was conditional.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "receipt": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubOperationReceipt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requestDigest": {
+            "description": "Digest of the requested change, compared with the server object when a lost receipt is reconciled (`sha256:<hex>` of edited chunk content, or of the canonical fields).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/KnowledgeHubOperationSource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "$ref": "#/definitions/KnowledgeHubOperationState"
+          },
+          "target": {
+            "$ref": "#/definitions/KnowledgeHubOperationTarget"
+          },
+          "updatedAtMs": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "attempts",
+          "connectionId",
+          "createdAtMs",
+          "kind",
+          "operationId",
+          "state",
+          "target",
+          "updatedAtMs",
+          "workspaceId"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubOperationKind": {
+        "description": "What a write operation does on the knowledge server.",
+        "enum": [
+          "kbCreate",
+          "kbUpdate",
+          "kbDelete",
+          "docUpload",
+          "docUpdate",
+          "docDelete",
+          "docReparse",
+          "docCancel",
+          "chunkUpdate"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubOperationReceipt": {
+        "description": "What the server answered for the last attempt.",
+        "properties": {
+          "httpStatus": {
+            "format": "uint16",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "replayed": {
+            "description": "The server answered from its idempotency record instead of creating again.",
+            "type": "boolean"
+          },
+          "requestId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "KnowledgeHubOperationSource": {
+        "description": "Identity of uploaded content: enough to find the document again, never the content.",
+        "properties": {
+          "fileName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "$ref": "#/definitions/KnowledgeHubUploadSourceKind"
+          },
+          "relativePath": {
+            "description": "Path inside the uploaded folder, when the file came from a folder.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sha256": {
+            "description": "Lowercase hex SHA-256 of the bytes sent (file bytes or UTF-8 Markdown).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "size": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "urlHost": {
+            "description": "Host of an imported URL; the full URL is not journaled.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "type": "object"
+      },
+      "KnowledgeHubOperationState": {
+        "description": "Journal state of a write operation.\n\n- `sending`: journaled and handed to the network; an entry left in `sending` by a process that is gone is reported as `unknown`. - `accepted`: the server confirmed the change. - `duplicate`: the server already had the same content and returned the existing item. - `rejected`: the server refused it, or it was never sent; nothing changed. - `unknown`: the receipt was lost; the change may or may not exist. - `reconciled`: an `unknown` operation was checked against the server (see `outcome`).",
+        "enum": [
+          "sending",
+          "accepted",
+          "duplicate",
+          "rejected",
+          "unknown",
+          "reconciled"
+        ],
+        "type": "string"
+      },
+      "KnowledgeHubOperationTarget": {
+        "description": "Server objects an operation addresses or produced.",
+        "properties": {
+          "chunkId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "docId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kbId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "KnowledgeHubReconcileOutcome": {
+        "description": "Result of reconciling an operation whose receipt was lost.",
+        "oneOf": [
+          {
+            "description": "The server state shows the change was applied.",
+            "enum": [
+              "applied"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The server state shows the change was not applied; it may be submitted again.",
+            "enum": [
+              "notApplied"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The server state cannot tell (for example, someone else changed the item since).",
+            "enum": [
+              "indeterminate"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "KnowledgeHubUploadSourceKind": {
+        "description": "Where an uploaded document came from.",
+        "enum": [
+          "file",
+          "url",
+          "text"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "connectionId": {
+        "type": "string"
+      },
+      "connectionRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "document": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/KnowledgeHubDocument"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "operation": {
+        "$ref": "#/definitions/KnowledgeHubOperation"
+      },
+      "workspaceId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "connectionId",
+      "connectionRevision",
+      "operation",
+      "workspaceId"
+    ],
+    "title": "KnowledgeHubDocWriteResult",
+    "type": "object"
+  }
+}
