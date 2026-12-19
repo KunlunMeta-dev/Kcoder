@@ -1,0 +1,274 @@
+{
+  "StandaloneThreadCheckEntry": [
+    {
+      "decoded": {
+        "threadId": "anchor_1",
+        "workspacePath": "/owned/Documents/KCoder/2026-12-12/new-chat-9fedc102"
+      },
+      "name": "checked",
+      "value": {
+        "threadId": "anchor_1",
+        "workspacePath": "/owned/Documents/KCoder/2026-12-12/new-chat-9fedc102"
+      }
+    }
+  ],
+  "StandaloneThreadCheckParams": [
+    {
+      "decoded": {
+        "anchors": [
+          "anchor_1",
+          "anchor_2"
+        ],
+        "threadId": "requested"
+      },
+      "name": "known-anchors",
+      "value": {
+        "anchors": [
+          "anchor_1",
+          "anchor_2"
+        ],
+        "threadId": "requested"
+      }
+    }
+  ],
+  "StandaloneThreadCheckResult": [
+    {
+      "decoded": {
+        "checked": [],
+        "threadId": "requested"
+      },
+      "name": "empty-fallback",
+      "value": {
+        "checked": [],
+        "threadId": "requested"
+      }
+    },
+    {
+      "decoded": {
+        "checked": [
+          {
+            "threadId": "anchor_1",
+            "workspacePath": "/owned/Documents/KCoder/2026-12-12/new-chat-9fedc102"
+          }
+        ],
+        "threadId": "requested"
+      },
+      "name": "one-directory",
+      "value": {
+        "checked": [
+          {
+            "threadId": "anchor_1",
+            "workspacePath": "/owned/Documents/KCoder/2026-12-12/new-chat-9fedc102"
+          }
+        ],
+        "threadId": "requested"
+      }
+    }
+  ],
+  "StandaloneThreadListParams": [
+    {
+      "decoded": {},
+      "name": "default-page",
+      "value": {}
+    },
+    {
+      "decoded": {
+        "cursor": "opaque-page_2",
+        "limit": 64
+      },
+      "name": "opaque-page",
+      "value": {
+        "cursor": "opaque-page_2",
+        "limit": 64
+      }
+    },
+    {
+      "decoded": {},
+      "name": "nullable-options",
+      "value": {
+        "cursor": null,
+        "limit": null
+      }
+    }
+  ],
+  "StandaloneThreadListResult": [
+    {
+      "decoded": {
+        "completeness": "complete",
+        "issueCount": 0,
+        "items": [],
+        "scannedProjects": 0
+      },
+      "name": "empty-last-page",
+      "value": {
+        "completeness": "complete",
+        "issueCount": 0,
+        "items": [],
+        "scannedProjects": 0
+      }
+    },
+    {
+      "decoded": {
+        "completeness": "partial",
+        "issueCount": 2,
+        "items": [
+          {
+            "threadId": "standalone_1",
+            "updatedAtMs": 123,
+            "workspacePath": "/owned/standalone/工作区"
+          }
+        ],
+        "nextCursor": "opaque-page_2",
+        "scannedProjects": 7
+      },
+      "name": "partial-page",
+      "value": {
+        "completeness": "partial",
+        "issueCount": 2,
+        "items": [
+          {
+            "threadId": "standalone_1",
+            "updatedAtMs": 123,
+            "workspacePath": "/owned/standalone/工作区"
+          }
+        ],
+        "nextCursor": "opaque-page_2",
+        "scannedProjects": 7
+      }
+    }
+  ],
+  "StandaloneThreadSummary": [
+    {
+      "decoded": {
+        "threadId": "standalone_1",
+        "updatedAtMs": 123,
+        "workspacePath": "/owned/standalone/工作区"
+      },
+      "name": "minimal-unix",
+      "value": {
+        "threadId": "standalone_1",
+        "updatedAtMs": 123,
+        "workspacePath": "/owned/standalone/工作区"
+      }
+    },
+    {
+      "decoded": {
+        "archivedAt": "2026-12-12T04:56:07Z",
+        "threadId": "standalone_1",
+        "title": "测试会话",
+        "updatedAtMs": 123,
+        "workspacePath": "C:\\Users\\ordinary\\workspace"
+      },
+      "name": "windows-unicode-title",
+      "value": {
+        "archivedAt": "2026-12-12T04:56:07Z",
+        "threadId": "standalone_1",
+        "title": "测试会话",
+        "updatedAtMs": 123,
+        "workspacePath": "C:\\Users\\ordinary\\workspace"
+      }
+    }
+  ],
+  "ThreadWorkspaceHintV1": [
+    {
+      "decoded": {
+        "workspacePath": "/owned/old-workspace"
+      },
+      "name": "unix",
+      "value": {
+        "workspacePath": "/owned/old-workspace"
+      }
+    },
+    {
+      "decoded": {
+        "workspacePath": "C:\\Users\\ordinary\\workspace"
+      },
+      "name": "windows",
+      "value": {
+        "workspacePath": "C:\\Users\\ordinary\\workspace"
+      }
+    }
+  ],
+  "ThreadWorkspaceLookupCompleteness": [
+    {
+      "decoded": "complete",
+      "name": "complete",
+      "value": "complete"
+    },
+    {
+      "decoded": "partial",
+      "name": "partial",
+      "value": "partial"
+    }
+  ],
+  "ThreadWorkspaceLookupParams": [
+    {
+      "decoded": {
+        "threadId": "old_1"
+      },
+      "name": "old-thread",
+      "value": {
+        "threadId": "old_1"
+      }
+    },
+    {
+      "decoded": {
+        "cursor": "opaque-page",
+        "limit": 64,
+        "threadId": "old_1"
+      },
+      "name": "opaque-page",
+      "value": {
+        "cursor": "opaque-page",
+        "limit": 64,
+        "threadId": "old_1"
+      }
+    }
+  ],
+  "ThreadWorkspaceLookupResult": [
+    {
+      "decoded": {
+        "candidates": [],
+        "completeness": "complete",
+        "issueCount": 0,
+        "scannedProjects": 0,
+        "threadId": "old_1"
+      },
+      "name": "empty",
+      "value": {
+        "candidates": [],
+        "completeness": "complete",
+        "issueCount": 0,
+        "scannedProjects": 0,
+        "threadId": "old_1"
+      }
+    },
+    {
+      "decoded": {
+        "candidates": [
+          {
+            "workspacePath": "/owned/old"
+          }
+        ],
+        "completeness": "partial",
+        "issueCount": 1,
+        "nextCursor": "page-2",
+        "scannedProjects": 64,
+        "threadId": "old_1"
+      },
+      "name": "partial-page",
+      "value": {
+        "candidates": [
+          {
+            "workspacePath": "/owned/old"
+          }
+        ],
+        "completeness": "partial",
+        "issueCount": 1,
+        "nextCursor": "page-2",
+        "scannedProjects": 64,
+        "threadId": "old_1"
+      }
+    }
+  ]
+}

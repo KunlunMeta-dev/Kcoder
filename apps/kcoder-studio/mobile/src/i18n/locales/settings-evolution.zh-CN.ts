@@ -1,0 +1,18 @@
+export const zhCN: Record<string, string> = {
+  "evolution.title": "自进化",
+  "evolution.loading": "正在加载自进化状态…",
+  "evolution.load_failed": "无法加载此目标的自进化状态。",
+  "evolution.enabled": "已开启",
+  "evolution.disabled": "已关闭",
+  "evolution.mode_observe": "只记录反馈",
+  "evolution.mode_propose": "学习并提出修改",
+  "evolution.mode_auto": "学习并自动应用",
+  "evolution.reason_training_mode": "训练模式下已暂停。",
+  "evolution.reason_project_disabled": "当前项目的设置已将其关闭。",
+  "evolution.reason_model_unavailable": "所选模型不可用，已暂停。",
+  "evolution.reason_usage_limit": "本月用量已达上限，已暂停。",
+  "evolution.counts": "已开启的学习对象：{types} 类 · 已学条目：{learned} · 待处理提案：{pending}",
+  "evolution.read_only": "请在桌面端 KCoder Studio 中修改自进化设置。",
+  "evolution.project_scope_data_root_inside_project": "进化数据目录位于项目内，已跳过项目范围的学习。",
+  "evolution.project_scope_unavailable": "项目存储不可用，已跳过项目范围的学习。",
+};

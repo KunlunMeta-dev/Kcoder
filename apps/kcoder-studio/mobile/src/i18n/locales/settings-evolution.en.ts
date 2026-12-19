@@ -1,0 +1,18 @@
+export const en: Record<string, string> = {
+  "evolution.title": "Self-evolution",
+  "evolution.loading": "Loading self-evolution status…",
+  "evolution.load_failed": "Could not load the self-evolution status for this target.",
+  "evolution.enabled": "On",
+  "evolution.disabled": "Off",
+  "evolution.mode_observe": "Only record feedback",
+  "evolution.mode_propose": "Learn and propose changes",
+  "evolution.mode_auto": "Learn and apply automatically",
+  "evolution.reason_training_mode": "Paused while training mode is on.",
+  "evolution.reason_project_disabled": "Turned off by the current project's settings.",
+  "evolution.reason_model_unavailable": "Paused because the selected model is unavailable.",
+  "evolution.reason_usage_limit": "Paused because this month's usage limit was reached.",
+  "evolution.counts": "Learning types on: {types} · learned items: {learned} · pending proposals: {pending}",
+  "evolution.read_only": "Change self-evolution settings in KCoder Studio on desktop.",
+  "evolution.project_scope_data_root_inside_project": "Project-scope learning is skipped because the evolution data directory is inside the project.",
+  "evolution.project_scope_unavailable": "Project-scope learning is skipped because project storage is unavailable.",
+};

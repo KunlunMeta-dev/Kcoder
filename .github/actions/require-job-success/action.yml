@@ -1,0 +1,9 @@
+name: Require successful jobs
+description: Fail unless every direct dependency completed successfully.
+inputs:
+  results:
+    description: JSON serialization of the GitHub Actions needs context.
+    required: true
+runs:
+  using: node24
+  main: index.cjs

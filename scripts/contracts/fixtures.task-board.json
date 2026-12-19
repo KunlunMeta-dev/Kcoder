@@ -1,0 +1,101 @@
+{
+  "TaskBoardRequest": {
+    "valid": [
+      { "name": "current-workspace-default", "value": {} },
+      {
+        "name": "authorized-workspace-selector",
+        "value": {
+          "scope": { "kind": "workspace", "targetId": "host-a", "workspaceId": "project-a" },
+          "states": ["waiting", "replyCompleted"],
+          "updatedFromMs": 100,
+          "updatedBeforeMs": 200,
+          "limit": 10
+        }
+      },
+      { "name": "visible-across-targets", "value": { "scope": { "kind": "visible" } } }
+    ],
+    "invalid": [
+      { "name": "model-supplied-source", "value": { "sourceThreadId": "another" } },
+      { "name": "forged-visible-selector", "value": { "scope": { "kind": "visible", "targetId": "host-a" } } },
+      { "name": "unsupported-state", "value": { "states": ["maybeCompleted"] } }
+    ]
+  },
+  "TaskBoardResult": {
+    "valid": [
+      {
+        "name": "partial-distinct-from-empty",
+        "value": {
+          "coverage": "partial",
+          "scopes": [
+            {
+              "workspace": { "targetId": "host-b", "workspaceId": "project-b" },
+              "status": "unavailable",
+              "observedAtMs": null
+            }
+          ],
+          "items": [],
+          "nextCursor": null
+        }
+      }
+    ],
+    "invalid": [
+      { "name": "missing-coverage", "value": { "scopes": [], "items": [] } }
+    ]
+  },
+  "TaskBoardEndpointRequest": {
+    "valid": [
+      {
+        "name": "reauthorize-workspace",
+        "value": {
+          "sourceThreadId": "source",
+          "workspace": { "targetId": "host-b", "workspaceId": "project-b" },
+          "request": { "scope": { "kind": "visible" } },
+          "verifyOnly": true
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "no-fabricated-profile",
+        "value": { "sourceThreadId": "source", "request": {}, "profile": "/private" }
+      }
+    ]
+  },
+  "TaskBoardEndpointResult": {
+    "valid": [
+      {
+        "name": "authorized-workspace-row",
+        "value": {
+          "workspace": { "targetId": "host-b", "workspaceId": "project-b" },
+          "status": "observed",
+          "observedAtMs": 300,
+          "items": [
+            {
+              "threadId": "original",
+              "address": { "targetId": "host-b", "workspaceId": "project-b", "threadId": "original" },
+              "title": "Owned work",
+              "updatedAtMs": 200,
+              "state": "waiting",
+              "stateReason": "answer",
+              "latestTurnStatus": null,
+              "goal": { "availability": "unavailable" },
+              "pendingApprovals": null,
+              "pendingQuestions": 1,
+              "work": null
+            }
+          ]
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "unknown-endpoint-result",
+        "value": {
+          "workspace": { "targetId": "host-b", "workspaceId": "project-b" },
+          "status": "maybe",
+          "items": []
+        }
+      }
+    ]
+  }
+}

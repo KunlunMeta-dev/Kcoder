@@ -1,0 +1,45 @@
+import type { WorkspaceFileApi, WorkspaceTextFileResponse } from '@/types/workspace-files'
+import { MAX_HTML_PREVIEW_BYTES } from '../../../shared/workspaceFileFormats.mjs'
+import { workspaceFileChangedError } from './workspace-file-chunk-revision'
+import i18n from '@/i18n'
+
+// The ordinary text RPC is a preview prefix. For larger HTML, start again at
+// byte zero so a split UTF-8 character or a text-prefix hash cannot enter the document.
+export async function readWorkspaceHtmlPreview(
+  api: Pick<WorkspaceFileApi, 'readWorkspaceTextFile' | 'readWorkspaceFileChunk'>,
+  deviceId: string,
+  path: string,
+  workspace: [] | [string],
+  current: () => boolean,
+): Promise<WorkspaceTextFileResponse> {
+  const file = await api.readWorkspaceTextFile(deviceId, path, ...workspace)
+  if (!file.truncated || !current() || !api.readWorkspaceFileChunk || file.size > MAX_HTML_PREVIEW_BYTES)
+    return file
+  if (!Number.isSafeInteger(file.size) || file.size <= 0) throw workspaceFileChangedError()
+
+  const bytes = new Uint8Array(file.size)
+  let offset = 0
+  let revision: string | undefined
+  while (offset < file.size) {
+    const chunk = await api.readWorkspaceFileChunk(deviceId, path, offset, revision, ...workspace)
+    if (!current()) throw new DOMException('HTML preview closed', 'AbortError')
+    if (chunk.path !== file.path || chunk.name !== file.name || chunk.size !== file.size ||
+        (chunk.modifiedAt ?? null) !== (file.modifiedAt ?? null) || chunk.offset !== offset ||
+        (offset > 0 && chunk.revision !== revision) ||
+        chunk.contentBase64.length > Math.ceil((file.size - offset) / 3) * 4)
+      throw workspaceFileChangedError()
+    revision = chunk.revision
+    const decoded = atob(chunk.contentBase64)
+    const end = offset + decoded.length
+    if (!decoded.length || end > file.size || chunk.eof !== (end === file.size))
+      throw workspaceFileChangedError()
+    for (let i = 0; i < decoded.length; i++) bytes[offset + i] = decoded.charCodeAt(i)
+    offset = end
+  }
+  try {
+    const content = new TextDecoder('utf-8', { fatal: true }).decode(bytes)
+    return { ...file, content, editable: false, revision: '', truncated: false }
+  } catch {
+    throw new Error(i18n.t('common:workbench.external_file_invalid_utf8'))
+  }
+}
