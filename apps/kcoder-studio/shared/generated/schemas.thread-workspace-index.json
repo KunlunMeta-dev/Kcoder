@@ -1,0 +1,419 @@
+{
+  "StandaloneThreadCheckEntry": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "A checked anchor describes one observed directory, without an authorization grant.",
+    "properties": {
+      "threadId": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "type": "string"
+      },
+      "workspacePath": {
+        "maxLength": 4096,
+        "minLength": 1,
+        "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]+$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "threadId",
+      "workspacePath"
+    ],
+    "title": "StandaloneThreadCheckEntry",
+    "type": "object"
+  },
+  "StandaloneThreadCheckParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "A Gateway may ask about previously observed thread IDs, never caller-selected paths.",
+    "properties": {
+      "anchors": {
+        "items": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "type": "string"
+        },
+        "maxItems": 64,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "threadId": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "anchors",
+      "threadId"
+    ],
+    "title": "StandaloneThreadCheckParams",
+    "type": "object"
+  },
+  "StandaloneThreadCheckResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "StandaloneThreadCheckEntry": {
+        "additionalProperties": false,
+        "description": "A checked anchor describes one observed directory, without an authorization grant.",
+        "properties": {
+          "threadId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "type": "string"
+          },
+          "workspacePath": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "threadId",
+          "workspacePath"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "checked": {
+        "items": {
+          "$ref": "#/definitions/StandaloneThreadCheckEntry"
+        },
+        "maxItems": 64,
+        "type": "array"
+      },
+      "threadId": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "checked",
+      "threadId"
+    ],
+    "title": "StandaloneThreadCheckResult",
+    "type": "object"
+  },
+  "StandaloneThreadListParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "Page the selected profile's Studio-generated chat directories. Callers cannot supply a directory or choose a different account.",
+    "properties": {
+      "cursor": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "limit": {
+        "format": "uint32",
+        "maximum": 64,
+        "minimum": 1,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "searchQuery": {
+        "description": "Optional candidate filter for an explicit search. Responses remain metadata only; a candidate still requires a workspace-bound read.",
+        "maxLength": 256,
+        "minLength": 1,
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "title": "StandaloneThreadListParams",
+    "type": "object"
+  },
+  "StandaloneThreadListResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "StandaloneThreadSummary": {
+        "additionalProperties": false,
+        "description": "Display metadata only. Opening a chat still requires an independent, current workspace-bound thread read.",
+        "properties": {
+          "archivedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "threadId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "updatedAtMs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "workspacePath": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "threadId",
+          "updatedAtMs",
+          "workspacePath"
+        ],
+        "type": "object"
+      },
+      "ThreadWorkspaceLookupCompleteness": {
+        "enum": [
+          "complete",
+          "partial"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "completeness": {
+        "$ref": "#/definitions/ThreadWorkspaceLookupCompleteness"
+      },
+      "issueCount": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "items": {
+        "items": {
+          "$ref": "#/definitions/StandaloneThreadSummary"
+        },
+        "maxItems": 64,
+        "type": "array"
+      },
+      "nextCursor": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "scannedProjects": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "completeness",
+      "issueCount",
+      "items",
+      "scannedProjects"
+    ],
+    "title": "StandaloneThreadListResult",
+    "type": "object"
+  },
+  "StandaloneThreadSummary": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "Display metadata only. Opening a chat still requires an independent, current workspace-bound thread read.",
+    "properties": {
+      "archivedAt": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "threadId": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "type": "string"
+      },
+      "title": {
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "updatedAtMs": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "workspacePath": {
+        "maxLength": 4096,
+        "minLength": 1,
+        "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]+$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "threadId",
+      "updatedAtMs",
+      "workspacePath"
+    ],
+    "title": "StandaloneThreadSummary",
+    "type": "object"
+  },
+  "ThreadWorkspaceHintV1": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "workspacePath": {
+        "maxLength": 4096,
+        "minLength": 1,
+        "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]+$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "workspacePath"
+    ],
+    "title": "ThreadWorkspaceHintV1",
+    "type": "object"
+  },
+  "ThreadWorkspaceLookupCompleteness": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "enum": [
+      "complete",
+      "partial"
+    ],
+    "title": "ThreadWorkspaceLookupCompleteness",
+    "type": "string"
+  },
+  "ThreadWorkspaceLookupParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "cursor": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "limit": {
+        "format": "uint32",
+        "maximum": 64,
+        "minimum": 1,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "threadId": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "threadId"
+    ],
+    "title": "ThreadWorkspaceLookupParams",
+    "type": "object"
+  },
+  "ThreadWorkspaceLookupResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "ThreadWorkspaceHintV1": {
+        "additionalProperties": false,
+        "properties": {
+          "workspacePath": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspacePath"
+        ],
+        "type": "object"
+      },
+      "ThreadWorkspaceLookupCompleteness": {
+        "enum": [
+          "complete",
+          "partial"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "candidates": {
+        "items": {
+          "$ref": "#/definitions/ThreadWorkspaceHintV1"
+        },
+        "maxItems": 64,
+        "type": "array"
+      },
+      "completeness": {
+        "$ref": "#/definitions/ThreadWorkspaceLookupCompleteness"
+      },
+      "issueCount": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "nextCursor": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "scannedProjects": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "threadId": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "candidates",
+      "completeness",
+      "issueCount",
+      "scannedProjects",
+      "threadId"
+    ],
+    "title": "ThreadWorkspaceLookupResult",
+    "type": "object"
+  }
+}

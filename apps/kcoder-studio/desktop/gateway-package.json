@@ -1,0 +1,6 @@
+{
+  "name": "@kcoder/studio-gateway-runtime",
+  "version": "2.0.69",
+  "private": true,
+  "type": "module"
+}

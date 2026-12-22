@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "csp": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'",
+  "documentSha256": "ecea92c9adcabe0024f4e0b4c1f80814d73a4f2b68d925628673cfe2d2050bdc",
+  "runtimeSha256": "836d63f56b8416427ad8886dfee39a9204c2b200a3580c8388ee649607b20b22",
+  "requiresNativeProcessAuthorization": true
+}

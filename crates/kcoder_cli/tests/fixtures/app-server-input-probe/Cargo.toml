@@ -1,0 +1,22 @@
+[package]
+name = "kcoder-app-server-input-probe"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+anyhow = "=1.0.102"
+kcoder_app_protocol = { path = "../../../../kcoder_app_protocol" }
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.154"
+tokio = { version = "=1.52.3", features = ["full"] }
+tokio-util = { version = "=0.7.18", features = ["rt"] }
+
+[profile.dev]
+debug = 1
+
+[profile.test]
+debug = 1
+incremental = false

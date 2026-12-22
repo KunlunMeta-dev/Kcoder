@@ -1,0 +1,88 @@
+name: Publish a verified release asset
+
+on:
+  workflow_call:
+    inputs:
+      artifact-id:
+        description: ID returned by upload-artifact in this workflow run
+        required: true
+        type: string
+      filename:
+        description: Basename of the single file in the uploaded artifact
+        required: true
+        type: string
+      sha256:
+        description: Lowercase SHA-256 of the release file before upload
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate release artifact identity
+        id: identity
+        env:
+          ARTIFACT_ID: ${{ inputs.artifact-id }}
+          ASSET_NAME: ${{ inputs.filename }}
+          ASSET_SHA256: ${{ inputs.sha256 }}
+        run: |
+          node --input-type=module <<'EOF'
+          import { appendFile } from 'node:fs/promises';
+          const { ARTIFACT_ID, ASSET_NAME, ASSET_SHA256, GITHUB_OUTPUT, GITHUB_REF_TYPE } = process.env;
+          if (GITHUB_REF_TYPE !== 'tag') throw new Error('Release publication requires a tag ref');
+          if (!/^[1-9][0-9]*$/.test(ARTIFACT_ID ?? '') || !Number.isSafeInteger(Number(ARTIFACT_ID))) {
+            throw new Error('Expected a single workflow artifact ID');
+          }
+          if (!/^[A-Za-z0-9](?:[A-Za-z0-9._+-]{0,253}[A-Za-z0-9])?$/.test(ASSET_NAME ?? '')) {
+            throw new Error('Expected a safe release asset basename');
+          }
+          if (!/^[a-f0-9]{64}$/.test(ASSET_SHA256 ?? '')) {
+            throw new Error('Expected the SHA-256 of the release asset');
+          }
+          await appendFile(GITHUB_OUTPUT, `artifact-id=${ARTIFACT_ID}\nfilename=${ASSET_NAME}\nsha256=${ASSET_SHA256}\n`);
+          EOF
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ steps.identity.outputs.artifact-id }}
+          path: artifacts
+          merge-multiple: true
+      - name: Verify downloaded release asset
+        id: verify
+        env:
+          ASSET_NAME: ${{ steps.identity.outputs.filename }}
+          ASSET_SHA256: ${{ steps.identity.outputs.sha256 }}
+        run: |
+          node --input-type=module <<'EOF'
+          import { appendFile, readdir } from 'node:fs/promises';
+          import { constants, createReadStream } from 'node:fs';
+          import { createHash } from 'node:crypto';
+          const { ASSET_NAME, ASSET_SHA256, GITHUB_OUTPUT } = process.env;
+          const entries = await readdir('artifacts', { withFileTypes: true });
+          if (entries.length !== 1 || entries[0].name !== ASSET_NAME || !entries[0].isFile()) {
+            throw new Error('Downloaded artifact must contain exactly the named release file');
+          }
+          const path = `artifacts/${ASSET_NAME}`;
+          const hash = createHash('sha256');
+          for await (const chunk of createReadStream(path, { flags: constants.O_RDONLY | constants.O_NOFOLLOW })) {
+            hash.update(chunk);
+          }
+          const actual = hash.digest('hex');
+          if (actual !== ASSET_SHA256) {
+            throw new Error('Downloaded release asset differs from the verified build output');
+          }
+          console.log(`Verified release asset SHA-256: ${actual}`);
+          await appendFile(GITHUB_OUTPUT, `path=${path}\n`);
+          EOF
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        with:
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: ${{ steps.verify.outputs.path }}

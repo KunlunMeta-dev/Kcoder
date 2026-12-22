@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"group-code-cache","version":1,"description":"Catalog service cache change with concurrency and cancellation requirements.","tags":["group-chat","code","real-model"],"materializer":"copy","expectedFaults":["No request deduplication","Invalidation cannot fence old loaders","Caller cancellation is ignored","Composite cache keys may collide"]}

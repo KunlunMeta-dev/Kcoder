@@ -1,0 +1,17 @@
+{
+  "slotHours":2,"deadlineSlot":6,"budget":2500,
+  "people":[
+    {"id":"an","name":"安","skills":["backend","ops"],"hourlyRate":180,"availableSlots":[0,1,3,4,5]},
+    {"id":"bo","name":"柏","skills":["frontend","qa"],"hourlyRate":150,"availableSlots":[1,2,3,4,5]},
+    {"id":"chen","name":"陈","skills":["ops","qa"],"hourlyRate":120,"availableSlots":[0,1,2,3,4]}
+  ],
+  "tasks":[
+    {"id":"A","name":"备份与恢复点","skill":"ops","durationSlots":1,"dependsOn":[]},
+    {"id":"D","name":"后端扫码功能","skill":"backend","durationSlots":2,"dependsOn":[]},
+    {"id":"B","name":"数据库迁移","skill":"backend","durationSlots":1,"dependsOn":["A"]},
+    {"id":"E","name":"前端适配","skill":"frontend","durationSlots":1,"dependsOn":["D"]},
+    {"id":"F","name":"负载验证","skill":"qa","durationSlots":1,"dependsOn":["D"]},
+    {"id":"C","name":"迁移冒烟","skill":"qa","durationSlots":1,"dependsOn":["B"]},
+    {"id":"G","name":"操作手册与交接","skill":"ops","durationSlots":1,"dependsOn":["C","E","F"]}
+  ]
+}
