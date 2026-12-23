@@ -162,16 +162,22 @@ function createWorkspaceTreeModel({
     })
   })
 
+  const expandedTreePaths = new Set<string>()
+  for (const path of expandedPaths) {
+    const relativePath = relativeWorkspacePath(rootPath, path)
+    if (relativePath) expandedTreePaths.add(`${relativePath}/`)
+  }
+
   searchEntries.forEach(entry => {
     const relativePath = relativeWorkspacePath(rootPath, entry.path)
     const segments = relativePath.split('/').filter(Boolean)
     for (let index = 1; index < segments.length; index += 1) {
       const ancestorRelativePath = segments.slice(0, index).join('/')
-      const ancestorPath = `${normalizeWorkspacePath(rootPath)}/${ancestorRelativePath}`
+      expandedTreePaths.add(`${ancestorRelativePath}/`)
       if (!entriesByCanonicalTreePath.has(ancestorRelativePath)) {
         entriesByCanonicalTreePath.set(ancestorRelativePath, {
           name: segments[index - 1],
-          path: ancestorPath,
+          path: `${normalizeWorkspacePath(rootPath)}/${ancestorRelativePath}`,
           isDirectory: true,
           size: 0,
         })
@@ -192,20 +198,6 @@ function createWorkspaceTreeModel({
     })
     .sort((left, right) => left.localeCompare(right))
 
-  const expandedTreePaths = Array.from(expandedPaths)
-    .map(path => {
-      const relativePath = relativeWorkspacePath(rootPath, path)
-      return relativePath ? `${relativePath.replace(/\/+$/, '')}/` : null
-    })
-    .filter((path): path is string => Boolean(path))
-
-  searchEntries.forEach(entry => {
-    const segments = relativeWorkspacePath(rootPath, entry.path).split('/').filter(Boolean)
-    for (let index = 1; index < segments.length; index += 1) {
-      expandedTreePaths.push(`${segments.slice(0, index).join('/')}/`)
-    }
-  })
-
   const activeTreePath = relativeWorkspacePath(rootPath, activeDirectoryPath)
   const selectedRelativePath = selectedPath ? relativeWorkspacePath(rootPath, selectedPath) : null
   const selectedTreePath = selectedRelativePath
@@ -220,7 +212,7 @@ function createWorkspaceTreeModel({
     paths: treePaths,
     entryByTreePath,
     selectedTreePath,
-    expandedTreePaths,
+    expandedTreePaths: Array.from(expandedTreePaths),
   }
 }
 

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { describe, expect, test, vi } from 'vitest'
 import '@/i18n'
 import { WorkspaceFileTree } from './WorkspaceFileTree'
@@ -15,6 +15,7 @@ type ContextMenuOnOpen = (
 // Pierre renders rows and the context-menu slot inside a Preact shadow root that jsdom does not
 // populate, so the composition callback is captured here instead of right-clicking a rendered row.
 const pierreTreesMock = vi.hoisted(() => ({
+  expandedPaths: [] as string[],
   contextMenuOnOpen: null as ContextMenuOnOpen | null,
 }))
 
@@ -22,7 +23,11 @@ vi.mock('@pierre/trees/react', () => ({
   FileTree: (props: React.HTMLAttributes<HTMLDivElement> & { 'data-testid'?: string }) => (
     <div data-testid={props['data-testid']} onClickCapture={props.onClickCapture} />
   ),
-  useFileTree: (options: { composition?: { contextMenu?: { onOpen?: ContextMenuOnOpen } } }) => {
+  useFileTree: (options: {
+    initialExpandedPaths: string[]
+    composition?: { contextMenu?: { onOpen?: ContextMenuOnOpen } }
+  }) => {
+    pierreTreesMock.expandedPaths = options.initialExpandedPaths
     pierreTreesMock.contextMenuOnOpen = options.composition?.contextMenu?.onOpen ?? null
 
     return {
@@ -100,6 +105,36 @@ describe('WorkspaceFileTree', () => {
     row.dataset.itemPath = next.name
     fireEvent.click(row, { composed: true })
     expect(open).toHaveBeenCalledExactlyOnceWith(file)
+  })
+
+  test('expands shared search ancestors once, preserving existing expansion order', async () => {
+    const root = '/workspace/project'
+    const matches = ['src/lib/a.ts', 'src/lib/b.ts', 'src/ui/c.ts'].map(path => ({
+      name: path.split('/').at(-1)!,
+      path: root + '/' + path,
+      isDirectory: false,
+      size: 1,
+    }))
+    render(
+      <WorkspaceFileTree
+        rootPath={root}
+        activeDirectoryPath={root}
+        entriesByPath={{}}
+        expandedPaths={new Set([root + '/docs', root + '/src'])}
+        selectedPath={null}
+        loadingPaths={new Set()}
+        error={null}
+        onOpenDirectory={vi.fn()}
+        onOpenFile={vi.fn()}
+        onRefresh={vi.fn()}
+        onSearch={vi.fn().mockResolvedValue(matches)}
+      />
+    )
+
+    fireEvent.change(screen.getByTestId('workspace-file-search-input'), { target: { value: '.ts' } })
+    await waitFor(() => {
+      expect(pierreTreesMock.expandedPaths).toEqual(['docs/', 'src/', 'src/lib/', 'src/ui/'])
+    })
   })
 
   test('uses Pierre tree for large directory listings', async () => {
