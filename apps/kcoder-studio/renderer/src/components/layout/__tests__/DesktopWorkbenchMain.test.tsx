@@ -1262,6 +1262,44 @@ describe('DesktopWorkbenchLayout', () => {
     await waitFor(() => expect(getWorkspaceCodeViewText()).toContain('export const add'))
   })
 
+  test.each(['file', 'directory'])(
+    'shows the %s creation destination when search hides the selected folder',
+    async kind => {
+      const user = userEvent.setup()
+      const root = '/workspace/' + 'project'.repeat(15)
+      const folder = { name: 'src', path: root + '/src', isDirectory: true, size: 0 }
+      const listWorkspaceEntries = vi.fn(async (_deviceId: string, path: string) => ({
+        path,
+        entries: path === root ? [folder] : [],
+      }))
+
+      render(
+        <FileWorkspacePanel
+          target={{
+            deviceId: 'workspace-cloud-device',
+            path: root,
+            source: 'project',
+            workspaceSource: 'remote',
+          }}
+          workspaceFileApi={{
+            listWorkspaceEntries,
+            searchWorkspaceEntries: vi.fn().mockResolvedValue({ files: [] }),
+            createWorkspaceTextFile: vi.fn(),
+            createWorkspaceDirectory: vi.fn(),
+          }}
+          onAddCodeComment={vi.fn()}
+        />
+      )
+
+      await user.click(await screen.findByText('src'))
+      await user.type(screen.getByTestId('workspace-file-search-input'), 'missing')
+      await screen.findByTestId('workspace-file-search-empty')
+      expect(screen.queryByText('src')).not.toBeInTheDocument()
+      await user.click(screen.getByTestId(`workspace-file-create-${kind}-button`))
+      expect(screen.getByRole('dialog')).toHaveTextContent(folder.path)
+    }
+  )
+
   test('workspace file search shows an empty result and restores the tree when cleared', async () => {
     const user = userEvent.setup()
     const listWorkspaceEntries = vi.fn().mockResolvedValue({

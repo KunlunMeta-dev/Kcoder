@@ -88,7 +88,9 @@ function TextInputDialogContent({
           </button>
         </div>
         {description && (
-          <p className="mt-2 text-sm leading-[18px] text-text-secondary">{description}</p>
+          <p className="mt-2 max-h-32 overflow-y-auto text-sm leading-[18px] text-text-secondary [overflow-wrap:anywhere]">
+            {description}
+          </p>
         )}
         <label className="mt-5 block text-sm font-medium leading-[18px] text-text-secondary">
           {label}

@@ -2462,6 +2462,7 @@
     "desktop": "桌面",
     "workspace_file_rename": "重命名",
     "workspace_file_delete": "删除",
+    "workspace_file_create_destination": "创建位置：{{path}}",
     "workspace_file_create_file": "新建文件",
     "workspace_file_create_directory": "新建文件夹",
     "workspace_file_name": "名称",

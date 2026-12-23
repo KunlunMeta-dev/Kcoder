@@ -2463,6 +2463,7 @@
     "desktop": "Desktop",
     "workspace_file_rename": "Rename",
     "workspace_file_delete": "Delete",
+    "workspace_file_create_destination": "Create in: {{path}}",
     "workspace_file_create_file": "New file",
     "workspace_file_create_directory": "New folder",
     "workspace_file_name": "Name",

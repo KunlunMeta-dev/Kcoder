@@ -1549,6 +1549,11 @@ export function FileWorkspacePanel({
               : t('workbench.workspace_file_create_file', '新建文件')
         }
         label={t('workbench.workspace_file_name', '名称')}
+        description={
+          entryDialog && entryDialog.kind !== 'rename'
+            ? t('workbench.workspace_file_create_destination', { path: entryDialog.parentPath })
+            : undefined
+        }
         initialValue={entryDialog?.kind === 'rename' ? entryDialog.entry.name : ''}
         confirmLabel={t('workbench.confirm', '确认')}
         cancelLabel={t('workbench.cancel', '取消')}
