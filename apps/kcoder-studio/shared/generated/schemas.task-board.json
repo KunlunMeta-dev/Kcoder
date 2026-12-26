@@ -1,0 +1,1069 @@
+{
+  "TaskBoardEndpointRequest": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TaskBoardRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "maxLength": 2048,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "format": "uint",
+            "maximum": 10,
+            "minimum": 1,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "query": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scope": {
+            "allOf": [
+              {
+                "$ref": "#/definitions/TaskBoardScope"
+              }
+            ],
+            "default": {
+              "kind": "current_workspace"
+            }
+          },
+          "states": {
+            "items": {
+              "$ref": "#/definitions/TaskBoardState"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "updatedBeforeMs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "updatedFromMs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "TaskBoardScope": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "current_workspace"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "workspace"
+                ],
+                "type": "string"
+              },
+              "targetId": {
+                "type": "string"
+              },
+              "workspaceId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "targetId",
+              "workspaceId"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "target"
+                ],
+                "type": "string"
+              },
+              "targetId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "targetId"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "visible"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "TaskBoardState": {
+        "enum": [
+          "active",
+          "waiting",
+          "background",
+          "paused",
+          "completed",
+          "replyCompleted",
+          "stopped",
+          "unknown"
+        ],
+        "type": "string"
+      },
+      "TaskBoardWorkspace": {
+        "additionalProperties": false,
+        "properties": {
+          "targetId": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "targetId",
+          "workspaceId"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "onlyThreadId": {
+        "description": "An original wake route may expose only its authenticated sending peer.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "request": {
+        "$ref": "#/definitions/TaskBoardRequest"
+      },
+      "sourceThreadId": {
+        "type": "string"
+      },
+      "verifyOnly": {
+        "default": false,
+        "description": "Reauthorize a held observation without collecting task metadata again.",
+        "type": "boolean"
+      },
+      "verifyThreadIds": {
+        "description": "On a continuation, recheck these original rows under the current workspace.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 10,
+        "type": "array"
+      },
+      "workspace": {
+        "$ref": "#/definitions/TaskBoardWorkspace"
+      }
+    },
+    "required": [
+      "request",
+      "sourceThreadId",
+      "workspace"
+    ],
+    "title": "TaskBoardEndpointRequest",
+    "type": "object"
+  },
+  "TaskBoardEndpointResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "SessionAddressV1": {
+        "additionalProperties": false,
+        "properties": {
+          "targetId": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "targetId",
+          "threadId",
+          "workspaceId"
+        ],
+        "type": "object"
+      },
+      "TaskBoardEndpointStatus": {
+        "enum": [
+          "observed",
+          "partial",
+          "denied",
+          "unavailable"
+        ],
+        "type": "string"
+      },
+      "TaskBoardGoalObservation": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "availability": {
+                "enum": [
+                  "available"
+                ],
+                "type": "string"
+              },
+              "status": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "availability",
+              "status"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "availability": {
+                "enum": [
+                  "unavailable"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "availability"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "TaskBoardItem": {
+        "additionalProperties": false,
+        "properties": {
+          "address": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/SessionAddressV1"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "goal": {
+            "$ref": "#/definitions/TaskBoardGoalObservation"
+          },
+          "latestTurnStatus": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/TaskBoardTurnStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pendingApprovals": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "pendingQuestions": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "state": {
+            "$ref": "#/definitions/TaskBoardState"
+          },
+          "stateReason": {
+            "$ref": "#/definitions/TaskBoardStateReason"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "updatedAtMs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "work": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/TaskBoardWorkObservation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "goal",
+          "state",
+          "stateReason",
+          "threadId"
+        ],
+        "type": "object"
+      },
+      "TaskBoardState": {
+        "enum": [
+          "active",
+          "waiting",
+          "background",
+          "paused",
+          "completed",
+          "replyCompleted",
+          "stopped",
+          "unknown"
+        ],
+        "type": "string"
+      },
+      "TaskBoardStateReason": {
+        "enum": [
+          "running",
+          "aggregating",
+          "workPending",
+          "approval",
+          "answer",
+          "idle",
+          "goalBlocked",
+          "goalLimited",
+          "workReview",
+          "background",
+          "workWaiting",
+          "goalPaused",
+          "workPaused",
+          "completed",
+          "replyCompletedGoalUnknown",
+          "failed",
+          "interrupted",
+          "goalCancelled",
+          "workStopped",
+          "goalActive",
+          "workUnconfirmed",
+          "syncNeeded"
+        ],
+        "type": "string"
+      },
+      "TaskBoardTurnStatus": {
+        "enum": [
+          "running",
+          "completed",
+          "failed",
+          "interrupted"
+        ],
+        "type": "string"
+      },
+      "TaskBoardWorkObservation": {
+        "additionalProperties": false,
+        "properties": {
+          "freshness": {
+            "$ref": "#/definitions/WorkObservationFreshness"
+          },
+          "phase": {
+            "$ref": "#/definitions/WorkPhase"
+          },
+          "requiredDeliveryState": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/WorkDeliveryState"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resultReady": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "workId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "freshness",
+          "phase",
+          "workId"
+        ],
+        "type": "object"
+      },
+      "TaskBoardWorkspace": {
+        "additionalProperties": false,
+        "properties": {
+          "targetId": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "targetId",
+          "workspaceId"
+        ],
+        "type": "object"
+      },
+      "WorkDeliveryState": {
+        "type": "string",
+        "x-known-values": [
+          "pending",
+          "sending",
+          "confirmed",
+          "unknown_outcome",
+          "failed",
+          "cancelled"
+        ],
+        "x-max-utf8-bytes": 256
+      },
+      "WorkObservationFreshness": {
+        "type": "string",
+        "x-known-values": [
+          "current",
+          "partial",
+          "stale",
+          "unreadable",
+          "unknown"
+        ],
+        "x-max-utf8-bytes": 256
+      },
+      "WorkPhase": {
+        "type": "string",
+        "x-known-values": [
+          "pending",
+          "running",
+          "waiting_user",
+          "waiting_event",
+          "paused",
+          "completed",
+          "failed",
+          "stopped",
+          "needs_reconciliation"
+        ],
+        "x-max-utf8-bytes": 256
+      }
+    },
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/definitions/TaskBoardItem"
+        },
+        "maxItems": 100,
+        "type": "array"
+      },
+      "observedAtMs": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "status": {
+        "$ref": "#/definitions/TaskBoardEndpointStatus"
+      },
+      "workspace": {
+        "$ref": "#/definitions/TaskBoardWorkspace"
+      }
+    },
+    "required": [
+      "items",
+      "status",
+      "workspace"
+    ],
+    "title": "TaskBoardEndpointResult",
+    "type": "object"
+  },
+  "TaskBoardRequest": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TaskBoardScope": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "current_workspace"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "workspace"
+                ],
+                "type": "string"
+              },
+              "targetId": {
+                "type": "string"
+              },
+              "workspaceId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "targetId",
+              "workspaceId"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "target"
+                ],
+                "type": "string"
+              },
+              "targetId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "targetId"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "visible"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "TaskBoardState": {
+        "enum": [
+          "active",
+          "waiting",
+          "background",
+          "paused",
+          "completed",
+          "replyCompleted",
+          "stopped",
+          "unknown"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "cursor": {
+        "maxLength": 2048,
+        "minLength": 1,
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "limit": {
+        "format": "uint",
+        "maximum": 10,
+        "minimum": 1,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "query": {
+        "maxLength": 256,
+        "minLength": 1,
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "scope": {
+        "allOf": [
+          {
+            "$ref": "#/definitions/TaskBoardScope"
+          }
+        ],
+        "default": {
+          "kind": "current_workspace"
+        }
+      },
+      "states": {
+        "items": {
+          "$ref": "#/definitions/TaskBoardState"
+        },
+        "maxItems": 8,
+        "type": "array"
+      },
+      "updatedBeforeMs": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "updatedFromMs": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "title": "TaskBoardRequest",
+    "type": "object"
+  },
+  "TaskBoardResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "SessionAddressV1": {
+        "additionalProperties": false,
+        "properties": {
+          "targetId": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "targetId",
+          "threadId",
+          "workspaceId"
+        ],
+        "type": "object"
+      },
+      "TaskBoardCoverage": {
+        "enum": [
+          "complete",
+          "partial"
+        ],
+        "type": "string"
+      },
+      "TaskBoardGoalObservation": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "availability": {
+                "enum": [
+                  "available"
+                ],
+                "type": "string"
+              },
+              "status": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "availability",
+              "status"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "availability": {
+                "enum": [
+                  "unavailable"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "availability"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "TaskBoardItem": {
+        "additionalProperties": false,
+        "properties": {
+          "address": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/SessionAddressV1"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "goal": {
+            "$ref": "#/definitions/TaskBoardGoalObservation"
+          },
+          "latestTurnStatus": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/TaskBoardTurnStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pendingApprovals": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "pendingQuestions": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "state": {
+            "$ref": "#/definitions/TaskBoardState"
+          },
+          "stateReason": {
+            "$ref": "#/definitions/TaskBoardStateReason"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "updatedAtMs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "work": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/TaskBoardWorkObservation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "goal",
+          "state",
+          "stateReason",
+          "threadId"
+        ],
+        "type": "object"
+      },
+      "TaskBoardScopeObservation": {
+        "additionalProperties": false,
+        "properties": {
+          "observedAtMs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "status": {
+            "$ref": "#/definitions/TaskBoardScopeStatus"
+          },
+          "workspace": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/TaskBoardWorkspace"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "TaskBoardScopeStatus": {
+        "enum": [
+          "observed",
+          "partial",
+          "unavailable",
+          "unsupported"
+        ],
+        "type": "string"
+      },
+      "TaskBoardState": {
+        "enum": [
+          "active",
+          "waiting",
+          "background",
+          "paused",
+          "completed",
+          "replyCompleted",
+          "stopped",
+          "unknown"
+        ],
+        "type": "string"
+      },
+      "TaskBoardStateReason": {
+        "enum": [
+          "running",
+          "aggregating",
+          "workPending",
+          "approval",
+          "answer",
+          "idle",
+          "goalBlocked",
+          "goalLimited",
+          "workReview",
+          "background",
+          "workWaiting",
+          "goalPaused",
+          "workPaused",
+          "completed",
+          "replyCompletedGoalUnknown",
+          "failed",
+          "interrupted",
+          "goalCancelled",
+          "workStopped",
+          "goalActive",
+          "workUnconfirmed",
+          "syncNeeded"
+        ],
+        "type": "string"
+      },
+      "TaskBoardTurnStatus": {
+        "enum": [
+          "running",
+          "completed",
+          "failed",
+          "interrupted"
+        ],
+        "type": "string"
+      },
+      "TaskBoardWorkObservation": {
+        "additionalProperties": false,
+        "properties": {
+          "freshness": {
+            "$ref": "#/definitions/WorkObservationFreshness"
+          },
+          "phase": {
+            "$ref": "#/definitions/WorkPhase"
+          },
+          "requiredDeliveryState": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/WorkDeliveryState"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resultReady": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "workId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "freshness",
+          "phase",
+          "workId"
+        ],
+        "type": "object"
+      },
+      "TaskBoardWorkspace": {
+        "additionalProperties": false,
+        "properties": {
+          "targetId": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "targetId",
+          "workspaceId"
+        ],
+        "type": "object"
+      },
+      "WorkDeliveryState": {
+        "type": "string",
+        "x-known-values": [
+          "pending",
+          "sending",
+          "confirmed",
+          "unknown_outcome",
+          "failed",
+          "cancelled"
+        ],
+        "x-max-utf8-bytes": 256
+      },
+      "WorkObservationFreshness": {
+        "type": "string",
+        "x-known-values": [
+          "current",
+          "partial",
+          "stale",
+          "unreadable",
+          "unknown"
+        ],
+        "x-max-utf8-bytes": 256
+      },
+      "WorkPhase": {
+        "type": "string",
+        "x-known-values": [
+          "pending",
+          "running",
+          "waiting_user",
+          "waiting_event",
+          "paused",
+          "completed",
+          "failed",
+          "stopped",
+          "needs_reconciliation"
+        ],
+        "x-max-utf8-bytes": 256
+      }
+    },
+    "properties": {
+      "coverage": {
+        "$ref": "#/definitions/TaskBoardCoverage"
+      },
+      "items": {
+        "items": {
+          "$ref": "#/definitions/TaskBoardItem"
+        },
+        "maxItems": 10,
+        "type": "array"
+      },
+      "nextCursor": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "scopes": {
+        "items": {
+          "$ref": "#/definitions/TaskBoardScopeObservation"
+        },
+        "maxItems": 32,
+        "type": "array"
+      }
+    },
+    "required": [
+      "coverage",
+      "items",
+      "scopes"
+    ],
+    "title": "TaskBoardResult",
+    "type": "object"
+  }
+}

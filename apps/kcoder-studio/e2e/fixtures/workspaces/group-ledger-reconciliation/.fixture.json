@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"group-ledger-reconciliation","version":1,"description":"Synthetic month-end reconciliation with duplicates, refunds and a timezone cutoff.","tags":["group-chat","reconciliation","real-model"],"materializer":"copy"}
