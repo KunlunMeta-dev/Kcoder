@@ -1,0 +1,494 @@
+{
+  "TeamIntegrationPreview": {
+    "valid": [
+      {
+        "name": "bound",
+        "value": {
+          "threadId": "owner",
+          "workId": "work",
+          "graphId": "graph",
+          "graphRevision": 5,
+          "sources": [
+            {
+              "nodeId": "a",
+              "attemptId": "attempt-a",
+              "worktreeId": "tree-a"
+            },
+            {
+              "nodeId": "b",
+              "attemptId": "attempt-b",
+              "worktreeId": "tree-b"
+            }
+          ]
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "foreign-command",
+        "value": {
+          "threadId": "owner",
+          "workId": "work",
+          "graphId": "graph",
+          "graphRevision": 5,
+          "sources": [
+            {
+              "nodeId": "a",
+              "attemptId": "attempt-a",
+              "worktreeId": "tree-a"
+            },
+            {
+              "nodeId": "b",
+              "attemptId": "attempt-b",
+              "worktreeId": "tree-b"
+            }
+          ],
+          "command": "blocked"
+        }
+      },
+      {
+        "name": "no-graph",
+        "value": {
+          "threadId": "owner",
+          "workId": "work",
+          "graphRevision": 5,
+          "sources": [
+            {
+              "nodeId": "a",
+              "attemptId": "attempt-a",
+              "worktreeId": "tree-a"
+            },
+            {
+              "nodeId": "b",
+              "attemptId": "attempt-b",
+              "worktreeId": "tree-b"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "TeamIntegrationRun": {
+    "valid": [
+      {
+        "name": "bound",
+        "value": {
+          "threadId": "owner",
+          "workId": "work",
+          "graphId": "graph",
+          "graphRevision": 5,
+          "sources": [
+            {
+              "nodeId": "a",
+              "attemptId": "attempt-a",
+              "worktreeId": "tree-a"
+            },
+            {
+              "nodeId": "b",
+              "attemptId": "attempt-b",
+              "worktreeId": "tree-b"
+            }
+          ],
+          "requestId": "test",
+          "candidateId": "1111111111111111111111111111111111111111111111111111111111111111"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "foreign-command",
+        "value": {
+          "threadId": "owner",
+          "workId": "work",
+          "graphId": "graph",
+          "graphRevision": 5,
+          "sources": [
+            {
+              "nodeId": "a",
+              "attemptId": "attempt-a",
+              "worktreeId": "tree-a"
+            },
+            {
+              "nodeId": "b",
+              "attemptId": "attempt-b",
+              "worktreeId": "tree-b"
+            }
+          ],
+          "requestId": "test",
+          "candidateId": "1111111111111111111111111111111111111111111111111111111111111111",
+          "command": "blocked"
+        }
+      },
+      {
+        "name": "no-graph",
+        "value": {
+          "threadId": "owner",
+          "workId": "work",
+          "graphRevision": 5,
+          "sources": [
+            {
+              "nodeId": "a",
+              "attemptId": "attempt-a",
+              "worktreeId": "tree-a"
+            },
+            {
+              "nodeId": "b",
+              "attemptId": "attempt-b",
+              "worktreeId": "tree-b"
+            }
+          ],
+          "requestId": "test",
+          "candidateId": "1111111111111111111111111111111111111111111111111111111111111111"
+        }
+      }
+    ]
+  },
+  "TeamIntegrationApprove": {
+    "valid": [
+      {
+        "name": "bound",
+        "value": {
+          "threadId": "owner",
+          "workId": "work",
+          "graphId": "graph",
+          "graphRevision": 5,
+          "requestId": "note",
+          "candidateId": "1111111111111111111111111111111111111111111111111111111111111111",
+          "checkRequestId": "test"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "foreign-command",
+        "value": {
+          "threadId": "owner",
+          "workId": "work",
+          "graphId": "graph",
+          "graphRevision": 5,
+          "requestId": "note",
+          "candidateId": "1111111111111111111111111111111111111111111111111111111111111111",
+          "checkRequestId": "test",
+          "command": "blocked"
+        }
+      },
+      {
+        "name": "no-graph",
+        "value": {
+          "threadId": "owner",
+          "workId": "work",
+          "graphRevision": 5,
+          "requestId": "note",
+          "candidateId": "1111111111111111111111111111111111111111111111111111111111111111",
+          "checkRequestId": "test"
+        }
+      }
+    ]
+  },
+  "TeamIntegrationFeedback": {
+    "valid": [
+      {
+        "name": "bound",
+        "value": {
+          "threadId": "owner",
+          "workId": "work",
+          "graphId": "graph",
+          "graphRevision": 5,
+          "requestId": "note",
+          "candidateId": "1111111111111111111111111111111111111111111111111111111111111111",
+          "checkRequestId": "test",
+          "attemptId": "attempt-a",
+          "path": "a",
+          "line": 1,
+          "text": "Recheck"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "foreign-command",
+        "value": {
+          "threadId": "owner",
+          "workId": "work",
+          "graphId": "graph",
+          "graphRevision": 5,
+          "requestId": "note",
+          "candidateId": "1111111111111111111111111111111111111111111111111111111111111111",
+          "checkRequestId": "test",
+          "attemptId": "attempt-a",
+          "path": "a",
+          "line": 1,
+          "text": "Recheck",
+          "command": "blocked"
+        }
+      },
+      {
+        "name": "no-graph",
+        "value": {
+          "threadId": "owner",
+          "workId": "work",
+          "graphRevision": 5,
+          "requestId": "note",
+          "candidateId": "1111111111111111111111111111111111111111111111111111111111111111",
+          "checkRequestId": "test",
+          "attemptId": "attempt-a",
+          "path": "a",
+          "line": 1,
+          "text": "Recheck"
+        }
+      }
+    ]
+  },
+  "TeamIntegrationCandidate": {
+    "valid": [
+      {
+        "name": "bound",
+        "value": {
+          "id": "1111111111111111111111111111111111111111111111111111111111111111",
+          "graphId": "graph",
+          "resultId": "4444444444444444444444444444444444444444444444444444444444444444",
+          "base": "main",
+          "baseCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "tree": "cccccccccccccccccccccccccccccccccccccccc",
+          "test": "test/example.test.js",
+          "parts": [
+            {
+              "source": {
+                "nodeId": "a",
+                "attemptId": "attempt-a",
+                "worktreeId": "tree-a"
+              },
+              "branch": "branch-a",
+              "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "ranges": [
+                {
+                  "path": "a",
+                  "line": 1,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "source": {
+                "nodeId": "b",
+                "attemptId": "attempt-b",
+                "worktreeId": "tree-b"
+              },
+              "branch": "branch-b",
+              "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "ranges": [
+                {
+                  "path": "b",
+                  "line": 1,
+                  "count": 1
+                }
+              ]
+            }
+          ],
+          "state": "preview",
+          "conflicts": [],
+          "checks": [],
+          "notes": []
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "foreign-command",
+        "value": {
+          "id": "1111111111111111111111111111111111111111111111111111111111111111",
+          "graphId": "graph",
+          "resultId": "4444444444444444444444444444444444444444444444444444444444444444",
+          "base": "main",
+          "baseCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "tree": "cccccccccccccccccccccccccccccccccccccccc",
+          "test": "test/example.test.js",
+          "parts": [
+            {
+              "source": {
+                "nodeId": "a",
+                "attemptId": "attempt-a",
+                "worktreeId": "tree-a"
+              },
+              "branch": "branch-a",
+              "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "ranges": [
+                {
+                  "path": "a",
+                  "line": 1,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "source": {
+                "nodeId": "b",
+                "attemptId": "attempt-b",
+                "worktreeId": "tree-b"
+              },
+              "branch": "branch-b",
+              "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "ranges": [
+                {
+                  "path": "b",
+                  "line": 1,
+                  "count": 1
+                }
+              ]
+            }
+          ],
+          "state": "preview",
+          "conflicts": [],
+          "checks": [],
+          "notes": [],
+          "command": "blocked"
+        }
+      },
+      {
+        "name": "no-graph",
+        "value": {
+          "id": "1111111111111111111111111111111111111111111111111111111111111111",
+          "resultId": "4444444444444444444444444444444444444444444444444444444444444444",
+          "base": "main",
+          "baseCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "tree": "cccccccccccccccccccccccccccccccccccccccc",
+          "test": "test/example.test.js",
+          "parts": [
+            {
+              "source": {
+                "nodeId": "a",
+                "attemptId": "attempt-a",
+                "worktreeId": "tree-a"
+              },
+              "branch": "branch-a",
+              "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "ranges": [
+                {
+                  "path": "a",
+                  "line": 1,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "source": {
+                "nodeId": "b",
+                "attemptId": "attempt-b",
+                "worktreeId": "tree-b"
+              },
+              "branch": "branch-b",
+              "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "ranges": [
+                {
+                  "path": "b",
+                  "line": 1,
+                  "count": 1
+                }
+              ]
+            }
+          ],
+          "state": "preview",
+          "conflicts": [],
+          "checks": [],
+          "notes": []
+        }
+      }
+    ]
+  },
+  "TeamIntegrationRetain": {
+    "valid": [
+      {
+        "name": "bound",
+        "value": {
+          "threadId": "owner",
+          "workId": "work",
+          "graphId": "graph",
+          "graphRevision": 5,
+          "requestId": "note",
+          "candidateId": "1111111111111111111111111111111111111111111111111111111111111111",
+          "checkRequestId": "test",
+          "approvalId": "approved",
+          "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "foreign-command",
+        "value": {
+          "threadId": "owner",
+          "workId": "work",
+          "graphId": "graph",
+          "graphRevision": 5,
+          "requestId": "note",
+          "candidateId": "1111111111111111111111111111111111111111111111111111111111111111",
+          "checkRequestId": "test",
+          "command": "blocked",
+          "approvalId": "approved",
+          "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "name": "no-graph",
+        "value": {
+          "threadId": "owner",
+          "workId": "work",
+          "graphRevision": 5,
+          "requestId": "note",
+          "candidateId": "1111111111111111111111111111111111111111111111111111111111111111",
+          "checkRequestId": "test",
+          "approvalId": "approved",
+          "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    ]
+  },
+  "TeamIntegrationRetention": {
+    "valid": [
+      {
+        "name": "observed",
+        "value": {
+          "candidateId": "1111111111111111111111111111111111111111111111111111111111111111",
+          "threadId": "owner",
+          "worktreeId": "integration",
+          "base": "main",
+          "branch": "kcoder/integration/demo",
+          "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "requestId": "keep",
+          "state": "stored"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "no-thread",
+        "value": {
+          "candidateId": "1111111111111111111111111111111111111111111111111111111111111111",
+          "worktreeId": "integration",
+          "base": "main",
+          "branch": "kcoder/integration/demo",
+          "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "requestId": "keep",
+          "state": "stored"
+        }
+      },
+      {
+        "name": "untrusted-path",
+        "value": {
+          "candidateId": "1111111111111111111111111111111111111111111111111111111111111111",
+          "threadId": "owner",
+          "worktreeId": "integration",
+          "base": "main",
+          "branch": "kcoder/integration/demo",
+          "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "requestId": "keep",
+          "state": "stored",
+          "path": "/tmp/task"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"group-incident-response","version":1,"description":"Synthetic catalog outage evidence and approved non-destructive response actions.","tags":["group-chat","incident","real-model"],"materializer":"copy"}

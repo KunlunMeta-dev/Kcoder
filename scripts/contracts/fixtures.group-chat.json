@@ -1,0 +1,2123 @@
+{
+  "GroupChatDraft": {
+    "valid": [
+      {
+        "name": "creation intent",
+        "value": {
+          "charter": {
+            "topic": "Review two designs",
+            "goal": "Select a storage plan"
+          },
+          "members": [
+            {
+              "displayName": "Architect",
+              "workMode": "kcoder",
+              "provider": "offline",
+              "model": "mock-v1"
+            },
+            {
+              "displayName": "Reviewer",
+              "workMode": "kcoder",
+              "provider": "offline",
+              "model": "mock-v1"
+            }
+          ],
+          "author": 0,
+          "language": "en",
+          "budget": {
+            "discussionMessages": 15,
+            "totalTokens": 20000
+          }
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "caller cannot supply owner",
+        "value": {
+          "charter": {
+            "topic": "Review two designs",
+            "goal": "Select a storage plan"
+          },
+          "members": [
+            {
+              "displayName": "Architect",
+              "workMode": "kcoder",
+              "provider": "offline",
+              "model": "mock-v1"
+            },
+            {
+              "displayName": "Reviewer",
+              "workMode": "kcoder",
+              "provider": "offline",
+              "model": "mock-v1"
+            }
+          ],
+          "author": 0,
+          "language": "en",
+          "budget": {
+            "discussionMessages": 15,
+            "totalTokens": 20000
+          },
+          "owner": "other"
+        }
+      },
+      {
+        "name": "caller cannot assert model capabilities",
+        "value": {
+          "charter": {
+            "topic": "Review two designs",
+            "goal": "Select a storage plan"
+          },
+          "members": [
+            {
+              "displayName": "Architect",
+              "workMode": "kcoder",
+              "provider": "offline",
+              "model": "mock-v1",
+              "tools": true
+            },
+            {
+              "displayName": "Reviewer",
+              "workMode": "kcoder",
+              "provider": "offline",
+              "model": "mock-v1"
+            }
+          ],
+          "author": 0,
+          "language": "en",
+          "budget": {
+            "discussionMessages": 15,
+            "totalTokens": 20000
+          }
+        }
+      }
+    ]
+  },
+  "GroupChatCreateParams": {
+    "valid": [
+      {
+        "name": "stable creation identity",
+        "value": {
+          "clientRequestId": "create-1",
+          "draft": {
+            "charter": {
+              "topic": "Review two designs",
+              "goal": "Select a storage plan"
+            },
+            "members": [
+              {
+                "displayName": "Architect",
+                "workMode": "kcoder",
+                "provider": "offline",
+                "model": "mock-v1"
+              },
+              {
+                "displayName": "Reviewer",
+                "workMode": "kcoder",
+                "provider": "offline",
+                "model": "mock-v1"
+              }
+            ],
+            "author": 0,
+            "language": "en",
+            "budget": {
+              "discussionMessages": 15,
+              "totalTokens": 20000
+            }
+          }
+        }
+      },
+      {
+        "name": "a blank room started from a conversation",
+        "value": {
+          "clientRequestId": "create-from-conversation",
+          "sourceThreadId": "thread-42",
+          "draft": {
+            "charter": {
+              "topic": "",
+              "goal": ""
+            },
+            "members": [
+              {
+                "displayName": "Architect",
+                "workMode": "kcoder",
+                "provider": "offline",
+                "model": "mock-v1"
+              },
+              {
+                "displayName": "Reviewer",
+                "workMode": "kcoder",
+                "provider": "offline",
+                "model": "mock-v1"
+              }
+            ],
+            "author": 0,
+            "language": "en",
+            "budget": {}
+          }
+        }
+      },
+      {
+        "name": "versioned-model-decision-policy",
+        "value": {
+          "clientRequestId": "create-1",
+          "draft": {
+            "charter": {
+              "topic": "Review two designs",
+              "goal": "Select a storage plan"
+            },
+            "members": [
+              {
+                "displayName": "Architect",
+                "workMode": "kcoder",
+                "provider": "offline",
+                "model": "mock-v1"
+              },
+              {
+                "displayName": "Reviewer",
+                "workMode": "kcoder",
+                "provider": "offline",
+                "model": "mock-v1"
+              }
+            ],
+            "author": 0,
+            "language": "en",
+            "budget": {
+              "discussionMessages": 15,
+              "totalTokens": 20000
+            }
+          },
+          "decisionPolicyV2": true
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "identity is required",
+        "value": {
+          "draft": {
+            "charter": {
+              "topic": "Review two designs",
+              "goal": "Select a storage plan"
+            },
+            "members": [
+              {
+                "displayName": "Architect",
+                "workMode": "kcoder",
+                "provider": "offline",
+                "model": "mock-v1"
+              },
+              {
+                "displayName": "Reviewer",
+                "workMode": "kcoder",
+                "provider": "offline",
+                "model": "mock-v1"
+              }
+            ],
+            "author": 0,
+            "language": "en",
+            "budget": {
+              "discussionMessages": 15,
+              "totalTokens": 20000
+            }
+          }
+        }
+      },
+      {
+        "name": "caller cannot choose room identity",
+        "value": {
+          "clientRequestId": "create-1",
+          "draft": {
+            "charter": {
+              "topic": "Review two designs",
+              "goal": "Select a storage plan"
+            },
+            "members": [
+              {
+                "displayName": "Architect",
+                "workMode": "kcoder",
+                "provider": "offline",
+                "model": "mock-v1"
+              },
+              {
+                "displayName": "Reviewer",
+                "workMode": "kcoder",
+                "provider": "offline",
+                "model": "mock-v1"
+              }
+            ],
+            "author": 0,
+            "language": "en",
+            "budget": {
+              "discussionMessages": 15,
+              "totalTokens": 20000
+            }
+          },
+          "roomId": "claimed"
+        }
+      }
+    ]
+  },
+  "GroupChatValidateResult": {
+    "valid": [
+      {
+        "name": "structured warnings and estimate",
+        "value": {
+          "errors": [],
+          "warnings": [
+            {
+              "code": "GROUP_CHAT_SINGLE_MODEL"
+            }
+          ],
+          "estimate": {
+            "charterTokens": 10,
+            "smallestContextWindow": 8192,
+            "discussionTokens": 16000,
+            "closingTokens": 4000
+          }
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "unrecognized code",
+        "value": {
+          "errors": [],
+          "warnings": [
+            {
+              "code": "UNBOUNDED_DETAIL"
+            }
+          ],
+          "estimate": {
+            "charterTokens": 10,
+            "smallestContextWindow": 8192,
+            "discussionTokens": 16000,
+            "closingTokens": 4000
+          }
+        }
+      }
+    ]
+  },
+  "GroupChatCreateResult": {
+    "valid": [
+      {
+        "name": "original configuring projection",
+        "value": {
+          "room": {
+            "roomId": "room-1",
+            "charter": {
+              "topic": "Review two designs",
+              "goal": "Select a storage plan",
+              "background": "",
+              "attachments": []
+            },
+            "charterRevision": 1,
+            "members": [
+              {
+                "profile": {
+                  "memberId": "1",
+                  "displayName": "Architect",
+                  "alias": "Member 1",
+                  "workMode": "kcoder",
+                  "modelSelection": {
+                    "provider": "offline",
+                    "model": "mock-v1"
+                  }
+                },
+                "status": {
+                  "state": "online"
+                },
+                "speakCount": 0,
+                "missedResponses": 0
+              },
+              {
+                "profile": {
+                  "memberId": "2",
+                  "displayName": "Reviewer",
+                  "alias": "Member 2",
+                  "workMode": "kcoder",
+                  "modelSelection": {
+                    "provider": "offline",
+                    "model": "mock-v1"
+                  }
+                },
+                "status": {
+                  "state": "online"
+                },
+                "speakCount": 0,
+                "missedResponses": 0
+              }
+            ],
+            "author": "1",
+            "phase": "configuring",
+            "phaseGeneration": 1,
+            "lastSequence": 1,
+            "budget": {
+              "discussionMessages": 15,
+              "totalTokens": 20000,
+              "closingReservePercent": 20
+            },
+            "usage": {
+              "discussionMessages": 0,
+              "measuredTokens": 0,
+              "estimatedTokens": 0,
+              "unknownUsageCalls": 0
+            },
+            "policy": {
+              "maxPlanRevisions": 2,
+              "bidWindowMs": 20000,
+              "speakTimeoutMs": 120000,
+              "proposalTimeoutMs": 300000,
+              "reviewTimeoutMs": 180000,
+              "ballotTimeoutMs": 120000,
+              "draftTimeoutMs": 300000,
+              "auditTimeoutMs": 120000,
+              "quietCountdownMs": 10000,
+              "userMergeWindowMs": 2000,
+              "maxSpeechChars": 800,
+              "maxProposalChars": 12000,
+              "maxCharterChars": 40000,
+              "maxWorkersPerProvider": 2,
+              "offlineAfterMissed": 3,
+              "summaryTriggerPercent": 60,
+              "decisionPolicyVersion": 2
+            },
+            "baseline": {
+              "kind": "no_repository"
+            },
+            "webEnabled": false,
+            "language": "en",
+            "floor": {
+              "roundSequence": 0,
+              "bidGeneration": 1,
+              "queued": [],
+              "passed": [],
+              "awaiting": []
+            },
+            "decisions": []
+          }
+        }
+      },
+      {
+        "name": "legacy-decision-policy-without-version",
+        "value": {
+          "room": {
+            "roomId": "room-1",
+            "charter": {
+              "topic": "Review two designs",
+              "goal": "Select a storage plan",
+              "background": "",
+              "attachments": []
+            },
+            "charterRevision": 1,
+            "members": [
+              {
+                "profile": {
+                  "memberId": "1",
+                  "displayName": "Architect",
+                  "alias": "Member 1",
+                  "workMode": "kcoder",
+                  "modelSelection": {
+                    "provider": "offline",
+                    "model": "mock-v1"
+                  }
+                },
+                "status": {
+                  "state": "online"
+                },
+                "speakCount": 0,
+                "missedResponses": 0
+              },
+              {
+                "profile": {
+                  "memberId": "2",
+                  "displayName": "Reviewer",
+                  "alias": "Member 2",
+                  "workMode": "kcoder",
+                  "modelSelection": {
+                    "provider": "offline",
+                    "model": "mock-v1"
+                  }
+                },
+                "status": {
+                  "state": "online"
+                },
+                "speakCount": 0,
+                "missedResponses": 0
+              }
+            ],
+            "author": "1",
+            "phase": "configuring",
+            "phaseGeneration": 1,
+            "lastSequence": 1,
+            "budget": {
+              "discussionMessages": 15,
+              "totalTokens": 20000,
+              "closingReservePercent": 20
+            },
+            "usage": {
+              "discussionMessages": 0,
+              "measuredTokens": 0,
+              "estimatedTokens": 0,
+              "unknownUsageCalls": 0
+            },
+            "policy": {
+              "maxPlanRevisions": 2,
+              "bidWindowMs": 20000,
+              "speakTimeoutMs": 120000,
+              "proposalTimeoutMs": 300000,
+              "reviewTimeoutMs": 180000,
+              "ballotTimeoutMs": 120000,
+              "draftTimeoutMs": 300000,
+              "auditTimeoutMs": 120000,
+              "quietCountdownMs": 10000,
+              "userMergeWindowMs": 2000,
+              "maxSpeechChars": 800,
+              "maxProposalChars": 12000,
+              "maxCharterChars": 40000,
+              "maxWorkersPerProvider": 2,
+              "offlineAfterMissed": 3,
+              "summaryTriggerPercent": 60
+            },
+            "baseline": {
+              "kind": "no_repository"
+            },
+            "webEnabled": false,
+            "language": "en",
+            "floor": {
+              "roundSequence": 0,
+              "bidGeneration": 1,
+              "queued": [],
+              "passed": [],
+              "awaiting": []
+            },
+            "decisions": []
+          }
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "private ballot payload is outside the room projection",
+        "value": {
+          "room": {
+            "roomId": "room-1",
+            "charter": {
+              "topic": "Review two designs",
+              "goal": "Select a storage plan",
+              "background": "",
+              "attachments": []
+            },
+            "charterRevision": 1,
+            "members": [
+              {
+                "profile": {
+                  "memberId": "1",
+                  "displayName": "Architect",
+                  "alias": "Member 1",
+                  "workMode": "kcoder",
+                  "modelSelection": {
+                    "provider": "offline",
+                    "model": "mock-v1"
+                  }
+                },
+                "status": {
+                  "state": "online"
+                },
+                "speakCount": 0,
+                "missedResponses": 0
+              },
+              {
+                "profile": {
+                  "memberId": "2",
+                  "displayName": "Reviewer",
+                  "alias": "Member 2",
+                  "workMode": "kcoder",
+                  "modelSelection": {
+                    "provider": "offline",
+                    "model": "mock-v1"
+                  }
+                },
+                "status": {
+                  "state": "online"
+                },
+                "speakCount": 0,
+                "missedResponses": 0
+              }
+            ],
+            "author": "1",
+            "phase": "configuring",
+            "phaseGeneration": 1,
+            "lastSequence": 1,
+            "budget": {
+              "discussionMessages": 15,
+              "totalTokens": 20000,
+              "closingReservePercent": 20
+            },
+            "usage": {
+              "discussionMessages": 0,
+              "measuredTokens": 0,
+              "estimatedTokens": 0,
+              "unknownUsageCalls": 0
+            },
+            "policy": {
+              "maxPlanRevisions": 2,
+              "bidWindowMs": 20000,
+              "speakTimeoutMs": 120000,
+              "proposalTimeoutMs": 300000,
+              "reviewTimeoutMs": 180000,
+              "ballotTimeoutMs": 120000,
+              "draftTimeoutMs": 300000,
+              "auditTimeoutMs": 120000,
+              "quietCountdownMs": 10000,
+              "userMergeWindowMs": 2000,
+              "maxSpeechChars": 800,
+              "maxProposalChars": 12000,
+              "maxCharterChars": 40000,
+              "maxWorkersPerProvider": 2,
+              "offlineAfterMissed": 3,
+              "summaryTriggerPercent": 60
+            },
+            "baseline": {
+              "kind": "no_repository"
+            },
+            "webEnabled": false,
+            "language": "en",
+            "floor": {
+              "roundSequence": 0,
+              "bidGeneration": 1,
+              "queued": [],
+              "passed": [],
+              "awaiting": []
+            },
+            "decisions": [],
+            "ballots": []
+          }
+        }
+      }
+    ]
+  },
+  "GroupChatReadParams": {
+    "valid": [
+      {
+        "name": "cursor with bounded page",
+        "value": {
+          "roomId": "room-1",
+          "afterSequence": 1,
+          "limit": 2
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "cursor must be numeric",
+        "value": {
+          "roomId": "room-1",
+          "afterSequence": "1",
+          "limit": 2
+        }
+      },
+      {
+        "name": "path is not authority",
+        "value": {
+          "roomId": "room-1",
+          "afterSequence": 1,
+          "limit": 2,
+          "path": "/private"
+        }
+      }
+    ]
+  },
+  "GroupChatCallProcessParams": {
+    "valid": [
+      {
+        "name": "member call with default cursor",
+        "value": { "roomId": "room-1", "callId": "call-1" }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "a byte cursor cannot be negative",
+        "value": { "roomId": "room-1", "callId": "call-1", "afterOffset": -1 }
+      },
+      {
+        "name": "the caller cannot select a storage path",
+        "value": { "roomId": "room-1", "callId": "call-1", "path": "process.jsonl" }
+      }
+    ]
+  },
+  "GroupChatCallProcessResult": {
+    "valid": [
+      {
+        "name": "streamed activity page",
+        "value": {
+          "roomId": "room-1",
+          "callId": "call-1",
+          "available": true,
+          "entries": [
+            { "type": "model_request", "number": 1 },
+            { "type": "text", "request": 1, "block": 0, "thinking": true, "text": "Inspecting the journal." },
+            { "type": "text_finished", "request": 1, "block": 0, "interrupted": false },
+            { "type": "tool_started", "toolUseId": "tool-1", "name": "read", "input": "{\"file_path\":\"journal.md\"}" },
+            { "type": "tool_output", "toolUseId": "tool-1", "text": "Journal ready." },
+            { "type": "tool_finished", "toolUseId": "tool-1", "isError": false },
+            { "type": "capture_finished", "truncated": false }
+          ],
+          "nextOffset": 513,
+          "hasMore": false
+        }
+      },
+      {
+        "name": "older member call without a saved process",
+        "value": { "roomId": "room-1", "callId": "call-1", "available": false, "entries": [], "nextOffset": 0, "hasMore": false }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "private ballot is not a process entry",
+        "value": {
+          "roomId": "room-1",
+          "callId": "call-1",
+          "available": true,
+          "entries": [{ "type": "ballot", "reason": "private" }],
+          "nextOffset": 80,
+          "hasMore": false
+        }
+      }
+    ]
+  },
+  "GroupChatReadResult": {
+    "valid": [
+      {
+        "name": "known event and withheld future event",
+        "value": {
+          "room": {
+            "roomId": "room-1",
+            "charter": {
+              "topic": "Review two designs",
+              "goal": "Select a storage plan",
+              "background": "",
+              "attachments": []
+            },
+            "charterRevision": 1,
+            "members": [
+              {
+                "profile": {
+                  "memberId": "1",
+                  "displayName": "Architect",
+                  "alias": "Member 1",
+                  "workMode": "kcoder",
+                  "modelSelection": {
+                    "provider": "offline",
+                    "model": "mock-v1"
+                  }
+                },
+                "status": {
+                  "state": "online"
+                },
+                "speakCount": 0,
+                "missedResponses": 0
+              },
+              {
+                "profile": {
+                  "memberId": "2",
+                  "displayName": "Reviewer",
+                  "alias": "Member 2",
+                  "workMode": "kcoder",
+                  "modelSelection": {
+                    "provider": "offline",
+                    "model": "mock-v1"
+                  }
+                },
+                "status": {
+                  "state": "online"
+                },
+                "speakCount": 0,
+                "missedResponses": 0
+              }
+            ],
+            "author": "1",
+            "phase": "configuring",
+            "phaseGeneration": 1,
+            "lastSequence": 2,
+            "budget": {
+              "discussionMessages": 15,
+              "totalTokens": 20000,
+              "closingReservePercent": 20
+            },
+            "usage": {
+              "discussionMessages": 0,
+              "measuredTokens": 0,
+              "estimatedTokens": 0,
+              "unknownUsageCalls": 0
+            },
+            "policy": {
+              "maxPlanRevisions": 2,
+              "bidWindowMs": 20000,
+              "speakTimeoutMs": 120000,
+              "proposalTimeoutMs": 300000,
+              "reviewTimeoutMs": 180000,
+              "ballotTimeoutMs": 120000,
+              "draftTimeoutMs": 300000,
+              "auditTimeoutMs": 120000,
+              "quietCountdownMs": 10000,
+              "userMergeWindowMs": 2000,
+              "maxSpeechChars": 800,
+              "maxProposalChars": 12000,
+              "maxCharterChars": 40000,
+              "maxWorkersPerProvider": 2,
+              "offlineAfterMissed": 3,
+              "summaryTriggerPercent": 60,
+              "decisionPolicyVersion": 2
+            },
+            "baseline": {
+              "kind": "no_repository"
+            },
+            "webEnabled": false,
+            "language": "en",
+            "floor": {
+              "roundSequence": 0,
+              "bidGeneration": 1,
+              "queued": [],
+              "passed": [],
+              "awaiting": []
+            },
+            "decisions": [],
+            "paused": "user"
+          },
+          "events": [
+            {
+              "schemaVersion": 1,
+              "sequence": 2,
+              "atMs": 12,
+              "kind": "Paused",
+              "payload": {
+                "reason": "user"
+              }
+            },
+            {
+              "sequence": 3,
+              "atMs": 14,
+              "withheld": "future_schema_version"
+            }
+          ],
+          "observedThrough": 3,
+          "nextAfterSequence": 3,
+          "readOnly": true
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "unsupported schema version cannot expose payload",
+        "value": {
+          "room": {
+            "roomId": "room-1",
+            "charter": {
+              "topic": "Review two designs",
+              "goal": "Select a storage plan",
+              "background": "",
+              "attachments": []
+            },
+            "charterRevision": 1,
+            "members": [
+              {
+                "profile": {
+                  "memberId": "1",
+                  "displayName": "Architect",
+                  "alias": "Member 1",
+                  "workMode": "kcoder",
+                  "modelSelection": {
+                    "provider": "offline",
+                    "model": "mock-v1"
+                  }
+                },
+                "status": {
+                  "state": "online"
+                },
+                "speakCount": 0,
+                "missedResponses": 0
+              },
+              {
+                "profile": {
+                  "memberId": "2",
+                  "displayName": "Reviewer",
+                  "alias": "Member 2",
+                  "workMode": "kcoder",
+                  "modelSelection": {
+                    "provider": "offline",
+                    "model": "mock-v1"
+                  }
+                },
+                "status": {
+                  "state": "online"
+                },
+                "speakCount": 0,
+                "missedResponses": 0
+              }
+            ],
+            "author": "1",
+            "phase": "configuring",
+            "phaseGeneration": 1,
+            "lastSequence": 2,
+            "budget": {
+              "discussionMessages": 15,
+              "totalTokens": 20000,
+              "closingReservePercent": 20
+            },
+            "usage": {
+              "discussionMessages": 0,
+              "measuredTokens": 0,
+              "estimatedTokens": 0,
+              "unknownUsageCalls": 0
+            },
+            "policy": {
+              "maxPlanRevisions": 2,
+              "bidWindowMs": 20000,
+              "speakTimeoutMs": 120000,
+              "proposalTimeoutMs": 300000,
+              "reviewTimeoutMs": 180000,
+              "ballotTimeoutMs": 120000,
+              "draftTimeoutMs": 300000,
+              "auditTimeoutMs": 120000,
+              "quietCountdownMs": 10000,
+              "userMergeWindowMs": 2000,
+              "maxSpeechChars": 800,
+              "maxProposalChars": 12000,
+              "maxCharterChars": 40000,
+              "maxWorkersPerProvider": 2,
+              "offlineAfterMissed": 3,
+              "summaryTriggerPercent": 60
+            },
+            "baseline": {
+              "kind": "no_repository"
+            },
+            "webEnabled": false,
+            "language": "en",
+            "floor": {
+              "roundSequence": 0,
+              "bidGeneration": 1,
+              "queued": [],
+              "passed": [],
+              "awaiting": []
+            },
+            "decisions": [],
+            "paused": "user"
+          },
+          "events": [
+            {
+              "schemaVersion": 2,
+              "sequence": 2,
+              "atMs": 12,
+              "kind": "Paused",
+              "payload": {
+                "reason": "user"
+              }
+            }
+          ],
+          "observedThrough": 3,
+          "nextAfterSequence": 3,
+          "readOnly": true
+        }
+      },
+      {
+        "name": "withheld event carries no hidden body",
+        "value": {
+          "room": {
+            "roomId": "room-1",
+            "charter": {
+              "topic": "Review two designs",
+              "goal": "Select a storage plan",
+              "background": "",
+              "attachments": []
+            },
+            "charterRevision": 1,
+            "members": [
+              {
+                "profile": {
+                  "memberId": "1",
+                  "displayName": "Architect",
+                  "alias": "Member 1",
+                  "workMode": "kcoder",
+                  "modelSelection": {
+                    "provider": "offline",
+                    "model": "mock-v1"
+                  }
+                },
+                "status": {
+                  "state": "online"
+                },
+                "speakCount": 0,
+                "missedResponses": 0
+              },
+              {
+                "profile": {
+                  "memberId": "2",
+                  "displayName": "Reviewer",
+                  "alias": "Member 2",
+                  "workMode": "kcoder",
+                  "modelSelection": {
+                    "provider": "offline",
+                    "model": "mock-v1"
+                  }
+                },
+                "status": {
+                  "state": "online"
+                },
+                "speakCount": 0,
+                "missedResponses": 0
+              }
+            ],
+            "author": "1",
+            "phase": "configuring",
+            "phaseGeneration": 1,
+            "lastSequence": 2,
+            "budget": {
+              "discussionMessages": 15,
+              "totalTokens": 20000,
+              "closingReservePercent": 20
+            },
+            "usage": {
+              "discussionMessages": 0,
+              "measuredTokens": 0,
+              "estimatedTokens": 0,
+              "unknownUsageCalls": 0
+            },
+            "policy": {
+              "maxPlanRevisions": 2,
+              "bidWindowMs": 20000,
+              "speakTimeoutMs": 120000,
+              "proposalTimeoutMs": 300000,
+              "reviewTimeoutMs": 180000,
+              "ballotTimeoutMs": 120000,
+              "draftTimeoutMs": 300000,
+              "auditTimeoutMs": 120000,
+              "quietCountdownMs": 10000,
+              "userMergeWindowMs": 2000,
+              "maxSpeechChars": 800,
+              "maxProposalChars": 12000,
+              "maxCharterChars": 40000,
+              "maxWorkersPerProvider": 2,
+              "offlineAfterMissed": 3,
+              "summaryTriggerPercent": 60
+            },
+            "baseline": {
+              "kind": "no_repository"
+            },
+            "webEnabled": false,
+            "language": "en",
+            "floor": {
+              "roundSequence": 0,
+              "bidGeneration": 1,
+              "queued": [],
+              "passed": [],
+              "awaiting": []
+            },
+            "decisions": [],
+            "paused": "user"
+          },
+          "events": [
+            {
+              "sequence": 3,
+              "atMs": 14,
+              "withheld": "future_schema_version",
+              "payload": {
+                "hidden": true
+              }
+            }
+          ],
+          "observedThrough": 3,
+          "nextAfterSequence": 3,
+          "readOnly": true
+        }
+      },
+      {
+        "name": "withheld marker cannot describe a known event",
+        "value": {
+          "room": {
+            "roomId": "room-1",
+            "charter": {
+              "topic": "Review two designs",
+              "goal": "Select a storage plan",
+              "background": "",
+              "attachments": []
+            },
+            "charterRevision": 1,
+            "members": [
+              {
+                "profile": {
+                  "memberId": "1",
+                  "displayName": "Architect",
+                  "alias": "Member 1",
+                  "workMode": "kcoder",
+                  "modelSelection": {
+                    "provider": "offline",
+                    "model": "mock-v1"
+                  }
+                },
+                "status": {
+                  "state": "online"
+                },
+                "speakCount": 0,
+                "missedResponses": 0
+              },
+              {
+                "profile": {
+                  "memberId": "2",
+                  "displayName": "Reviewer",
+                  "alias": "Member 2",
+                  "workMode": "kcoder",
+                  "modelSelection": {
+                    "provider": "offline",
+                    "model": "mock-v1"
+                  }
+                },
+                "status": {
+                  "state": "online"
+                },
+                "speakCount": 0,
+                "missedResponses": 0
+              }
+            ],
+            "author": "1",
+            "phase": "configuring",
+            "phaseGeneration": 1,
+            "lastSequence": 2,
+            "budget": {
+              "discussionMessages": 15,
+              "totalTokens": 20000,
+              "closingReservePercent": 20
+            },
+            "usage": {
+              "discussionMessages": 0,
+              "measuredTokens": 0,
+              "estimatedTokens": 0,
+              "unknownUsageCalls": 0
+            },
+            "policy": {
+              "maxPlanRevisions": 2,
+              "bidWindowMs": 20000,
+              "speakTimeoutMs": 120000,
+              "proposalTimeoutMs": 300000,
+              "reviewTimeoutMs": 180000,
+              "ballotTimeoutMs": 120000,
+              "draftTimeoutMs": 300000,
+              "auditTimeoutMs": 120000,
+              "quietCountdownMs": 10000,
+              "userMergeWindowMs": 2000,
+              "maxSpeechChars": 800,
+              "maxProposalChars": 12000,
+              "maxCharterChars": 40000,
+              "maxWorkersPerProvider": 2,
+              "offlineAfterMissed": 3,
+              "summaryTriggerPercent": 60
+            },
+            "baseline": {
+              "kind": "no_repository"
+            },
+            "webEnabled": false,
+            "language": "en",
+            "floor": {
+              "roundSequence": 0,
+              "bidGeneration": 1,
+              "queued": [],
+              "passed": [],
+              "awaiting": []
+            },
+            "decisions": [],
+            "paused": "user"
+          },
+          "events": [
+            {
+              "sequence": 3,
+              "atMs": 14,
+              "withheld": "known"
+            }
+          ],
+          "observedThrough": 3,
+          "nextAfterSequence": 3,
+          "readOnly": true
+        }
+      }
+    ]
+  },
+  "GroupChatControlParams": {
+    "valid": [
+      {
+        "name": "control at a confirmed sequence",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 1
+        }
+      },
+      {
+        "name": "typing without a cursor",
+        "value": {
+          "roomId": "room-1"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "string cursor",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": "1"
+        }
+      },
+      {
+        "name": "caller cannot supply authority",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 1,
+          "owner": "other"
+        }
+      }
+    ]
+  },
+  "GroupChatSendParams": {
+    "valid": [
+      {
+        "name": "stable message and optional flags",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 4,
+          "clientMessageId": "user-1",
+          "content": "Consider recovery"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "stable identity is required",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 4,
+          "content": "Consider recovery"
+        }
+      },
+      {
+        "name": "lifetime is host-owned",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 4,
+          "clientMessageId": "user-1",
+          "content": "Consider recovery",
+          "lifetime": "other"
+        }
+      }
+    ]
+  },
+  "GroupChatControlResult": {
+    "valid": [
+      {
+        "name": "room and confirmed message sequence",
+        "value": {
+          "room": {
+            "roomId": "room-1",
+            "charter": {
+              "topic": "Review two designs",
+              "goal": "Select a storage plan",
+              "background": "",
+              "attachments": []
+            },
+            "charterRevision": 1,
+            "members": [
+              {
+                "profile": {
+                  "memberId": "1",
+                  "displayName": "Architect",
+                  "alias": "Member 1",
+                  "workMode": "kcoder",
+                  "modelSelection": {
+                    "provider": "offline",
+                    "model": "mock-v1"
+                  }
+                },
+                "status": {
+                  "state": "online"
+                },
+                "speakCount": 0,
+                "missedResponses": 0
+              },
+              {
+                "profile": {
+                  "memberId": "2",
+                  "displayName": "Reviewer",
+                  "alias": "Member 2",
+                  "workMode": "kcoder",
+                  "modelSelection": {
+                    "provider": "offline",
+                    "model": "mock-v1"
+                  }
+                },
+                "status": {
+                  "state": "online"
+                },
+                "speakCount": 0,
+                "missedResponses": 0
+              }
+            ],
+            "author": "1",
+            "phase": "configuring",
+            "phaseGeneration": 1,
+            "lastSequence": 5,
+            "budget": {
+              "discussionMessages": 15,
+              "totalTokens": 20000,
+              "closingReservePercent": 20
+            },
+            "usage": {
+              "discussionMessages": 0,
+              "measuredTokens": 0,
+              "estimatedTokens": 0,
+              "unknownUsageCalls": 0
+            },
+            "policy": {
+              "maxPlanRevisions": 2,
+              "bidWindowMs": 20000,
+              "speakTimeoutMs": 120000,
+              "proposalTimeoutMs": 300000,
+              "reviewTimeoutMs": 180000,
+              "ballotTimeoutMs": 120000,
+              "draftTimeoutMs": 300000,
+              "auditTimeoutMs": 120000,
+              "quietCountdownMs": 10000,
+              "userMergeWindowMs": 2000,
+              "maxSpeechChars": 800,
+              "maxProposalChars": 12000,
+              "maxCharterChars": 40000,
+              "maxWorkersPerProvider": 2,
+              "offlineAfterMissed": 3,
+              "summaryTriggerPercent": 60,
+              "decisionPolicyVersion": 2
+            },
+            "baseline": {
+              "kind": "no_repository"
+            },
+            "webEnabled": false,
+            "language": "en",
+            "floor": {
+              "roundSequence": 0,
+              "bidGeneration": 1,
+              "queued": [],
+              "passed": [],
+              "awaiting": []
+            },
+            "decisions": []
+          },
+          "messageSequence": 5
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "invalid message sequence",
+        "value": {
+          "room": {
+            "roomId": "room-1",
+            "charter": {
+              "topic": "Review two designs",
+              "goal": "Select a storage plan",
+              "background": "",
+              "attachments": []
+            },
+            "charterRevision": 1,
+            "members": [
+              {
+                "profile": {
+                  "memberId": "1",
+                  "displayName": "Architect",
+                  "alias": "Member 1",
+                  "workMode": "kcoder",
+                  "modelSelection": {
+                    "provider": "offline",
+                    "model": "mock-v1"
+                  }
+                },
+                "status": {
+                  "state": "online"
+                },
+                "speakCount": 0,
+                "missedResponses": 0
+              },
+              {
+                "profile": {
+                  "memberId": "2",
+                  "displayName": "Reviewer",
+                  "alias": "Member 2",
+                  "workMode": "kcoder",
+                  "modelSelection": {
+                    "provider": "offline",
+                    "model": "mock-v1"
+                  }
+                },
+                "status": {
+                  "state": "online"
+                },
+                "speakCount": 0,
+                "missedResponses": 0
+              }
+            ],
+            "author": "1",
+            "phase": "configuring",
+            "phaseGeneration": 1,
+            "lastSequence": 1,
+            "budget": {
+              "discussionMessages": 15,
+              "totalTokens": 20000,
+              "closingReservePercent": 20
+            },
+            "usage": {
+              "discussionMessages": 0,
+              "measuredTokens": 0,
+              "estimatedTokens": 0,
+              "unknownUsageCalls": 0
+            },
+            "policy": {
+              "maxPlanRevisions": 2,
+              "bidWindowMs": 20000,
+              "speakTimeoutMs": 120000,
+              "proposalTimeoutMs": 300000,
+              "reviewTimeoutMs": 180000,
+              "ballotTimeoutMs": 120000,
+              "draftTimeoutMs": 300000,
+              "auditTimeoutMs": 120000,
+              "quietCountdownMs": 10000,
+              "userMergeWindowMs": 2000,
+              "maxSpeechChars": 800,
+              "maxProposalChars": 12000,
+              "maxCharterChars": 40000,
+              "maxWorkersPerProvider": 2,
+              "offlineAfterMissed": 3,
+              "summaryTriggerPercent": 60
+            },
+            "baseline": {
+              "kind": "no_repository"
+            },
+            "webEnabled": false,
+            "language": "en",
+            "floor": {
+              "roundSequence": 0,
+              "bidGeneration": 1,
+              "queued": [],
+              "passed": [],
+              "awaiting": []
+            },
+            "decisions": []
+          },
+          "messageSequence": "4"
+        }
+      }
+    ]
+  },
+  "GroupChatDecisionEditParams": {
+    "valid": [
+      {
+        "name": "versioned owner command",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 5,
+          "decision": {
+            "decisionId": "d1",
+            "optionRevision": 2
+          },
+          "question": "Which recovery option?",
+          "options": [
+            {
+              "optionId": "d1-o1",
+              "label": "Restore"
+            },
+            {
+              "label": "Replay"
+            }
+          ]
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "room sequence is required",
+        "value": {
+          "roomId": "room-1",
+          "decision": {
+            "decisionId": "d1",
+            "optionRevision": 2
+          },
+          "question": "Which recovery option?",
+          "options": [
+            {
+              "optionId": "d1-o1",
+              "label": "Restore"
+            },
+            {
+              "label": "Replay"
+            }
+          ]
+        }
+      },
+      {
+        "name": "workspace facts are host-owned",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 5,
+          "decision": {
+            "decisionId": "d1",
+            "optionRevision": 2
+          },
+          "question": "Which recovery option?",
+          "options": [
+            {
+              "optionId": "d1-o1",
+              "label": "Restore"
+            },
+            {
+              "label": "Replay"
+            }
+          ],
+          "baselineChanged": false
+        }
+      }
+    ]
+  },
+  "GroupChatDecisionConfirmParams": {
+    "valid": [
+      {
+        "name": "versioned owner command",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 5,
+          "decisions": [
+            {
+              "decisionId": "d1",
+              "optionRevision": 2
+            }
+          ]
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "room sequence is required",
+        "value": {
+          "roomId": "room-1",
+          "decisions": [
+            {
+              "decisionId": "d1",
+              "optionRevision": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "workspace facts are host-owned",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 5,
+          "decisions": [
+            {
+              "decisionId": "d1",
+              "optionRevision": 2
+            }
+          ],
+          "baselineChanged": false
+        }
+      }
+    ]
+  },
+  "GroupChatDecisionResolveParams": {
+    "valid": [
+      {
+        "name": "versioned owner command",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 5,
+          "decision": {
+            "decisionId": "d1",
+            "optionRevision": 2
+          },
+          "chosen": "d1-o1",
+          "rationale": "Less downtime"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "room sequence is required",
+        "value": {
+          "roomId": "room-1",
+          "decision": {
+            "decisionId": "d1",
+            "optionRevision": 2
+          },
+          "chosen": "d1-o1",
+          "rationale": "Less downtime"
+        }
+      },
+      {
+        "name": "workspace facts are host-owned",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 5,
+          "decision": {
+            "decisionId": "d1",
+            "optionRevision": 2
+          },
+          "chosen": "d1-o1",
+          "rationale": "Less downtime",
+          "baselineChanged": false
+        }
+      }
+    ]
+  },
+  "GroupChatPlanFinalizeParams": {
+    "valid": [
+      {
+        "name": "versioned owner command",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 5,
+          "planVersion": 1,
+          "markdown": "# Final plan"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "room sequence is required",
+        "value": {
+          "roomId": "room-1",
+          "planVersion": 1,
+          "markdown": "# Final plan"
+        }
+      },
+      {
+        "name": "workspace facts are host-owned",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 5,
+          "planVersion": 1,
+          "markdown": "# Final plan",
+          "baselineChanged": false
+        }
+      }
+    ]
+  },
+  "GroupChatQuestionSkipParams": {
+    "valid": [
+      {
+        "name": "versioned owner command",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 5,
+          "messageSequence": 4
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "room sequence is required",
+        "value": {
+          "roomId": "room-1",
+          "messageSequence": 4
+        }
+      },
+      {
+        "name": "workspace facts are host-owned",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 5,
+          "messageSequence": 4,
+          "baselineChanged": false
+        }
+      }
+    ]
+  },
+  "GroupChatEventParams": {
+    "valid": [
+      {
+        "name": "one confirmed public event",
+        "value": {
+          "roomId": "room-1",
+          "event": {
+            "schemaVersion": 1,
+            "sequence": 3,
+            "atMs": 2,
+            "kind": "Paused",
+            "payload": {
+              "reason": "user"
+            }
+          }
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "private event body cannot appear in a withheld marker",
+        "value": {
+          "roomId": "room-1",
+          "event": {
+            "sequence": 3,
+            "atMs": 2,
+            "withheld": "unknown_kind",
+            "payload": {
+              "secret": "fixture"
+            }
+          }
+        }
+      },
+      {
+        "name": "owner is supplied by the connection",
+        "value": {
+          "roomId": "room-1",
+          "event": {
+            "schemaVersion": 1,
+            "sequence": 3,
+            "atMs": 2,
+            "kind": "Paused",
+            "payload": {
+              "reason": "user"
+            }
+          },
+          "owner": "client-chosen"
+        }
+      }
+    ]
+  },
+  "GroupChatGatewayRequestParams": {
+    "valid": [
+      {
+        "name": "authenticated peer read",
+        "value": {
+          "peerId": 1,
+          "method": "group/read",
+          "params": {
+            "roomId": "owned-room",
+            "afterSequence": 4
+          },
+          "events": true
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "caller cannot supply peer owner",
+        "value": {
+          "peerId": 1,
+          "method": "group/read",
+          "params": {
+            "roomId": "owned-room",
+            "afterSequence": 4
+          },
+          "events": true,
+          "owner": "other"
+        }
+      }
+    ]
+  },
+  "GroupChatGatewayCloseParams": {
+    "valid": [
+      {
+        "name": "detach exact peer",
+        "value": {
+          "peerId": 1
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "one peer per request",
+        "value": {
+          "peerId": 1,
+          "all": true
+        }
+      }
+    ]
+  },
+  "GroupChatGatewayEventParams": {
+    "valid": [
+      {
+        "name": "addressed notification",
+        "value": {
+          "peerId": 1,
+          "notification": {
+            "roomId": "room-1",
+            "event": {
+              "schemaVersion": 1,
+              "sequence": 3,
+              "atMs": 2,
+              "kind": "Paused",
+              "payload": {
+                "reason": "user"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "envelope carries only the addressed event",
+        "value": {
+          "peerId": 1,
+          "notification": {
+            "roomId": "room-1",
+            "event": {
+              "schemaVersion": 1,
+              "sequence": 3,
+              "atMs": 2,
+              "kind": "Paused",
+              "payload": {
+                "reason": "user"
+              }
+            }
+          },
+          "privateBody": "withheld"
+        }
+      }
+    ]
+  },
+  "GroupChatListParams": {
+    "valid": [
+      {
+        "name": "first page",
+        "value": {}
+      },
+      {
+        "name": "next page",
+        "value": {
+          "cursor": "0123456789abcdef0123456789abcdef:16",
+          "limit": 16
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "client cannot select account",
+        "value": {
+          "owner": "other"
+        }
+      }
+    ]
+  },
+  "GroupChatRoomSummary": {
+    "valid": [
+      {
+        "name": "receipt summary",
+        "value": {
+          "roomId": "room-1",
+          "topic": "Compare approaches"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "summary has no transcript",
+        "value": {
+          "roomId": "room-1",
+          "topic": "Topic",
+          "events": []
+        }
+      }
+    ]
+  },
+  "GroupChatListResult": {
+    "valid": [
+      {
+        "name": "available and unavailable entries",
+        "value": {
+          "rooms": [
+            {
+              "roomId": "room-1",
+              "topic": "Topic"
+            }
+          ],
+          "unavailable": 1
+        }
+      },
+      {
+        "name": "the workspace the rooms run in",
+        "value": {
+          "rooms": [],
+          "unavailable": 0,
+          "workspacePath": "/workspace/project"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "status is required",
+        "value": {
+          "rooms": []
+        }
+      }
+    ]
+  },
+  "GroupChatMemberJoinParams": {
+    "valid": [
+      {
+        "name": "join an explicit model on an approved additional provider",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 8,
+          "member": {
+            "displayName": "New reviewer",
+            "workMode": "kcoder",
+            "provider": "offline",
+            "model": "fixture-model"
+          },
+          "allowMultipleProviders": true
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "the client cannot supply a permanent member identity",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 8,
+          "member": {
+            "memberId": "injected",
+            "displayName": "New reviewer",
+            "workMode": "kcoder",
+            "provider": "offline",
+            "model": "fixture-model"
+          }
+        }
+      }
+    ]
+  },
+  "GroupChatDeleteParams": {
+    "valid": [
+      {
+        "name": "confirm the terminal room deletion",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 8,
+          "confirmed": true
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "deletion requires an explicit confirmation",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 8
+        }
+      }
+    ]
+  },
+  "GroupChatDeleteResult": {
+    "valid": [
+      {
+        "name": "authoritative room deletion receipt",
+        "value": {
+          "roomId": "room-1",
+          "deletionReceiptSha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "a room identity without a deletion receipt",
+        "value": {
+          "roomId": "room-1"
+        }
+      }
+    ]
+  },
+  "GroupChatMemberControlParams": {
+    "valid": [
+      {
+        "name": "scoped offline member",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 8,
+          "memberId": "member-1"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "control cannot replace model selection",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 8,
+          "memberId": "member-1",
+          "provider": "forged"
+        }
+      }
+    ]
+  },
+  "GroupChatCharterUpdateParams": {
+    "valid": [
+      {
+        "name": "replace the charter at a confirmed sequence",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 8,
+          "charter": {
+            "topic": "Recovery",
+            "goal": "Check the new constraints",
+            "background": "",
+            "attachments": []
+          }
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "missing confirmed sequence",
+        "value": {
+          "roomId": "room-1",
+          "charter": {
+            "topic": "Recovery",
+            "goal": "Check the new constraints"
+          }
+        }
+      }
+    ]
+  },
+  "GroupChatBudgetExtendParams": {
+    "valid": [
+      {
+        "name": "add to the current confirmed budget",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 8,
+          "discussionMessages": 5,
+          "totalTokens": 15000
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "caller cannot set original usage",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 8,
+          "discussionMessages": 0,
+          "totalTokens": 15000,
+          "used": 0
+        }
+      }
+    ]
+  },
+  "GroupChatConsultAskParams": {
+    "valid": [
+      {
+        "name": "consult the recorder with a stable request id",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 5,
+          "clientRequestId": "ask-1",
+          "question": "Who disagrees with the migration and why?"
+        }
+      },
+      {
+        "name": "consult two members in parallel",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 5,
+          "clientRequestId": "ask-2",
+          "question": "What would change your mind?",
+          "targets": [
+            "m1",
+            "m2"
+          ]
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "request id is required",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 5,
+          "question": "Where are we?"
+        }
+      },
+      {
+        "name": "unknown fields are rejected",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 5,
+          "clientRequestId": "ask-1",
+          "question": "Where are we?",
+          "broadcast": true
+        }
+      }
+    ]
+  },
+  "GroupChatPlanToTaskParams": {
+    "valid": [
+      {
+        "name": "link the finalized plan to its task thread",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 40,
+          "clientRequestId": "plan-task-1",
+          "planVersion": 2,
+          "planSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "taskThreadId": "thread-7"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "the task thread is required",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 40,
+          "clientRequestId": "plan-task-1",
+          "planVersion": 2,
+          "planSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "name": "unknown fields are rejected",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 40,
+          "clientRequestId": "plan-task-1",
+          "planVersion": 2,
+          "planSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "taskThreadId": "thread-7",
+          "markdown": "# plan"
+        }
+      }
+    ]
+  },
+  "GroupChatArbitrationSetParams": {
+    "valid": [
+      {
+        "name": "switch model auto arbitration off",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 9,
+          "enabled": false
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "enabled is required",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 9
+        }
+      },
+      {
+        "name": "unknown fields are rejected",
+        "value": {
+          "roomId": "room-1",
+          "expectedSequence": 9,
+          "enabled": true,
+          "arbiter": "m1"
+        }
+      }
+    ]
+  }
+}

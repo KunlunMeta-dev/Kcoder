@@ -1,0 +1,1795 @@
+{
+  "TeamArtifact": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamArtifactIntegrity": {
+        "enum": [
+          "verified",
+          "legacy"
+        ],
+        "type": "string"
+      },
+      "TeamArtifactReview": {
+        "enum": [
+          "unreviewed",
+          "rejected",
+          "approved"
+        ],
+        "type": "string"
+      }
+    },
+    "description": "A single observation carries neither a result identifier nor a write receipt.",
+    "properties": {
+      "attemptId": {
+        "type": "string"
+      },
+      "generation": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "integrity": {
+        "$ref": "#/definitions/TeamArtifactIntegrity"
+      },
+      "nodeId": {
+        "type": "string"
+      },
+      "review": {
+        "$ref": "#/definitions/TeamArtifactReview"
+      },
+      "sha256": {
+        "type": "string"
+      },
+      "text": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "attemptId",
+      "generation",
+      "integrity",
+      "nodeId",
+      "review",
+      "sha256",
+      "text"
+    ],
+    "title": "TeamArtifact",
+    "type": "object"
+  },
+  "TeamArtifactRead": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "attemptId": {
+        "type": "string"
+      },
+      "expectedSha256": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "generation": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "nodeId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "attemptId",
+      "generation",
+      "graphId",
+      "graphRevision",
+      "nodeId",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamArtifactRead",
+    "type": "object"
+  },
+  "TeamNotebookPage": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "KnowledgeHubSessionScope": {
+        "additionalProperties": false,
+        "description": "One knowledge base selection saved with a session: the agent tool may read only these knowledge bases, in this workspace, through this target-side connection.",
+        "properties": {
+          "connectionId": {
+            "type": "string"
+          },
+          "kbIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "connectionId",
+          "kbIds",
+          "workspaceId"
+        ],
+        "type": "object"
+      },
+      "TeamNote": {
+        "additionalProperties": false,
+        "properties": {
+          "authorNodeId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "body": {
+            "type": "string"
+          },
+          "createdAtMs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/definitions/TeamNoteKind"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "body",
+          "createdAtMs",
+          "id",
+          "kind",
+          "title"
+        ],
+        "type": "object"
+      },
+      "TeamNoteKind": {
+        "enum": [
+          "material",
+          "decision",
+          "interface",
+          "progress",
+          "risk"
+        ],
+        "type": "string"
+      },
+      "TeamNotebookSources": {
+        "additionalProperties": false,
+        "properties": {
+          "memberRead": {
+            "type": "boolean"
+          },
+          "memberWrite": {
+            "type": "boolean"
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "serverScopes": {
+            "items": {
+              "$ref": "#/definitions/KnowledgeHubSessionScope"
+            },
+            "type": "array"
+          },
+          "wikiLibraries": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "memberRead",
+          "memberWrite",
+          "published",
+          "serverScopes",
+          "wikiLibraries"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "notes": {
+        "items": {
+          "$ref": "#/definitions/TeamNote"
+        },
+        "type": "array"
+      },
+      "requestId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "revision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "sources": {
+        "$ref": "#/definitions/TeamNotebookSources"
+      }
+    },
+    "required": [
+      "graphId",
+      "graphRevision",
+      "notes",
+      "revision",
+      "sources"
+    ],
+    "title": "TeamNotebookPage",
+    "type": "object"
+  },
+  "TeamNotebookRead": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "graphId",
+      "graphRevision",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamNotebookRead",
+    "type": "object"
+  },
+  "TeamNotebookUpdate": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "KnowledgeHubSessionScope": {
+        "additionalProperties": false,
+        "description": "One knowledge base selection saved with a session: the agent tool may read only these knowledge bases, in this workspace, through this target-side connection.",
+        "properties": {
+          "connectionId": {
+            "type": "string"
+          },
+          "kbIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "connectionId",
+          "kbIds",
+          "workspaceId"
+        ],
+        "type": "object"
+      },
+      "TeamNoteKind": {
+        "enum": [
+          "material",
+          "decision",
+          "interface",
+          "progress",
+          "risk"
+        ],
+        "type": "string"
+      },
+      "TeamNotebookChange": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "add"
+                ],
+                "type": "string"
+              },
+              "body": {
+                "type": "string"
+              },
+              "kind": {
+                "$ref": "#/definitions/TeamNoteKind"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "action",
+              "body",
+              "kind",
+              "title"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "remove"
+                ],
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "action",
+              "id"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "configure"
+                ],
+                "type": "string"
+              },
+              "sources": {
+                "$ref": "#/definitions/TeamNotebookSources"
+              }
+            },
+            "required": [
+              "action",
+              "sources"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "TeamNotebookSources": {
+        "additionalProperties": false,
+        "properties": {
+          "memberRead": {
+            "type": "boolean"
+          },
+          "memberWrite": {
+            "type": "boolean"
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "serverScopes": {
+            "items": {
+              "$ref": "#/definitions/KnowledgeHubSessionScope"
+            },
+            "type": "array"
+          },
+          "wikiLibraries": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "memberRead",
+          "memberWrite",
+          "published",
+          "serverScopes",
+          "wikiLibraries"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "change": {
+        "$ref": "#/definitions/TeamNotebookChange"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "revision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "change",
+      "graphId",
+      "graphRevision",
+      "requestId",
+      "revision",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamNotebookUpdate",
+    "type": "object"
+  },
+  "TeamProjectArchive": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "archived": {
+        "type": "boolean"
+      },
+      "confirmed": {
+        "type": "boolean"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "archived",
+      "confirmed",
+      "requestId",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamProjectArchive",
+    "type": "object"
+  },
+  "TeamProjectArchiveList": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamProjectArchiveList",
+    "type": "object"
+  },
+  "TeamProjectArchivePage": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "archivedWorkIds": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "restrictedWorkIds": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "archivedWorkIds",
+      "restrictedWorkIds"
+    ],
+    "title": "TeamProjectArchivePage",
+    "type": "object"
+  },
+  "TeamProjectArchiveResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "archived": {
+        "type": "boolean"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "archived",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamProjectArchiveResult",
+    "type": "object"
+  },
+  "TeamProjectOverview": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamProjectOverviewRun": {
+        "additionalProperties": false,
+        "description": "A cancellation locator, never authority to start a turn or inspect members.",
+        "properties": {
+          "canStop": {
+            "type": "boolean"
+          },
+          "graphId": {
+            "type": "string"
+          },
+          "graphRevision": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "runId": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "canStop",
+          "graphId",
+          "graphRevision",
+          "runId",
+          "state"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "active": {
+        "type": "boolean"
+      },
+      "attention": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "completed": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "mode": {
+        "type": "string"
+      },
+      "run": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/TeamProjectOverviewRun"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "running": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "total": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "updatedAtMs": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "active",
+      "attention",
+      "completed",
+      "mode",
+      "running",
+      "threadId",
+      "total",
+      "workId"
+    ],
+    "title": "TeamProjectOverview",
+    "type": "object"
+  },
+  "TeamProjectOverviewPage": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamProjectOverview": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "attention": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "completed": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "run": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/TeamProjectOverviewRun"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "running": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "total": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "updatedAtMs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "workId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "active",
+          "attention",
+          "completed",
+          "mode",
+          "running",
+          "threadId",
+          "total",
+          "workId"
+        ],
+        "type": "object"
+      },
+      "TeamProjectOverviewRun": {
+        "additionalProperties": false,
+        "description": "A cancellation locator, never authority to start a turn or inspect members.",
+        "properties": {
+          "canStop": {
+            "type": "boolean"
+          },
+          "graphId": {
+            "type": "string"
+          },
+          "graphRevision": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "runId": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "canStop",
+          "graphId",
+          "graphRevision",
+          "runId",
+          "state"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/definitions/TeamProjectOverview"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "title": "TeamProjectOverviewPage",
+    "type": "object"
+  },
+  "TeamProjectOverviewRequest": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamRoot": {
+        "additionalProperties": false,
+        "properties": {
+          "threadId": {
+            "type": "string"
+          },
+          "workId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "threadId",
+          "workId"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "projects": {
+        "items": {
+          "$ref": "#/definitions/TeamRoot"
+        },
+        "type": "array"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "projects",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamProjectOverviewRequest",
+    "type": "object"
+  },
+  "TeamProjectOverviewRun": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "A cancellation locator, never authority to start a turn or inspect members.",
+    "properties": {
+      "canStop": {
+        "type": "boolean"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "runId": {
+        "type": "string"
+      },
+      "state": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "canStop",
+      "graphId",
+      "graphRevision",
+      "runId",
+      "state"
+    ],
+    "title": "TeamProjectOverviewRun",
+    "type": "object"
+  },
+  "TeamWorkspaceAccess": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "directory": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "nodeId": {
+        "type": "string"
+      },
+      "readOnly": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "nodeId",
+      "readOnly"
+    ],
+    "title": "TeamWorkspaceAccess",
+    "type": "object"
+  },
+  "TeamWorkspaceApply": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "confirmed": {
+        "type": "boolean"
+      },
+      "digest": {
+        "type": "string"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "nodeId": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "runId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "confirmed",
+      "digest",
+      "graphId",
+      "graphRevision",
+      "nodeId",
+      "requestId",
+      "runId",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamWorkspaceApply",
+    "type": "object"
+  },
+  "TeamWorkspaceChanges": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "appliedBy": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "baseCommit": {
+        "type": "string"
+      },
+      "branch": {
+        "type": "string"
+      },
+      "digest": {
+        "type": "string"
+      },
+      "files": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "head": {
+        "type": "string"
+      },
+      "nodeId": {
+        "type": "string"
+      },
+      "patch": {
+        "type": "string"
+      },
+      "path": {
+        "type": "string"
+      },
+      "runId": {
+        "type": "string"
+      },
+      "state": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "baseCommit",
+      "branch",
+      "digest",
+      "files",
+      "graphId",
+      "graphRevision",
+      "head",
+      "nodeId",
+      "patch",
+      "path",
+      "runId",
+      "state"
+    ],
+    "title": "TeamWorkspaceChanges",
+    "type": "object"
+  },
+  "TeamWorkspaceControl": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamWorkspaceAccess": {
+        "additionalProperties": false,
+        "properties": {
+          "directory": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "readOnly": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "nodeId",
+          "readOnly"
+        ],
+        "type": "object"
+      },
+      "TeamWorkspaceLayout": {
+        "additionalProperties": false,
+        "properties": {
+          "baseCommit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "members": {
+            "items": {
+              "$ref": "#/definitions/TeamWorkspaceAccess"
+            },
+            "type": "array"
+          },
+          "mode": {
+            "$ref": "#/definitions/TeamWorkspaceMode"
+          }
+        },
+        "required": [
+          "members",
+          "mode"
+        ],
+        "type": "object"
+      },
+      "TeamWorkspaceMode": {
+        "enum": [
+          "protected",
+          "worktree"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "confirmed": {
+        "type": "boolean"
+      },
+      "expectedRunRevision": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "layout": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/TeamWorkspaceLayout"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "runId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "action",
+      "confirmed",
+      "graphId",
+      "graphRevision",
+      "requestId",
+      "runId",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamWorkspaceControl",
+    "type": "object"
+  },
+  "TeamWorkspaceEvidence": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamCheckStatus": {
+        "enum": [
+          "pending",
+          "verified",
+          "file_missing",
+          "file_changed",
+          "command_missing",
+          "command_failed",
+          "unverifiable"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "command": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "digest": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "exitCode": {
+        "format": "int32",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "file": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "status": {
+        "$ref": "#/definitions/TeamCheckStatus"
+      }
+    },
+    "required": [
+      "status"
+    ],
+    "title": "TeamWorkspaceEvidence",
+    "type": "object"
+  },
+  "TeamWorkspaceInspect": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "nodeId": {
+        "type": "string"
+      },
+      "runId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "graphId",
+      "graphRevision",
+      "nodeId",
+      "runId",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamWorkspaceInspect",
+    "type": "object"
+  },
+  "TeamWorkspaceLayout": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamWorkspaceAccess": {
+        "additionalProperties": false,
+        "properties": {
+          "directory": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "readOnly": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "nodeId",
+          "readOnly"
+        ],
+        "type": "object"
+      },
+      "TeamWorkspaceMode": {
+        "enum": [
+          "protected",
+          "worktree"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "baseCommit": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "members": {
+        "items": {
+          "$ref": "#/definitions/TeamWorkspaceAccess"
+        },
+        "type": "array"
+      },
+      "mode": {
+        "$ref": "#/definitions/TeamWorkspaceMode"
+      }
+    },
+    "required": [
+      "members",
+      "mode"
+    ],
+    "title": "TeamWorkspaceLayout",
+    "type": "object"
+  },
+  "TeamWorkspaceMember": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamCheckStatus": {
+        "enum": [
+          "pending",
+          "verified",
+          "file_missing",
+          "file_changed",
+          "command_missing",
+          "command_failed",
+          "unverifiable"
+        ],
+        "type": "string"
+      },
+      "TeamWorkspaceEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "command": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "digest": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "exitCode": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "file": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "$ref": "#/definitions/TeamCheckStatus"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "interaction": {
+        "description": "Gateway-only hint. The original member retains the actual prompt.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "nodeId": {
+        "type": "string"
+      },
+      "state": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "turnId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "verification": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/TeamWorkspaceEvidence"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "nodeId",
+      "state"
+    ],
+    "title": "TeamWorkspaceMember",
+    "type": "object"
+  },
+  "TeamWorkspacePreview": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "baseCommit": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "dirty": {
+        "type": "boolean"
+      },
+      "git": {
+        "type": "boolean"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "pathTooLong": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "dirty",
+      "git",
+      "graphId",
+      "graphRevision"
+    ],
+    "title": "TeamWorkspacePreview",
+    "type": "object"
+  },
+  "TeamWorkspaceRule": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "command": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "file": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "nodeId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "nodeId"
+    ],
+    "title": "TeamWorkspaceRule",
+    "type": "object"
+  },
+  "TeamWorkspaceStart": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamWorkspaceAccess": {
+        "additionalProperties": false,
+        "properties": {
+          "directory": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "readOnly": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "nodeId",
+          "readOnly"
+        ],
+        "type": "object"
+      },
+      "TeamWorkspaceLayout": {
+        "additionalProperties": false,
+        "properties": {
+          "baseCommit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "members": {
+            "items": {
+              "$ref": "#/definitions/TeamWorkspaceAccess"
+            },
+            "type": "array"
+          },
+          "mode": {
+            "$ref": "#/definitions/TeamWorkspaceMode"
+          }
+        },
+        "required": [
+          "members",
+          "mode"
+        ],
+        "type": "object"
+      },
+      "TeamWorkspaceMode": {
+        "enum": [
+          "protected",
+          "worktree"
+        ],
+        "type": "string"
+      },
+      "TeamWorkspaceRule": {
+        "additionalProperties": false,
+        "properties": {
+          "command": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "file": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nodeId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nodeId"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "confirmed": {
+        "type": "boolean"
+      },
+      "english": {
+        "type": "boolean"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "layout": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/TeamWorkspaceLayout"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "revisionGuard": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "strict": {
+        "type": "boolean"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "verification": {
+        "items": {
+          "$ref": "#/definitions/TeamWorkspaceRule"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "confirmed",
+      "english",
+      "graphId",
+      "graphRevision",
+      "requestId",
+      "strict",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamWorkspaceStart",
+    "type": "object"
+  },
+  "TeamWorkspaceStatus": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamCheckStatus": {
+        "enum": [
+          "pending",
+          "verified",
+          "file_missing",
+          "file_changed",
+          "command_missing",
+          "command_failed",
+          "unverifiable"
+        ],
+        "type": "string"
+      },
+      "TeamWorkspaceAccess": {
+        "additionalProperties": false,
+        "properties": {
+          "directory": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "readOnly": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "nodeId",
+          "readOnly"
+        ],
+        "type": "object"
+      },
+      "TeamWorkspaceEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "command": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "digest": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "exitCode": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "file": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "$ref": "#/definitions/TeamCheckStatus"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "TeamWorkspaceLayout": {
+        "additionalProperties": false,
+        "properties": {
+          "baseCommit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "members": {
+            "items": {
+              "$ref": "#/definitions/TeamWorkspaceAccess"
+            },
+            "type": "array"
+          },
+          "mode": {
+            "$ref": "#/definitions/TeamWorkspaceMode"
+          }
+        },
+        "required": [
+          "members",
+          "mode"
+        ],
+        "type": "object"
+      },
+      "TeamWorkspaceMember": {
+        "additionalProperties": false,
+        "properties": {
+          "interaction": {
+            "description": "Gateway-only hint. The original member retains the actual prompt.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "turnId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verification": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/TeamWorkspaceEvidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "nodeId",
+          "state"
+        ],
+        "type": "object"
+      },
+      "TeamWorkspaceMode": {
+        "enum": [
+          "protected",
+          "worktree"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "canStart": {
+        "type": "boolean"
+      },
+      "canStop": {
+        "type": "boolean"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "layout": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/TeamWorkspaceLayout"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "members": {
+        "items": {
+          "$ref": "#/definitions/TeamWorkspaceMember"
+        },
+        "type": "array"
+      },
+      "recoveryRequired": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "runId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "runRevision": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "scheduled": {
+        "type": "boolean"
+      },
+      "state": {
+        "type": "string"
+      },
+      "strict": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "canStart",
+      "canStop",
+      "graphId",
+      "graphRevision",
+      "members",
+      "scheduled",
+      "state",
+      "strict"
+    ],
+    "title": "TeamWorkspaceStatus",
+    "type": "object"
+  }
+}

@@ -1,0 +1,174 @@
+.row,
+.scopes,
+.search {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+.row > :first-child {
+  min-width: min(150px, 100%);
+}
+.scopes {
+  width: fit-content;
+  border-radius: var(--radius-lg);
+  background: rgb(var(--color-bg-surface));
+  padding: 4px;
+  gap: 2px;
+}
+.scopes button {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 5px 12px;
+  border-radius: var(--radius-md);
+  color: rgb(var(--color-text-secondary));
+  white-space: nowrap;
+}
+.scopes button:hover:not(:disabled) {
+  color: rgb(var(--color-text-primary));
+}
+.scopes button[aria-pressed='true'] {
+  background: rgb(var(--color-bg-base));
+  color: rgb(var(--color-text-primary));
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.08);
+}
+.scopes button:disabled {
+  opacity: 0.7;
+}
+.search {
+  flex: 1 1 min(330px, 100%);
+  max-width: 520px;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+}
+.search button {
+  flex-shrink: 0;
+}
+.compose,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.form,
+.source,
+.evidence,
+.card {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgb(var(--color-text-primary) / 0.1);
+}
+.source {
+  background: rgb(var(--color-bg-surface));
+  border-color: transparent;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.field {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+.field > span:first-child {
+  color: rgb(var(--color-text-secondary));
+}
+.dates {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(120px, 34%);
+  gap: 10px;
+}
+.form .scopes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+}
+.card {
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+}
+.card > .row:first-child {
+  border-bottom: 1px solid rgb(var(--color-text-primary) / 0.08);
+  padding-bottom: 10px;
+}
+.proof {
+  user-select: text;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 22rem;
+  overflow-y: auto;
+}
+.empty {
+  display: grid;
+  gap: 6px;
+  text-align: center;
+  justify-items: center;
+  border: 1px dashed rgb(var(--color-text-primary) / 0.16);
+  padding: 34px 16px;
+  border-radius: var(--radius-xl);
+  color: rgb(var(--color-text-secondary));
+}
+@container team (max-width:800px) {
+  .compose,
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .row > :first-child {
+    flex-basis: auto;
+  }
+  .row > div:first-child {
+    flex-basis: 100%;
+  }
+  .scopes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  .scopes button,
+  .row button,
+  .card button {
+    min-height: 44px;
+  }
+  .scopes button {
+    padding: 5px 6px;
+  }
+  .search {
+    max-width: 100%;
+  }
+  .form,
+  .source,
+  .evidence,
+  .card {
+    padding: 14px;
+  }
+}
+@container team (max-width:390px) {
+  .dates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scopes button {
+    flex-direction: column;
+    gap: 3px;
+    white-space: normal;
+  }
+  .card .row {
+    align-items: start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .search button {
+    padding-inline: 10px;
+  }
+}

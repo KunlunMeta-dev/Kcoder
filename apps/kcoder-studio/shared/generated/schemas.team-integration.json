@@ -1,0 +1,623 @@
+{
+  "TeamIntegrationApprove": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "candidateId": {
+        "type": "string"
+      },
+      "checkRequestId": {
+        "type": "string"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "candidateId",
+      "checkRequestId",
+      "graphId",
+      "graphRevision",
+      "requestId",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamIntegrationApprove",
+    "type": "object"
+  },
+  "TeamIntegrationCandidate": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamIntegrationCheck": {
+        "additionalProperties": false,
+        "properties": {
+          "cancelled": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "diagnosticSha256": {
+            "type": "string"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/definitions/TeamIntegrationEvent"
+            },
+            "type": "array"
+          },
+          "exitCode": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "failedLines": {
+            "items": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "failures": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "matched": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "outputSha256": {
+            "type": "string"
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "skipped": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "todo": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "diagnosticSha256",
+          "matched",
+          "outputSha256",
+          "passed",
+          "reason",
+          "revision"
+        ],
+        "type": "object"
+      },
+      "TeamIntegrationEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "line": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "kind",
+          "line"
+        ],
+        "type": "object"
+      },
+      "TeamIntegrationNote": {
+        "additionalProperties": false,
+        "properties": {
+          "attemptId": {
+            "type": "string"
+          },
+          "line": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "path": {
+            "type": "string"
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "attemptId",
+          "line",
+          "path",
+          "requestId",
+          "text"
+        ],
+        "type": "object"
+      },
+      "TeamIntegrationPart": {
+        "additionalProperties": false,
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "commit": {
+            "type": "string"
+          },
+          "ranges": {
+            "items": {
+              "$ref": "#/definitions/TeamIntegrationRange"
+            },
+            "type": "array"
+          },
+          "source": {
+            "$ref": "#/definitions/TeamIntegrationSource"
+          }
+        },
+        "required": [
+          "branch",
+          "commit",
+          "ranges",
+          "source"
+        ],
+        "type": "object"
+      },
+      "TeamIntegrationRange": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "line": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "count",
+          "line",
+          "path"
+        ],
+        "type": "object"
+      },
+      "TeamIntegrationSource": {
+        "additionalProperties": false,
+        "properties": {
+          "attemptId": {
+            "type": "string"
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "worktreeId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "attemptId",
+          "nodeId",
+          "worktreeId"
+        ],
+        "type": "object"
+      },
+      "TeamIntegrationState": {
+        "enum": [
+          "preview",
+          "conflict",
+          "checking",
+          "failed",
+          "verified",
+          "stale",
+          "unknown",
+          "accepted"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "approvalId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "base": {
+        "type": "string"
+      },
+      "baseCommit": {
+        "type": "string"
+      },
+      "checks": {
+        "items": {
+          "$ref": "#/definitions/TeamIntegrationCheck"
+        },
+        "type": "array"
+      },
+      "conflicts": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string"
+      },
+      "notes": {
+        "items": {
+          "$ref": "#/definitions/TeamIntegrationNote"
+        },
+        "type": "array"
+      },
+      "parts": {
+        "items": {
+          "$ref": "#/definitions/TeamIntegrationPart"
+        },
+        "type": "array"
+      },
+      "requestId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "resultId": {
+        "type": "string"
+      },
+      "state": {
+        "$ref": "#/definitions/TeamIntegrationState"
+      },
+      "test": {
+        "type": "string"
+      },
+      "tree": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "base",
+      "baseCommit",
+      "checks",
+      "conflicts",
+      "graphId",
+      "id",
+      "notes",
+      "parts",
+      "resultId",
+      "state",
+      "test",
+      "tree"
+    ],
+    "title": "TeamIntegrationCandidate",
+    "type": "object"
+  },
+  "TeamIntegrationFeedback": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "attemptId": {
+        "type": "string"
+      },
+      "candidateId": {
+        "type": "string"
+      },
+      "checkRequestId": {
+        "type": "string"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "line": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "path": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "text": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "attemptId",
+      "candidateId",
+      "checkRequestId",
+      "graphId",
+      "graphRevision",
+      "line",
+      "path",
+      "requestId",
+      "text",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamIntegrationFeedback",
+    "type": "object"
+  },
+  "TeamIntegrationPreview": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamIntegrationSource": {
+        "additionalProperties": false,
+        "properties": {
+          "attemptId": {
+            "type": "string"
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "worktreeId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "attemptId",
+          "nodeId",
+          "worktreeId"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "sources": {
+        "items": {
+          "$ref": "#/definitions/TeamIntegrationSource"
+        },
+        "type": "array"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "graphId",
+      "graphRevision",
+      "sources",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamIntegrationPreview",
+    "type": "object"
+  },
+  "TeamIntegrationRetain": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "approvalId": {
+        "type": "string"
+      },
+      "candidateId": {
+        "type": "string"
+      },
+      "checkRequestId": {
+        "type": "string"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "token": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "approvalId",
+      "candidateId",
+      "checkRequestId",
+      "graphId",
+      "graphRevision",
+      "requestId",
+      "threadId",
+      "token",
+      "workId"
+    ],
+    "title": "TeamIntegrationRetain",
+    "type": "object"
+  },
+  "TeamIntegrationRetention": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "base": {
+        "type": "string"
+      },
+      "branch": {
+        "type": "string"
+      },
+      "candidateId": {
+        "type": "string"
+      },
+      "commit": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "requestId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "state": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "token": {
+        "type": "string"
+      },
+      "worktreeId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "base",
+      "branch",
+      "candidateId",
+      "state",
+      "threadId",
+      "token",
+      "worktreeId"
+    ],
+    "title": "TeamIntegrationRetention",
+    "type": "object"
+  },
+  "TeamIntegrationRun": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamIntegrationSource": {
+        "additionalProperties": false,
+        "properties": {
+          "attemptId": {
+            "type": "string"
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "worktreeId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "attemptId",
+          "nodeId",
+          "worktreeId"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "candidateId": {
+        "type": "string"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "sources": {
+        "items": {
+          "$ref": "#/definitions/TeamIntegrationSource"
+        },
+        "type": "array"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "candidateId",
+      "graphId",
+      "graphRevision",
+      "requestId",
+      "sources",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamIntegrationRun",
+    "type": "object"
+  }
+}

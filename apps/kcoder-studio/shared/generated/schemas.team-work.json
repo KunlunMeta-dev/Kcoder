@@ -1,0 +1,2990 @@
+{
+  "TeamAssignmentRequest": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "nodeId": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "task": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "ticket": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "action",
+      "graphId",
+      "graphRevision",
+      "nodeId",
+      "requestId",
+      "task",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamAssignmentRequest",
+    "type": "object"
+  },
+  "TeamAssignmentView": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamAssignmentSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "bytes": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "files": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "invalid": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "lines": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "valid": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "words": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "bytes",
+          "files",
+          "invalid",
+          "lines",
+          "valid",
+          "words"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "account": {
+        "type": "string"
+      },
+      "actions": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "actual": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "artifact": {
+        "type": "string"
+      },
+      "assignmentId": {
+        "type": "string"
+      },
+      "available": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "connection": {
+        "type": "string"
+      },
+      "costMicros": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "failed": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "held": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "idle": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "leaseUntil": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "nodeId": {
+        "type": "string"
+      },
+      "queued": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "receipt": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "slots": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "starts": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "state": {
+        "type": "string"
+      },
+      "summary": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/TeamAssignmentSummary"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "targetId": {
+        "type": "string"
+      },
+      "task": {
+        "type": "string"
+      },
+      "ticket": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "workerId": {
+        "type": "string"
+      },
+      "workspace": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "account",
+      "actions",
+      "artifact",
+      "assignmentId",
+      "available",
+      "connection",
+      "failed",
+      "graphId",
+      "graphRevision",
+      "held",
+      "idle",
+      "nodeId",
+      "queued",
+      "reason",
+      "requestId",
+      "slots",
+      "state",
+      "targetId",
+      "task",
+      "workerId",
+      "workspace"
+    ],
+    "title": "TeamAssignmentView",
+    "type": "object"
+  },
+  "TeamAttempt": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamAdapter": {
+        "enum": [
+          "codex",
+          "claude"
+        ],
+        "type": "string"
+      },
+      "TeamAttemptState": {
+        "enum": [
+          "reserved",
+          "starting",
+          "running",
+          "reported",
+          "verified",
+          "failed",
+          "cancelled",
+          "uncertain",
+          "superseded"
+        ],
+        "type": "string"
+      },
+      "TeamExecution": {
+        "additionalProperties": false,
+        "description": "An observation of one terminal turn. A session hash is a source reference only and cannot be used to adopt or resume that session.",
+        "properties": {
+          "adapter": {
+            "$ref": "#/definitions/TeamAdapter"
+          },
+          "model": {
+            "type": "string"
+          },
+          "sequence": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "sourceDigest": {
+            "type": "string"
+          },
+          "usage": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/TeamTokenUsage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "adapter",
+          "model",
+          "sequence",
+          "sourceDigest"
+        ],
+        "type": "object"
+      },
+      "TeamReportFailure": {
+        "enum": [
+          "truncated",
+          "empty",
+          "tool_request",
+          "output_too_large",
+          "assignment_too_large",
+          "invalid_content"
+        ],
+        "type": "string"
+      },
+      "TeamTokenUsage": {
+        "additionalProperties": false,
+        "properties": {
+          "inputTokens": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "outputTokens": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "inputTokens",
+          "outputTokens"
+        ],
+        "type": "object"
+      },
+      "TeamUncertainty": {
+        "description": "A bounded observation of a lost result, never an authorization to retry.",
+        "enum": [
+          "deadline",
+          "stream_interrupted",
+          "provider_error",
+          "invalid_output",
+          "host_interrupted",
+          "cancelled",
+          "cleanup_unconfirmed",
+          "unknown"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "attemptId": {
+        "type": "string"
+      },
+      "execution": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/TeamExecution"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "generation": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "nodeId": {
+        "type": "string"
+      },
+      "reportFailure": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/TeamReportFailure"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Negotiated projection only. This is never a retry authorization."
+      },
+      "state": {
+        "$ref": "#/definitions/TeamAttemptState"
+      },
+      "uncertainty": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/TeamUncertainty"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "attemptId",
+      "generation",
+      "nodeId",
+      "state"
+    ],
+    "title": "TeamAttempt",
+    "type": "object"
+  },
+  "TeamCapacityView": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamCapacityCount": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "budget": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "slots": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "used": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "active",
+          "budget",
+          "slots",
+          "used"
+        ],
+        "type": "object"
+      },
+      "TeamPrice": {
+        "additionalProperties": false,
+        "properties": {
+          "currency": {
+            "type": "string"
+          },
+          "inputMicrosPerMillion": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "observedAt": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "outputMicrosPerMillion": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "validUntil": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "currency",
+          "inputMicrosPerMillion",
+          "observedAt",
+          "outputMicrosPerMillion",
+          "validUntil",
+          "version"
+        ],
+        "type": "object"
+      },
+      "TeamRoleCapacity": {
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "usage": {
+            "$ref": "#/definitions/TeamCapacityCount"
+          }
+        },
+        "required": [
+          "usage"
+        ],
+        "type": "object"
+      },
+      "TeamRouteMeter": {
+        "additionalProperties": false,
+        "properties": {
+          "attemptId": {
+            "type": "string"
+          },
+          "automatic": {
+            "type": "boolean"
+          },
+          "estimatedMicros": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "model": {
+            "type": "string"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/TeamPrice"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provider": {
+            "type": "string"
+          },
+          "usage": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/TeamTokenUsage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "attemptId",
+          "automatic",
+          "model",
+          "provider"
+        ],
+        "type": "object"
+      },
+      "TeamTokenUsage": {
+        "additionalProperties": false,
+        "properties": {
+          "inputTokens": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "outputTokens": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "inputTokens",
+          "outputTokens"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "account": {
+        "$ref": "#/definitions/TeamCapacityCount"
+      },
+      "approvals": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "machine": {
+        "$ref": "#/definitions/TeamCapacityCount"
+      },
+      "meters": {
+        "items": {
+          "$ref": "#/definitions/TeamRouteMeter"
+        },
+        "type": "array"
+      },
+      "project": {
+        "$ref": "#/definitions/TeamCapacityCount"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "roles": {
+        "items": {
+          "$ref": "#/definitions/TeamRoleCapacity"
+        },
+        "type": "array"
+      },
+      "unresolved": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "waiting": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "account",
+      "approvals",
+      "graphId",
+      "graphRevision",
+      "machine",
+      "meters",
+      "project",
+      "reason",
+      "roles",
+      "unresolved",
+      "waiting"
+    ],
+    "title": "TeamCapacityView",
+    "type": "object"
+  },
+  "TeamChanged": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "graphId",
+      "graphRevision",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamChanged",
+    "type": "object"
+  },
+  "TeamControl": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "executorToken": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "reportBasis": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "reportRecovery": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "strict": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "action",
+      "graphId",
+      "graphRevision",
+      "requestId",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamControl",
+    "type": "object"
+  },
+  "TeamCreateWork": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "requestId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "requestId",
+      "threadId",
+      "title",
+      "workId"
+    ],
+    "title": "TeamCreateWork",
+    "type": "object"
+  },
+  "TeamExecutorView": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamExecutorModel": {
+        "additionalProperties": false,
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "model",
+          "nodeId",
+          "provider"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "models": {
+        "items": {
+          "$ref": "#/definitions/TeamExecutorModel"
+        },
+        "type": "array"
+      },
+      "platform": {
+        "type": "string"
+      },
+      "program": {
+        "type": "string"
+      },
+      "sessionResume": {
+        "type": "boolean"
+      },
+      "status": {
+        "type": "string"
+      },
+      "token": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "tools": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "graphId",
+      "graphRevision",
+      "models",
+      "platform",
+      "program",
+      "sessionResume",
+      "status",
+      "tools"
+    ],
+    "title": "TeamExecutorView",
+    "type": "object"
+  },
+  "TeamFeedbackAssign": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamFeedbackSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "fileDigest": {
+            "type": "string"
+          },
+          "grade": {
+            "type": "string"
+          },
+          "implement": {
+            "type": "string"
+          },
+          "issue": {
+            "type": "string"
+          },
+          "line": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "path": {
+            "type": "string"
+          },
+          "review": {
+            "type": "string"
+          },
+          "sourceDigest": {
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "fileDigest",
+          "grade",
+          "implement",
+          "issue",
+          "line",
+          "path",
+          "review",
+          "sourceDigest",
+          "sources"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "spec": {
+        "$ref": "#/definitions/TeamFeedbackSpec"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "graphId",
+      "graphRevision",
+      "requestId",
+      "spec",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamFeedbackAssign",
+    "type": "object"
+  },
+  "TeamFeedbackReview": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "decision": {
+        "type": "string"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "head": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "resultId": {
+        "type": "string"
+      },
+      "signature": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "decision",
+      "graphId",
+      "graphRevision",
+      "head",
+      "requestId",
+      "resultId",
+      "signature",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamFeedbackReview",
+    "type": "object"
+  },
+  "TeamFeedbackView": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamFeedbackAssignment": {
+        "additionalProperties": false,
+        "properties": {
+          "base": {
+            "type": "string"
+          },
+          "parentId": {
+            "type": "string"
+          },
+          "parentRevision": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "reviewer": {
+            "type": "string"
+          },
+          "reviewerKey": {
+            "type": "string"
+          },
+          "spec": {
+            "$ref": "#/definitions/TeamFeedbackSpec"
+          }
+        },
+        "required": [
+          "base",
+          "parentId",
+          "parentRevision",
+          "reviewer",
+          "reviewerKey",
+          "spec"
+        ],
+        "type": "object"
+      },
+      "TeamFeedbackDecision": {
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "type": "string"
+          },
+          "head": {
+            "type": "string"
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "resultId": {
+            "type": "string"
+          },
+          "revision": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "signature": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "decision",
+          "head",
+          "requestId",
+          "resultId",
+          "revision",
+          "signature"
+        ],
+        "type": "object"
+      },
+      "TeamFeedbackRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "assignment": {
+            "$ref": "#/definitions/TeamFeedbackAssignment"
+          },
+          "receipt": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/TeamFeedbackDecision"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "assignment"
+        ],
+        "type": "object"
+      },
+      "TeamFeedbackSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "fileDigest": {
+            "type": "string"
+          },
+          "grade": {
+            "type": "string"
+          },
+          "implement": {
+            "type": "string"
+          },
+          "issue": {
+            "type": "string"
+          },
+          "line": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "path": {
+            "type": "string"
+          },
+          "review": {
+            "type": "string"
+          },
+          "sourceDigest": {
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "fileDigest",
+          "grade",
+          "implement",
+          "issue",
+          "line",
+          "path",
+          "review",
+          "sourceDigest",
+          "sources"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "challenge": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "current": {
+        "type": "boolean"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "head": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "record": {
+        "$ref": "#/definitions/TeamFeedbackRecord"
+      }
+    },
+    "required": [
+      "current",
+      "graphId",
+      "graphRevision",
+      "record"
+    ],
+    "title": "TeamFeedbackView",
+    "type": "object"
+  },
+  "TeamGraph": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "AgentDefinitionRef": {
+        "additionalProperties": false,
+        "properties": {
+          "definitionSha256": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "definitionSha256",
+          "id",
+          "version"
+        ],
+        "type": "object"
+      },
+      "TeamAdapter": {
+        "enum": [
+          "codex",
+          "claude"
+        ],
+        "type": "string"
+      },
+      "TeamAttempt": {
+        "additionalProperties": false,
+        "properties": {
+          "attemptId": {
+            "type": "string"
+          },
+          "execution": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/TeamExecution"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "generation": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "reportFailure": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/TeamReportFailure"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Negotiated projection only. This is never a retry authorization."
+          },
+          "state": {
+            "$ref": "#/definitions/TeamAttemptState"
+          },
+          "uncertainty": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/TeamUncertainty"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "attemptId",
+          "generation",
+          "nodeId",
+          "state"
+        ],
+        "type": "object"
+      },
+      "TeamAttemptState": {
+        "enum": [
+          "reserved",
+          "starting",
+          "running",
+          "reported",
+          "verified",
+          "failed",
+          "cancelled",
+          "uncertain",
+          "superseded"
+        ],
+        "type": "string"
+      },
+      "TeamExecution": {
+        "additionalProperties": false,
+        "description": "An observation of one terminal turn. A session hash is a source reference only and cannot be used to adopt or resume that session.",
+        "properties": {
+          "adapter": {
+            "$ref": "#/definitions/TeamAdapter"
+          },
+          "model": {
+            "type": "string"
+          },
+          "sequence": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "sourceDigest": {
+            "type": "string"
+          },
+          "usage": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/TeamTokenUsage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "adapter",
+          "model",
+          "sequence",
+          "sourceDigest"
+        ],
+        "type": "object"
+      },
+      "TeamGraphState": {
+        "enum": [
+          "draft",
+          "running",
+          "paused",
+          "stopped",
+          "waiting_review",
+          "completed",
+          "failed",
+          "needs_reconciliation"
+        ],
+        "type": "string"
+      },
+      "TeamNode": {
+        "additionalProperties": false,
+        "properties": {
+          "dependsOn": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "expert": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/AgentDefinitionRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/TeamPriority"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scopeRef": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceThreadId": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "workId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "dependsOn",
+          "nodeId",
+          "sourceThreadId",
+          "workId"
+        ],
+        "type": "object"
+      },
+      "TeamPriority": {
+        "description": "A priority only orders ready work. It never bypasses a prerequisite.",
+        "enum": [
+          "low",
+          "normal",
+          "high"
+        ],
+        "type": "string"
+      },
+      "TeamReportFailure": {
+        "enum": [
+          "truncated",
+          "empty",
+          "tool_request",
+          "output_too_large",
+          "assignment_too_large",
+          "invalid_content"
+        ],
+        "type": "string"
+      },
+      "TeamTokenUsage": {
+        "additionalProperties": false,
+        "properties": {
+          "inputTokens": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "outputTokens": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "inputTokens",
+          "outputTokens"
+        ],
+        "type": "object"
+      },
+      "TeamUncertainty": {
+        "description": "A bounded observation of a lost result, never an authorization to retry.",
+        "enum": [
+          "deadline",
+          "stream_interrupted",
+          "provider_error",
+          "invalid_output",
+          "host_interrupted",
+          "cancelled",
+          "cleanup_unconfirmed",
+          "unknown"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "attempts": {
+        "items": {
+          "$ref": "#/definitions/TeamAttempt"
+        },
+        "type": "array"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "nodes": {
+        "items": {
+          "$ref": "#/definitions/TeamNode"
+        },
+        "type": "array"
+      },
+      "resultId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "state": {
+        "$ref": "#/definitions/TeamGraphState"
+      },
+      "stopRequested": {
+        "description": "Negotiated projection of the ledger's durable stop intent.",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "strict": {
+        "description": "Fixed at report admission. An absent flag denotes the legacy policy.",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "attempts",
+      "graphId",
+      "graphRevision",
+      "nodes",
+      "state",
+      "threadId",
+      "title",
+      "workId"
+    ],
+    "title": "TeamGraph",
+    "type": "object"
+  },
+  "TeamKnowledge": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "nodeId": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "resultId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "action",
+      "graphId",
+      "graphRevision",
+      "nodeId",
+      "requestId",
+      "resultId",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamKnowledge",
+    "type": "object"
+  },
+  "TeamLibraryPage": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamAudience": {
+        "enum": [
+          "personal",
+          "project",
+          "team"
+        ],
+        "type": "string"
+      },
+      "TeamCitation": {
+        "additionalProperties": false,
+        "properties": {
+          "attemptId": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "grantedAt": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "graphId": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "resultId": {
+            "type": "string"
+          },
+          "sourceRevision": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "spec": {
+            "$ref": "#/definitions/TeamShareSpec"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "workId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "attemptId",
+          "author",
+          "expiresAt",
+          "grantedAt",
+          "graphId",
+          "id",
+          "nodeId",
+          "resultId",
+          "sourceRevision",
+          "spec",
+          "threadId",
+          "workId"
+        ],
+        "type": "object"
+      },
+      "TeamKnowledgeHit": {
+        "additionalProperties": false,
+        "properties": {
+          "citation": {
+            "$ref": "#/definitions/TeamCitation"
+          },
+          "conflicting": {
+            "type": "boolean"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "citation",
+          "conflicting",
+          "text"
+        ],
+        "type": "object"
+      },
+      "TeamShareSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "audience": {
+            "$ref": "#/definitions/TeamAudience"
+          },
+          "days": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "audience",
+          "days",
+          "topic",
+          "version"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "audience": {
+        "$ref": "#/definitions/TeamAudience"
+      },
+      "evidenceId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "hits": {
+        "items": {
+          "$ref": "#/definitions/TeamKnowledgeHit"
+        },
+        "type": "array"
+      },
+      "partial": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "audience",
+      "graphId",
+      "graphRevision",
+      "hits",
+      "partial"
+    ],
+    "title": "TeamLibraryPage",
+    "type": "object"
+  },
+  "TeamLibraryRead": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamAudience": {
+        "enum": [
+          "personal",
+          "project",
+          "team"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "audience": {
+        "$ref": "#/definitions/TeamAudience"
+      },
+      "evidenceId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "query": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "audience",
+      "graphId",
+      "graphRevision",
+      "query",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamLibraryRead",
+    "type": "object"
+  },
+  "TeamLibrarySave": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamAudience": {
+        "enum": [
+          "personal",
+          "project",
+          "team"
+        ],
+        "type": "string"
+      },
+      "TeamShareSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "audience": {
+            "$ref": "#/definitions/TeamAudience"
+          },
+          "days": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "audience",
+          "days",
+          "topic",
+          "version"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "attemptId": {
+        "type": "string"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "nodeId": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "resultId": {
+        "type": "string"
+      },
+      "spec": {
+        "$ref": "#/definitions/TeamShareSpec"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "attemptId",
+      "graphId",
+      "graphRevision",
+      "nodeId",
+      "requestId",
+      "resultId",
+      "spec",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamLibrarySave",
+    "type": "object"
+  },
+  "TeamNode": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "AgentDefinitionRef": {
+        "additionalProperties": false,
+        "properties": {
+          "definitionSha256": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "definitionSha256",
+          "id",
+          "version"
+        ],
+        "type": "object"
+      },
+      "TeamPriority": {
+        "description": "A priority only orders ready work. It never bypasses a prerequisite.",
+        "enum": [
+          "low",
+          "normal",
+          "high"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "dependsOn": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "expert": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/AgentDefinitionRef"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "nodeId": {
+        "type": "string"
+      },
+      "priority": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/TeamPriority"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "scopeRef": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "sourceThreadId": {
+        "type": "string"
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "dependsOn",
+      "nodeId",
+      "sourceThreadId",
+      "workId"
+    ],
+    "title": "TeamNode",
+    "type": "object"
+  },
+  "TeamOperation": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "graphId": {
+        "type": "string"
+      },
+      "method": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "state": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "graphId",
+      "method",
+      "requestId",
+      "state"
+    ],
+    "title": "TeamOperation",
+    "type": "object"
+  },
+  "TeamOutput": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "attemptId": {
+        "type": "string"
+      },
+      "nodeId": {
+        "type": "string"
+      },
+      "text": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "attemptId",
+      "nodeId",
+      "text"
+    ],
+    "title": "TeamOutput",
+    "type": "object"
+  },
+  "TeamPeerRequest": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "ticket": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "action",
+      "graphId",
+      "graphRevision",
+      "requestId",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamPeerRequest",
+    "type": "object"
+  },
+  "TeamPeerView": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "actions": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "actual": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "artifact": {
+        "type": "string"
+      },
+      "assignmentId": {
+        "type": "string"
+      },
+      "available": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "availableSlots": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "connection": {
+        "type": "string"
+      },
+      "controlEpoch": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "epoch": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "expiresAt": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "generation": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "order": {
+        "items": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "type": "array"
+      },
+      "paused": {
+        "type": "boolean"
+      },
+      "platform": {
+        "type": "string"
+      },
+      "receipt": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "recovery": {
+        "type": "string"
+      },
+      "registration": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "starts": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "state": {
+        "type": "string"
+      },
+      "targetId": {
+        "type": "string"
+      },
+      "targetState": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "ticket": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "units": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "workerId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "actions",
+      "artifact",
+      "assignmentId",
+      "available",
+      "connection",
+      "controlEpoch",
+      "epoch",
+      "generation",
+      "graphId",
+      "graphRevision",
+      "order",
+      "paused",
+      "platform",
+      "recovery",
+      "requestId",
+      "state",
+      "targetId",
+      "units",
+      "workerId"
+    ],
+    "title": "TeamPeerView",
+    "type": "object"
+  },
+  "TeamRead": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "graphId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "graphId",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamRead",
+    "type": "object"
+  },
+  "TeamReadOperation": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "method": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "method",
+      "requestId",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamReadOperation",
+    "type": "object"
+  },
+  "TeamRetry": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "attemptId": {
+        "type": "string"
+      },
+      "executorToken": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "nodeId": {
+        "type": "string"
+      },
+      "reportRecovery": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "strict": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "attemptId",
+      "graphId",
+      "graphRevision",
+      "nodeId",
+      "requestId",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamRetry",
+    "type": "object"
+  },
+  "TeamReview": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "resultId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "action",
+      "graphId",
+      "graphRevision",
+      "requestId",
+      "resultId",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamReview",
+    "type": "object"
+  },
+  "TeamRoot": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamRoot",
+    "type": "object"
+  },
+  "TeamSave": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "AgentDefinitionRef": {
+        "additionalProperties": false,
+        "properties": {
+          "definitionSha256": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "definitionSha256",
+          "id",
+          "version"
+        ],
+        "type": "object"
+      },
+      "TeamNode": {
+        "additionalProperties": false,
+        "properties": {
+          "dependsOn": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "expert": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/AgentDefinitionRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/TeamPriority"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scopeRef": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceThreadId": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "workId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "dependsOn",
+          "nodeId",
+          "sourceThreadId",
+          "workId"
+        ],
+        "type": "object"
+      },
+      "TeamPriority": {
+        "description": "A priority only orders ready work. It never bypasses a prerequisite.",
+        "enum": [
+          "low",
+          "normal",
+          "high"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "graphId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "nodes": {
+        "items": {
+          "$ref": "#/definitions/TeamNode"
+        },
+        "type": "array"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "nodes",
+      "requestId",
+      "threadId",
+      "title",
+      "workId"
+    ],
+    "title": "TeamSave",
+    "type": "object"
+  },
+  "TeamSiteChange": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "attemptId": {
+        "type": "string"
+      },
+      "expectedToken": {
+        "type": "string"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "nodeId": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      },
+      "worktreeId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "attemptId",
+      "expectedToken",
+      "graphId",
+      "graphRevision",
+      "nodeId",
+      "requestId",
+      "threadId",
+      "workId",
+      "worktreeId"
+    ],
+    "title": "TeamSiteChange",
+    "type": "object"
+  },
+  "TeamSiteRead": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "attemptId": {
+        "type": "string"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "nodeId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      },
+      "worktreeId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "attemptId",
+      "graphId",
+      "graphRevision",
+      "nodeId",
+      "threadId",
+      "workId",
+      "worktreeId"
+    ],
+    "title": "TeamSiteRead",
+    "type": "object"
+  },
+  "TeamSiteView": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TeamSiteOption": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "worktreeId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "worktreeId"
+        ],
+        "type": "object"
+      },
+      "TeamSiteVisit": {
+        "additionalProperties": false,
+        "properties": {
+          "attemptId": {
+            "type": "string"
+          },
+          "changed": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "worktreeId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "attemptId",
+          "nodeId",
+          "requestId",
+          "worktreeId"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "attemptId": {
+        "type": "string"
+      },
+      "baseCommit": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "branch": {
+        "type": "string"
+      },
+      "diff": {
+        "type": "string"
+      },
+      "dirty": {
+        "type": "boolean"
+      },
+      "files": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "head": {
+        "type": "string"
+      },
+      "history": {
+        "items": {
+          "$ref": "#/definitions/TeamSiteVisit"
+        },
+        "type": "array"
+      },
+      "nodeId": {
+        "type": "string"
+      },
+      "options": {
+        "items": {
+          "$ref": "#/definitions/TeamSiteOption"
+        },
+        "type": "array"
+      },
+      "token": {
+        "type": "string"
+      },
+      "truncated": {
+        "type": "boolean"
+      },
+      "worktreeId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "attemptId",
+      "branch",
+      "diff",
+      "dirty",
+      "files",
+      "graphId",
+      "graphRevision",
+      "head",
+      "history",
+      "nodeId",
+      "options",
+      "token",
+      "truncated",
+      "worktreeId"
+    ],
+    "title": "TeamSiteView",
+    "type": "object"
+  },
+  "TeamStart": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "executorToken": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "graphId": {
+        "type": "string"
+      },
+      "graphRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "reportRecovery": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "strict": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "graphId",
+      "graphRevision",
+      "requestId",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamStart",
+    "type": "object"
+  },
+  "TeamSuggest": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "AgentDefinitionRef": {
+        "additionalProperties": false,
+        "properties": {
+          "definitionSha256": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "definitionSha256",
+          "id",
+          "version"
+        ],
+        "type": "object"
+      },
+      "TeamNode": {
+        "additionalProperties": false,
+        "properties": {
+          "dependsOn": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "expert": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/AgentDefinitionRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/TeamPriority"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scopeRef": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceThreadId": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "workId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "dependsOn",
+          "nodeId",
+          "sourceThreadId",
+          "workId"
+        ],
+        "type": "object"
+      },
+      "TeamPriority": {
+        "description": "A priority only orders ready work. It never bypasses a prerequisite.",
+        "enum": [
+          "low",
+          "normal",
+          "high"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "nodes": {
+        "items": {
+          "$ref": "#/definitions/TeamNode"
+        },
+        "type": "array"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "nodes",
+      "requestId",
+      "threadId",
+      "title",
+      "workId"
+    ],
+    "title": "TeamSuggest",
+    "type": "object"
+  },
+  "TeamValidate": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "AgentDefinitionRef": {
+        "additionalProperties": false,
+        "properties": {
+          "definitionSha256": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "definitionSha256",
+          "id",
+          "version"
+        ],
+        "type": "object"
+      },
+      "TeamNode": {
+        "additionalProperties": false,
+        "properties": {
+          "dependsOn": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "expert": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/AgentDefinitionRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/TeamPriority"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scopeRef": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceThreadId": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "workId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "dependsOn",
+          "nodeId",
+          "sourceThreadId",
+          "workId"
+        ],
+        "type": "object"
+      },
+      "TeamPriority": {
+        "description": "A priority only orders ready work. It never bypasses a prerequisite.",
+        "enum": [
+          "low",
+          "normal",
+          "high"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "nodes": {
+        "items": {
+          "$ref": "#/definitions/TeamNode"
+        },
+        "type": "array"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "nodes",
+      "threadId",
+      "workId"
+    ],
+    "title": "TeamValidate",
+    "type": "object"
+  }
+}

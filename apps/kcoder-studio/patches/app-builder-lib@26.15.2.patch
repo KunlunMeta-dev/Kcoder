@@ -1,0 +1,18 @@
+diff --git a/templates/nsis/include/extractAppPackage.nsh b/templates/nsis/include/extractAppPackage.nsh
+index f5470bf52e923dc47266cea4684c76ef78ced451..b8548cd3f5197ccb96e2a6e99bc09e9553a5a6b0 100644
+--- a/templates/nsis/include/extractAppPackage.nsh
++++ b/templates/nsis/include/extractAppPackage.nsh
+@@ -98,5 +98,8 @@
+   Pop $R0
+   SetOutPath $R0
+-
++
++!ifmacrodef kcoderCopyExtractedPayload
++  !insertmacro kcoderCopyExtractedPayload "$PLUGINSDIR\7z-out" "$OUTDIR"
++!else
+   # Retry counter
+   StrCpy $R1 0
+@@ -137,2 +140,3 @@
+   DoneExtract7za:
++!endif
+ !macroend

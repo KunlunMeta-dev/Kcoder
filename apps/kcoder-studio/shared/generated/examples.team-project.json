@@ -1,0 +1,765 @@
+{
+  "TeamArtifact": [
+    {
+      "decoded": {
+        "attemptId": "a",
+        "generation": 1,
+        "integrity": "verified",
+        "nodeId": "n",
+        "review": "rejected",
+        "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "text": "abc"
+      },
+      "name": "verified",
+      "value": {
+        "attemptId": "a",
+        "generation": 1,
+        "integrity": "verified",
+        "nodeId": "n",
+        "review": "rejected",
+        "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "text": "abc"
+      }
+    },
+    {
+      "decoded": {
+        "attemptId": "a",
+        "generation": 1,
+        "integrity": "legacy",
+        "nodeId": "n",
+        "review": "unreviewed",
+        "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "text": "abc"
+      },
+      "name": "old-partial-result",
+      "value": {
+        "attemptId": "a",
+        "generation": 1,
+        "integrity": "legacy",
+        "nodeId": "n",
+        "review": "unreviewed",
+        "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "text": "abc"
+      }
+    }
+  ],
+  "TeamArtifactRead": [
+    {
+      "decoded": {
+        "attemptId": "a",
+        "expectedSha256": null,
+        "generation": 1,
+        "graphId": "g",
+        "graphRevision": 3,
+        "nodeId": "n",
+        "threadId": "root",
+        "workId": "work"
+      },
+      "name": "verified-attempt",
+      "value": {
+        "attemptId": "a",
+        "generation": 1,
+        "graphId": "g",
+        "graphRevision": 3,
+        "nodeId": "n",
+        "threadId": "root",
+        "workId": "work"
+      }
+    },
+    {
+      "decoded": {
+        "attemptId": "a",
+        "expectedSha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "generation": 1,
+        "graphId": "g",
+        "graphRevision": 3,
+        "nodeId": "n",
+        "threadId": "root",
+        "workId": "work"
+      },
+      "name": "recheck",
+      "value": {
+        "attemptId": "a",
+        "expectedSha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "generation": 1,
+        "graphId": "g",
+        "graphRevision": 3,
+        "nodeId": "n",
+        "threadId": "root",
+        "workId": "work"
+      }
+    }
+  ],
+  "TeamNotebookPage": [
+    {
+      "decoded": {
+        "graphId": "graph",
+        "graphRevision": 6,
+        "notes": [
+          {
+            "authorNodeId": null,
+            "body": "Use UTF-8",
+            "createdAtMs": 1,
+            "id": "write",
+            "kind": "decision",
+            "title": "Formats"
+          }
+        ],
+        "requestId": "write",
+        "revision": 1,
+        "sources": {
+          "memberRead": true,
+          "memberWrite": true,
+          "published": false,
+          "serverScopes": [
+            {
+              "connectionId": "c",
+              "kbIds": [
+                "kb"
+              ],
+              "workspaceId": "w"
+            }
+          ],
+          "wikiLibraries": [
+            "wiki"
+          ]
+        }
+      },
+      "name": "example-1",
+      "value": {
+        "graphId": "graph",
+        "graphRevision": 6,
+        "notes": [
+          {
+            "authorNodeId": null,
+            "body": "Use UTF-8",
+            "createdAtMs": 1,
+            "id": "write",
+            "kind": "decision",
+            "title": "Formats"
+          }
+        ],
+        "requestId": "write",
+        "revision": 1,
+        "sources": {
+          "memberRead": true,
+          "memberWrite": true,
+          "published": false,
+          "serverScopes": [
+            {
+              "connectionId": "c",
+              "kbIds": [
+                "kb"
+              ],
+              "workspaceId": "w"
+            }
+          ],
+          "wikiLibraries": [
+            "wiki"
+          ]
+        }
+      }
+    }
+  ],
+  "TeamNotebookRead": [
+    {
+      "decoded": {
+        "graphId": "graph",
+        "graphRevision": 6,
+        "threadId": "origin",
+        "workId": "work"
+      },
+      "name": "example-1",
+      "value": {
+        "graphId": "graph",
+        "graphRevision": 6,
+        "threadId": "origin",
+        "workId": "work"
+      }
+    }
+  ],
+  "TeamNotebookUpdate": [
+    {
+      "decoded": {
+        "change": {
+          "action": "add",
+          "body": "Use UTF-8",
+          "kind": "decision",
+          "title": "Formats"
+        },
+        "graphId": "graph",
+        "graphRevision": 6,
+        "requestId": "write",
+        "revision": 1,
+        "threadId": "origin",
+        "workId": "work"
+      },
+      "name": "example-1",
+      "value": {
+        "change": {
+          "action": "add",
+          "body": "Use UTF-8",
+          "kind": "decision",
+          "title": "Formats"
+        },
+        "graphId": "graph",
+        "graphRevision": 6,
+        "requestId": "write",
+        "revision": 1,
+        "threadId": "origin",
+        "workId": "work"
+      }
+    },
+    {
+      "decoded": {
+        "change": {
+          "action": "remove",
+          "id": "a"
+        },
+        "graphId": "graph",
+        "graphRevision": 6,
+        "requestId": "write",
+        "revision": 1,
+        "threadId": "origin",
+        "workId": "work"
+      },
+      "name": "example-2",
+      "value": {
+        "change": {
+          "action": "remove",
+          "id": "a"
+        },
+        "graphId": "graph",
+        "graphRevision": 6,
+        "requestId": "write",
+        "revision": 1,
+        "threadId": "origin",
+        "workId": "work"
+      }
+    },
+    {
+      "decoded": {
+        "change": {
+          "action": "configure",
+          "sources": {
+            "memberRead": true,
+            "memberWrite": true,
+            "published": false,
+            "serverScopes": [
+              {
+                "connectionId": "c",
+                "kbIds": [
+                  "kb"
+                ],
+                "workspaceId": "w"
+              }
+            ],
+            "wikiLibraries": [
+              "wiki"
+            ]
+          }
+        },
+        "graphId": "graph",
+        "graphRevision": 6,
+        "requestId": "write",
+        "revision": 1,
+        "threadId": "origin",
+        "workId": "work"
+      },
+      "name": "example-3",
+      "value": {
+        "change": {
+          "action": "configure",
+          "sources": {
+            "memberRead": true,
+            "memberWrite": true,
+            "published": false,
+            "serverScopes": [
+              {
+                "connectionId": "c",
+                "kbIds": [
+                  "kb"
+                ],
+                "workspaceId": "w"
+              }
+            ],
+            "wikiLibraries": [
+              "wiki"
+            ]
+          }
+        },
+        "graphId": "graph",
+        "graphRevision": 6,
+        "requestId": "write",
+        "revision": 1,
+        "threadId": "origin",
+        "workId": "work"
+      }
+    }
+  ],
+  "TeamProjectArchive": [
+    {
+      "decoded": {
+        "archived": true,
+        "confirmed": true,
+        "requestId": "archive",
+        "threadId": "root",
+        "workId": "team-project-test"
+      },
+      "name": "local",
+      "value": {
+        "archived": true,
+        "confirmed": true,
+        "requestId": "archive",
+        "threadId": "root",
+        "workId": "team-project-test"
+      }
+    }
+  ],
+  "TeamProjectArchiveList": [
+    {
+      "decoded": {
+        "threadId": "root",
+        "workId": "team-project-test"
+      },
+      "name": "local",
+      "value": {
+        "threadId": "root",
+        "workId": "team-project-test"
+      }
+    }
+  ],
+  "TeamProjectArchivePage": [
+    {
+      "decoded": {
+        "archivedWorkIds": [
+          "team-project-test"
+        ],
+        "restrictedWorkIds": []
+      },
+      "name": "local",
+      "value": {
+        "archivedWorkIds": [
+          "team-project-test"
+        ],
+        "restrictedWorkIds": []
+      }
+    }
+  ],
+  "TeamProjectArchiveResult": [
+    {
+      "decoded": {
+        "archived": true,
+        "threadId": "root",
+        "workId": "team-project-test"
+      },
+      "name": "local",
+      "value": {
+        "archived": true,
+        "threadId": "root",
+        "workId": "team-project-test"
+      }
+    }
+  ],
+  "TeamProjectOverview": [
+    {
+      "decoded": {
+        "active": true,
+        "attention": 0,
+        "completed": 1,
+        "mode": "workspace",
+        "running": 1,
+        "threadId": "root",
+        "total": 3,
+        "updatedAtMs": 1734000000000,
+        "workId": "team-project-demo"
+      },
+      "name": "local",
+      "value": {
+        "active": true,
+        "attention": 0,
+        "completed": 1,
+        "mode": "workspace",
+        "running": 1,
+        "threadId": "root",
+        "total": 3,
+        "updatedAtMs": 1734000000000,
+        "workId": "team-project-demo"
+      }
+    }
+  ],
+  "TeamProjectOverviewPage": [
+    {
+      "decoded": {
+        "items": [
+          {
+            "active": true,
+            "attention": 0,
+            "completed": 1,
+            "mode": "workspace",
+            "running": 1,
+            "threadId": "root",
+            "total": 3,
+            "updatedAtMs": 1734000000000,
+            "workId": "team-project-demo"
+          }
+        ]
+      },
+      "name": "local",
+      "value": {
+        "items": [
+          {
+            "active": true,
+            "attention": 0,
+            "completed": 1,
+            "mode": "workspace",
+            "running": 1,
+            "threadId": "root",
+            "total": 3,
+            "updatedAtMs": 1734000000000,
+            "workId": "team-project-demo"
+          }
+        ]
+      }
+    }
+  ],
+  "TeamProjectOverviewRequest": [
+    {
+      "decoded": {
+        "projects": [
+          {
+            "threadId": "root",
+            "workId": "team-project-demo"
+          }
+        ],
+        "threadId": "root",
+        "workId": "team-project-demo"
+      },
+      "name": "local",
+      "value": {
+        "projects": [
+          {
+            "threadId": "root",
+            "workId": "team-project-demo"
+          }
+        ],
+        "threadId": "root",
+        "workId": "team-project-demo"
+      }
+    }
+  ],
+  "TeamProjectOverviewRun": [
+    {
+      "decoded": {
+        "canStop": true,
+        "graphId": "graph",
+        "graphRevision": 6,
+        "runId": "run",
+        "state": "paused"
+      },
+      "name": "stop-only",
+      "value": {
+        "canStop": true,
+        "graphId": "graph",
+        "graphRevision": 6,
+        "runId": "run",
+        "state": "paused"
+      }
+    }
+  ],
+  "TeamWorkspaceAccess": [
+    {
+      "decoded": {
+        "directory": "src",
+        "nodeId": "task",
+        "readOnly": false
+      },
+      "name": "local",
+      "value": {
+        "directory": "src",
+        "nodeId": "task",
+        "readOnly": false
+      }
+    }
+  ],
+  "TeamWorkspaceApply": [
+    {
+      "decoded": {
+        "confirmed": true,
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "graphId": "graph",
+        "graphRevision": 1,
+        "nodeId": "task",
+        "requestId": "apply",
+        "runId": "run",
+        "threadId": "root",
+        "workId": "team-project-work"
+      },
+      "name": "local",
+      "value": {
+        "confirmed": true,
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "graphId": "graph",
+        "graphRevision": 1,
+        "nodeId": "task",
+        "requestId": "apply",
+        "runId": "run",
+        "threadId": "root",
+        "workId": "team-project-work"
+      }
+    }
+  ],
+  "TeamWorkspaceChanges": [
+    {
+      "decoded": {
+        "appliedBy": null,
+        "baseCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "branch": "kcoder/team",
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "files": [
+          "app.rs"
+        ],
+        "graphId": "graph",
+        "graphRevision": 1,
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "nodeId": "task",
+        "patch": "review",
+        "path": "/work/project",
+        "runId": "run",
+        "state": "ready"
+      },
+      "name": "local",
+      "value": {
+        "appliedBy": null,
+        "baseCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "branch": "kcoder/team",
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "files": [
+          "app.rs"
+        ],
+        "graphId": "graph",
+        "graphRevision": 1,
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "nodeId": "task",
+        "patch": "review",
+        "path": "/work/project",
+        "runId": "run",
+        "state": "ready"
+      }
+    }
+  ],
+  "TeamWorkspaceControl": [
+    {
+      "decoded": {
+        "action": "pause",
+        "confirmed": true,
+        "expectedRunRevision": null,
+        "graphId": "graph",
+        "graphRevision": 1,
+        "layout": null,
+        "requestId": "request",
+        "runId": "run",
+        "threadId": "root",
+        "workId": "team-project-test"
+      },
+      "name": "local",
+      "value": {
+        "action": "pause",
+        "confirmed": true,
+        "graphId": "graph",
+        "graphRevision": 1,
+        "requestId": "request",
+        "runId": "run",
+        "threadId": "root",
+        "workId": "team-project-test"
+      }
+    }
+  ],
+  "TeamWorkspaceEvidence": [
+    {
+      "decoded": {
+        "command": "test -s build/result.txt",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "exitCode": 0,
+        "file": "build/result.txt",
+        "status": "verified"
+      },
+      "name": "checked",
+      "value": {
+        "command": "test -s build/result.txt",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "exitCode": 0,
+        "file": "build/result.txt",
+        "status": "verified"
+      }
+    }
+  ],
+  "TeamWorkspaceInspect": [
+    {
+      "decoded": {
+        "graphId": "graph",
+        "graphRevision": 1,
+        "nodeId": "task",
+        "runId": "run",
+        "threadId": "root",
+        "workId": "team-project-work"
+      },
+      "name": "local",
+      "value": {
+        "graphId": "graph",
+        "graphRevision": 1,
+        "nodeId": "task",
+        "runId": "run",
+        "threadId": "root",
+        "workId": "team-project-work"
+      }
+    }
+  ],
+  "TeamWorkspaceLayout": [
+    {
+      "decoded": {
+        "members": [
+          {
+            "directory": "src",
+            "nodeId": "task",
+            "readOnly": false
+          }
+        ],
+        "mode": "protected"
+      },
+      "name": "local",
+      "value": {
+        "members": [
+          {
+            "directory": "src",
+            "nodeId": "task",
+            "readOnly": false
+          }
+        ],
+        "mode": "protected"
+      }
+    }
+  ],
+  "TeamWorkspaceMember": [
+    {
+      "decoded": {
+        "nodeId": "alpha",
+        "state": "running",
+        "threadId": "member",
+        "turnId": "turn-1"
+      },
+      "name": "local",
+      "value": {
+        "nodeId": "alpha",
+        "state": "running",
+        "threadId": "member",
+        "turnId": "turn-1"
+      }
+    }
+  ],
+  "TeamWorkspacePreview": [
+    {
+      "decoded": {
+        "baseCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "dirty": false,
+        "git": true,
+        "graphId": "graph",
+        "graphRevision": 1,
+        "pathTooLong": false
+      },
+      "name": "local",
+      "value": {
+        "baseCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "dirty": false,
+        "git": true,
+        "graphId": "graph",
+        "graphRevision": 1,
+        "pathTooLong": false
+      }
+    }
+  ],
+  "TeamWorkspaceRule": [
+    {
+      "decoded": {
+        "command": "test -s build/result.txt",
+        "file": "build/result.txt",
+        "nodeId": "a"
+      },
+      "name": "checked",
+      "value": {
+        "command": "test -s build/result.txt",
+        "file": "build/result.txt",
+        "nodeId": "a"
+      }
+    }
+  ],
+  "TeamWorkspaceStart": [
+    {
+      "decoded": {
+        "confirmed": true,
+        "english": false,
+        "graphId": "graph",
+        "graphRevision": 1,
+        "layout": null,
+        "requestId": "request",
+        "revisionGuard": null,
+        "strict": false,
+        "threadId": "root",
+        "verification": null,
+        "workId": "team-project-test"
+      },
+      "name": "local",
+      "value": {
+        "confirmed": true,
+        "english": false,
+        "graphId": "graph",
+        "graphRevision": 1,
+        "requestId": "request",
+        "strict": false,
+        "threadId": "root",
+        "workId": "team-project-test"
+      }
+    }
+  ],
+  "TeamWorkspaceStatus": [
+    {
+      "decoded": {
+        "canStart": false,
+        "canStop": true,
+        "graphId": "graph",
+        "graphRevision": 1,
+        "members": [
+          {
+            "nodeId": "alpha",
+            "state": "running",
+            "threadId": "member",
+            "turnId": "turn-1"
+          }
+        ],
+        "runId": "run",
+        "scheduled": true,
+        "state": "running",
+        "strict": false
+      },
+      "name": "local",
+      "value": {
+        "canStart": false,
+        "canStop": true,
+        "graphId": "graph",
+        "graphRevision": 1,
+        "members": [
+          {
+            "nodeId": "alpha",
+            "state": "running",
+            "threadId": "member",
+            "turnId": "turn-1"
+          }
+        ],
+        "runId": "run",
+        "scheduled": true,
+        "state": "running",
+        "strict": false
+      }
+    }
+  ]
+}

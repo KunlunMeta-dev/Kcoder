@@ -1,0 +1,2764 @@
+{
+  "CrossSessionMessageDiscoveryCompleteness": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "description": "Absence on older draft responses stays unknown, never complete.",
+    "enum": [
+      "complete",
+      "partial",
+      "indexing",
+      "unknown"
+    ],
+    "title": "CrossSessionMessageDiscoveryCompleteness",
+    "type": "string"
+  },
+  "CrossSessionMessageDiscoveryCoverage": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "description": "A bounded resident observation must not claim to enumerate saved history.",
+    "enum": [
+      "resident_only",
+      "workspace_history"
+    ],
+    "title": "CrossSessionMessageDiscoveryCoverage",
+    "type": "string"
+  },
+  "CrossSessionMessageGetParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "clientMessageId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "messageId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "title": "CrossSessionMessageGetParams",
+    "type": "object"
+  },
+  "CrossSessionMessageGetResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "anyOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "receipt": {
+            "$ref": "#/definitions/CrossSessionMessageReceipt"
+          }
+        },
+        "required": [
+          "receipt"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "receipt": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "receipt"
+        ],
+        "type": "object"
+      }
+    ],
+    "definitions": {
+      "CrossSessionMessageReceipt": {
+        "additionalProperties": false,
+        "description": "Applied means present in native history, never model comprehension or task success.",
+        "properties": {
+          "clientMessageId": {
+            "type": "string"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "reasonCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "replyToMessageId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "response": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/CrossSessionMessageResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "sourceAddress": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/SessionAddressV1"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "$ref": "#/definitions/CrossSessionMessageStatus"
+          },
+          "targetAddress": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/SessionAddressV1"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "targetThreadId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "clientMessageId",
+          "messageId",
+          "revision",
+          "status",
+          "targetThreadId"
+        ],
+        "type": "object"
+      },
+      "CrossSessionMessageResponse": {
+        "description": "Optional observation stored by a peer that tracks the response separately from message delivery. It cannot authorize a wake or a second dispatch.",
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "enum": [
+                  "pending"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "attempt": {
+                "$ref": "#/definitions/TurnAttemptIdentity"
+              },
+              "status": {
+                "enum": [
+                  "completed"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "attempt",
+              "status"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "attempt": {
+                "$ref": "#/definitions/TurnAttemptIdentity"
+              },
+              "status": {
+                "enum": [
+                  "no_response"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "attempt",
+              "status"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "attempt": {
+                "$ref": "#/definitions/TurnAttemptIdentity"
+              },
+              "reasonCode": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "interrupted"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "attempt",
+              "reasonCode",
+              "status"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "CrossSessionMessageStatus": {
+        "enum": [
+          "queued",
+          "delivering",
+          "applied",
+          "rejected",
+          "expired",
+          "unknown"
+        ],
+        "type": "string"
+      },
+      "SessionAddressV1": {
+        "additionalProperties": false,
+        "properties": {
+          "targetId": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "targetId",
+          "threadId",
+          "workspaceId"
+        ],
+        "type": "object"
+      },
+      "TurnAttemptIdentity": {
+        "description": "One execution attempt of a logical turn. Shared by recovery and model snapshots. The server chooses attempt_id; credentials are never part of this identity.",
+        "properties": {
+          "attemptId": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "turnId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "attemptId",
+          "threadId",
+          "turnId"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "Null is a confirmed missing receipt, never a read failure or an unknown result.",
+    "title": "CrossSessionMessageGetResult"
+  },
+  "CrossSessionMessageGetRpcParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "CrossSessionMessageGetParams": {
+        "additionalProperties": false,
+        "properties": {
+          "clientMessageId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "messageId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      }
+    },
+    "properties": {
+      "query": {
+        "$ref": "#/definitions/CrossSessionMessageGetParams"
+      },
+      "sourceThreadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "query",
+      "sourceThreadId"
+    ],
+    "title": "CrossSessionMessageGetRpcParams",
+    "type": "object"
+  },
+  "CrossSessionMessageLastTurn": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TurnStatus": {
+        "enum": [
+          "running",
+          "completed",
+          "interrupted",
+          "failed"
+        ],
+        "type": "string"
+      }
+    },
+    "description": "A committed last-turn fact only; idle or a missing runtime is never a completion receipt.",
+    "properties": {
+      "endedAtMs": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "status": {
+        "$ref": "#/definitions/TurnStatus"
+      },
+      "turnId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "status"
+    ],
+    "title": "CrossSessionMessageLastTurn",
+    "type": "object"
+  },
+  "CrossSessionMessageMode": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "enum": [
+      "enqueue_only",
+      "wake_if_idle"
+    ],
+    "title": "CrossSessionMessageMode",
+    "type": "string"
+  },
+  "CrossSessionMessagePolicyReadParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "sourceThreadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "sourceThreadId"
+    ],
+    "title": "CrossSessionMessagePolicyReadParams",
+    "type": "object"
+  },
+  "CrossSessionMessagePolicyResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "An account-owned policy observation; support negotiation is not an allow verdict.",
+    "properties": {
+      "enabled": {
+        "type": "boolean"
+      },
+      "revision": {
+        "type": "string"
+      },
+      "wakeIdle": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "enabled",
+      "revision",
+      "wakeIdle"
+    ],
+    "title": "CrossSessionMessagePolicyResult",
+    "type": "object"
+  },
+  "CrossSessionMessagePolicySaveParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": {
+        "type": "boolean"
+      },
+      "expectedRevision": {
+        "type": "string"
+      },
+      "sourceThreadId": {
+        "type": "string"
+      },
+      "wakeIdle": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "enabled",
+      "expectedRevision",
+      "sourceThreadId",
+      "wakeIdle"
+    ],
+    "title": "CrossSessionMessagePolicySaveParams",
+    "type": "object"
+  },
+  "CrossSessionMessageReceipt": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "CrossSessionMessageResponse": {
+        "description": "Optional observation stored by a peer that tracks the response separately from message delivery. It cannot authorize a wake or a second dispatch.",
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "enum": [
+                  "pending"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "attempt": {
+                "$ref": "#/definitions/TurnAttemptIdentity"
+              },
+              "status": {
+                "enum": [
+                  "completed"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "attempt",
+              "status"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "attempt": {
+                "$ref": "#/definitions/TurnAttemptIdentity"
+              },
+              "status": {
+                "enum": [
+                  "no_response"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "attempt",
+              "status"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "attempt": {
+                "$ref": "#/definitions/TurnAttemptIdentity"
+              },
+              "reasonCode": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "interrupted"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "attempt",
+              "reasonCode",
+              "status"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "CrossSessionMessageStatus": {
+        "enum": [
+          "queued",
+          "delivering",
+          "applied",
+          "rejected",
+          "expired",
+          "unknown"
+        ],
+        "type": "string"
+      },
+      "SessionAddressV1": {
+        "additionalProperties": false,
+        "properties": {
+          "targetId": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "targetId",
+          "threadId",
+          "workspaceId"
+        ],
+        "type": "object"
+      },
+      "TurnAttemptIdentity": {
+        "description": "One execution attempt of a logical turn. Shared by recovery and model snapshots. The server chooses attempt_id; credentials are never part of this identity.",
+        "properties": {
+          "attemptId": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "turnId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "attemptId",
+          "threadId",
+          "turnId"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "Applied means present in native history, never model comprehension or task success.",
+    "properties": {
+      "clientMessageId": {
+        "type": "string"
+      },
+      "messageId": {
+        "type": "string"
+      },
+      "reasonCode": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "replyToMessageId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "response": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/CrossSessionMessageResponse"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "revision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "sourceAddress": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/SessionAddressV1"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "status": {
+        "$ref": "#/definitions/CrossSessionMessageStatus"
+      },
+      "targetAddress": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/SessionAddressV1"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "targetThreadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "clientMessageId",
+      "messageId",
+      "revision",
+      "status",
+      "targetThreadId"
+    ],
+    "title": "CrossSessionMessageReceipt",
+    "type": "object"
+  },
+  "CrossSessionMessageReceiptListEntry": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "CrossSessionMessageMode": {
+        "enum": [
+          "enqueue_only",
+          "wake_if_idle"
+        ],
+        "type": "string"
+      },
+      "CrossSessionMessageReceipt": {
+        "additionalProperties": false,
+        "description": "Applied means present in native history, never model comprehension or task success.",
+        "properties": {
+          "clientMessageId": {
+            "type": "string"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "reasonCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "replyToMessageId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "response": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/CrossSessionMessageResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "sourceAddress": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/SessionAddressV1"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "$ref": "#/definitions/CrossSessionMessageStatus"
+          },
+          "targetAddress": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/SessionAddressV1"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "targetThreadId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "clientMessageId",
+          "messageId",
+          "revision",
+          "status",
+          "targetThreadId"
+        ],
+        "type": "object"
+      },
+      "CrossSessionMessageResponse": {
+        "description": "Optional observation stored by a peer that tracks the response separately from message delivery. It cannot authorize a wake or a second dispatch.",
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "enum": [
+                  "pending"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "attempt": {
+                "$ref": "#/definitions/TurnAttemptIdentity"
+              },
+              "status": {
+                "enum": [
+                  "completed"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "attempt",
+              "status"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "attempt": {
+                "$ref": "#/definitions/TurnAttemptIdentity"
+              },
+              "status": {
+                "enum": [
+                  "no_response"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "attempt",
+              "status"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "attempt": {
+                "$ref": "#/definitions/TurnAttemptIdentity"
+              },
+              "reasonCode": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "interrupted"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "attempt",
+              "reasonCode",
+              "status"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "CrossSessionMessageStatus": {
+        "enum": [
+          "queued",
+          "delivering",
+          "applied",
+          "rejected",
+          "expired",
+          "unknown"
+        ],
+        "type": "string"
+      },
+      "ReceiptConfirmation": {
+        "enum": [
+          "confirmed",
+          "missing",
+          "unconfirmed"
+        ],
+        "type": "string"
+      },
+      "SessionAddressV1": {
+        "additionalProperties": false,
+        "properties": {
+          "targetId": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "targetId",
+          "threadId",
+          "workspaceId"
+        ],
+        "type": "object"
+      },
+      "TurnAttemptIdentity": {
+        "description": "One execution attempt of a logical turn. Shared by recovery and model snapshots. The server chooses attempt_id; credentials are never part of this identity.",
+        "properties": {
+          "attemptId": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "turnId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "attemptId",
+          "threadId",
+          "turnId"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "clientMessageId": {
+        "type": "string"
+      },
+      "confirmation": {
+        "$ref": "#/definitions/ReceiptConfirmation"
+      },
+      "createdAtMs": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "expiresAtMs": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "mode": {
+        "$ref": "#/definitions/CrossSessionMessageMode"
+      },
+      "reasonCode": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "receipt": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/CrossSessionMessageReceipt"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "targetAddress": {
+        "$ref": "#/definitions/SessionAddressV1"
+      }
+    },
+    "required": [
+      "clientMessageId",
+      "confirmation",
+      "mode",
+      "targetAddress"
+    ],
+    "title": "CrossSessionMessageReceiptListEntry",
+    "type": "object"
+  },
+  "CrossSessionMessageReceiptListParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "CrossSessionMessageStatus": {
+        "enum": [
+          "queued",
+          "delivering",
+          "applied",
+          "rejected",
+          "expired",
+          "unknown"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "createdAfterMs": {
+        "description": "Inclusive lower bound on message creation time, in Unix milliseconds (UTC). Omit for no lower bound.",
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "createdBeforeMs": {
+        "description": "Exclusive upper bound on message creation time, in Unix milliseconds (UTC). Must exceed createdAfterMs.",
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "cursor": {
+        "description": "On continuation copy nextCursor exactly and repeat the original target/status/time filters. Start without cursor to change filters or refresh. A short or empty page can still have a nextCursor.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "limit": {
+        "description": "Maximum matches for this call, an integer from 1 to 256. Default 10. You may change it between pages.",
+        "format": "uint",
+        "maximum": 256,
+        "minimum": 1,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "status": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/CrossSessionMessageStatus"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Optional current receipt status. queued is awaiting delivery, delivering is in progress, applied is appended to the recipient's history. rejected, expired and unknown are also valid. An unreachable destination has unconfirmed observations and cannot match a status filter."
+      },
+      "targetThreadId": {
+        "description": "Optional exact, case-sensitive destination threadId. Copy threadId from ListSessions. Omit to search messages sent by your current session to any destination.",
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "title": "CrossSessionMessageReceiptListParams",
+    "type": "object"
+  },
+  "CrossSessionMessageReceiptListResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "CrossSessionMessageMode": {
+        "enum": [
+          "enqueue_only",
+          "wake_if_idle"
+        ],
+        "type": "string"
+      },
+      "CrossSessionMessageReceipt": {
+        "additionalProperties": false,
+        "description": "Applied means present in native history, never model comprehension or task success.",
+        "properties": {
+          "clientMessageId": {
+            "type": "string"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "reasonCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "replyToMessageId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "response": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/CrossSessionMessageResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "sourceAddress": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/SessionAddressV1"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "$ref": "#/definitions/CrossSessionMessageStatus"
+          },
+          "targetAddress": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/SessionAddressV1"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "targetThreadId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "clientMessageId",
+          "messageId",
+          "revision",
+          "status",
+          "targetThreadId"
+        ],
+        "type": "object"
+      },
+      "CrossSessionMessageReceiptListEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "clientMessageId": {
+            "type": "string"
+          },
+          "confirmation": {
+            "$ref": "#/definitions/ReceiptConfirmation"
+          },
+          "createdAtMs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "expiresAtMs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "mode": {
+            "$ref": "#/definitions/CrossSessionMessageMode"
+          },
+          "reasonCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "receipt": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/CrossSessionMessageReceipt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "targetAddress": {
+            "$ref": "#/definitions/SessionAddressV1"
+          }
+        },
+        "required": [
+          "clientMessageId",
+          "confirmation",
+          "mode",
+          "targetAddress"
+        ],
+        "type": "object"
+      },
+      "CrossSessionMessageResponse": {
+        "description": "Optional observation stored by a peer that tracks the response separately from message delivery. It cannot authorize a wake or a second dispatch.",
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "enum": [
+                  "pending"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "attempt": {
+                "$ref": "#/definitions/TurnAttemptIdentity"
+              },
+              "status": {
+                "enum": [
+                  "completed"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "attempt",
+              "status"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "attempt": {
+                "$ref": "#/definitions/TurnAttemptIdentity"
+              },
+              "status": {
+                "enum": [
+                  "no_response"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "attempt",
+              "status"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "attempt": {
+                "$ref": "#/definitions/TurnAttemptIdentity"
+              },
+              "reasonCode": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "interrupted"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "attempt",
+              "reasonCode",
+              "status"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "CrossSessionMessageStatus": {
+        "enum": [
+          "queued",
+          "delivering",
+          "applied",
+          "rejected",
+          "expired",
+          "unknown"
+        ],
+        "type": "string"
+      },
+      "ReceiptConfirmation": {
+        "enum": [
+          "confirmed",
+          "missing",
+          "unconfirmed"
+        ],
+        "type": "string"
+      },
+      "SessionAddressV1": {
+        "additionalProperties": false,
+        "properties": {
+          "targetId": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "targetId",
+          "threadId",
+          "workspaceId"
+        ],
+        "type": "object"
+      },
+      "TurnAttemptIdentity": {
+        "description": "One execution attempt of a logical turn. Shared by recovery and model snapshots. The server chooses attempt_id; credentials are never part of this identity.",
+        "properties": {
+          "attemptId": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "turnId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "attemptId",
+          "threadId",
+          "turnId"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/definitions/CrossSessionMessageReceiptListEntry"
+        },
+        "type": "array"
+      },
+      "nextCursor": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "unconfirmedCount": {
+        "description": "Count of candidate observations on this page that could not be verified.",
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "items",
+      "unconfirmedCount"
+    ],
+    "title": "CrossSessionMessageReceiptListResult",
+    "type": "object"
+  },
+  "CrossSessionMessageReceiptListRpcParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "CrossSessionMessageStatus": {
+        "enum": [
+          "queued",
+          "delivering",
+          "applied",
+          "rejected",
+          "expired",
+          "unknown"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "createdAfterMs": {
+        "description": "Inclusive lower bound on message creation time, in Unix milliseconds (UTC). Omit for no lower bound.",
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "createdBeforeMs": {
+        "description": "Exclusive upper bound on message creation time, in Unix milliseconds (UTC). Must exceed createdAfterMs.",
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "cursor": {
+        "description": "On continuation copy nextCursor exactly and repeat the original target/status/time filters. Start without cursor to change filters or refresh. A short or empty page can still have a nextCursor.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "limit": {
+        "description": "Maximum matches for this call, an integer from 1 to 256. Default 10. You may change it between pages.",
+        "format": "uint",
+        "maximum": 256,
+        "minimum": 1,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "sourceThreadId": {
+        "type": "string"
+      },
+      "status": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/CrossSessionMessageStatus"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Optional current receipt status. queued is awaiting delivery, delivering is in progress, applied is appended to the recipient's history. rejected, expired and unknown are also valid. An unreachable destination has unconfirmed observations and cannot match a status filter."
+      },
+      "targetThreadId": {
+        "description": "Optional exact, case-sensitive destination threadId. Copy threadId from ListSessions. Omit to search messages sent by your current session to any destination.",
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "sourceThreadId"
+    ],
+    "title": "CrossSessionMessageReceiptListRpcParams",
+    "type": "object"
+  },
+  "CrossSessionMessageResolveParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "SessionAddressV1": {
+        "additionalProperties": false,
+        "properties": {
+          "targetId": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "targetId",
+          "threadId",
+          "workspaceId"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "Gateway resolves a full Native address through a current authorized broker.",
+    "properties": {
+      "address": {
+        "$ref": "#/definitions/SessionAddressV1"
+      },
+      "sourceThreadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "address",
+      "sourceThreadId"
+    ],
+    "title": "CrossSessionMessageResolveParams",
+    "type": "object"
+  },
+  "CrossSessionMessageResolveResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "SessionAddressV1": {
+        "additionalProperties": false,
+        "properties": {
+          "targetId": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "targetId",
+          "threadId",
+          "workspaceId"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "address": {
+        "$ref": "#/definitions/SessionAddressV1"
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "workspacePath": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "address",
+      "serverId",
+      "threadId",
+      "workspacePath"
+    ],
+    "title": "CrossSessionMessageResolveResult",
+    "type": "object"
+  },
+  "CrossSessionMessageSendParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "CrossSessionMessageMode": {
+        "enum": [
+          "enqueue_only",
+          "wake_if_idle"
+        ],
+        "type": "string"
+      },
+      "PeerResponseRequest": {
+        "enum": [
+          "final"
+        ],
+        "type": "string"
+      },
+      "SessionAddressV1": {
+        "additionalProperties": false,
+        "properties": {
+          "targetId": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "targetId",
+          "threadId",
+          "workspaceId"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "The exact immutable request. Debug output deliberately omits its private text.",
+    "properties": {
+      "clientMessageId": {
+        "type": "string"
+      },
+      "expectedTurnId": {
+        "maxLength": 256,
+        "minLength": 1,
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "mode": {
+        "$ref": "#/definitions/CrossSessionMessageMode"
+      },
+      "replyToMessageId": {
+        "description": "Reference to a message actually received by this source from this recipient.",
+        "maxLength": 128,
+        "minLength": 1,
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "response": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/PeerResponseRequest"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Explicitly request a result for this exact handoff. Replies cannot recursively request another automatic result."
+      },
+      "targetAddress": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/SessionAddressV1"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "targetThreadId": {
+        "type": "string"
+      },
+      "text": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "clientMessageId",
+      "mode",
+      "targetThreadId",
+      "text"
+    ],
+    "title": "CrossSessionMessageSendParams",
+    "type": "object"
+  },
+  "CrossSessionMessageSendRpcParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "CrossSessionMessageIntent": {
+        "additionalProperties": false,
+        "description": "The exact immutable request. Debug output deliberately omits its private text.",
+        "properties": {
+          "clientMessageId": {
+            "type": "string"
+          },
+          "expectedTurnId": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mode": {
+            "$ref": "#/definitions/CrossSessionMessageMode"
+          },
+          "replyToMessageId": {
+            "description": "Reference to a message actually received by this source from this recipient.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "response": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/PeerResponseRequest"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Explicitly request a result for this exact handoff. Replies cannot recursively request another automatic result."
+          },
+          "targetAddress": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/SessionAddressV1"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "targetThreadId": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "clientMessageId",
+          "mode",
+          "targetThreadId",
+          "text"
+        ],
+        "type": "object"
+      },
+      "CrossSessionMessageMode": {
+        "enum": [
+          "enqueue_only",
+          "wake_if_idle"
+        ],
+        "type": "string"
+      },
+      "PeerResponseRequest": {
+        "enum": [
+          "final"
+        ],
+        "type": "string"
+      },
+      "SessionAddressV1": {
+        "additionalProperties": false,
+        "properties": {
+          "targetId": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "targetId",
+          "threadId",
+          "workspaceId"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "message": {
+        "$ref": "#/definitions/CrossSessionMessageIntent"
+      },
+      "sourceThreadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "message",
+      "sourceThreadId"
+    ],
+    "title": "CrossSessionMessageSendRpcParams",
+    "type": "object"
+  },
+  "CrossSessionMessageStatus": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "enum": [
+      "queued",
+      "delivering",
+      "applied",
+      "rejected",
+      "expired",
+      "unknown"
+    ],
+    "title": "CrossSessionMessageStatus",
+    "type": "string"
+  },
+  "CrossSessionMessageTarget": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "CrossSessionMessageLastTurn": {
+        "additionalProperties": false,
+        "description": "A committed last-turn fact only; idle or a missing runtime is never a completion receipt.",
+        "properties": {
+          "endedAtMs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "status": {
+            "$ref": "#/definitions/TurnStatus"
+          },
+          "turnId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "CrossSessionMessageMode": {
+        "enum": [
+          "enqueue_only",
+          "wake_if_idle"
+        ],
+        "type": "string"
+      },
+      "CrossSessionMessageTargetPresence": {
+        "enum": [
+          "resident",
+          "not_resident",
+          "unknown"
+        ],
+        "type": "string"
+      },
+      "CrossSessionMessageTargetRunSummary": {
+        "additionalProperties": false,
+        "description": "Safe run facts copied from the canonical thread summary; unknown counts stay null.",
+        "properties": {
+          "activeJobs": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "mainTurn": {
+            "$ref": "#/definitions/ThreadMainTurn"
+          },
+          "pendingApprovals": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "pendingFollowups": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "pendingGoals": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "pendingQuestions": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "tasksPending": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "tasksRunning": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "mainTurn"
+        ],
+        "type": "object"
+      },
+      "SessionAddressV1": {
+        "additionalProperties": false,
+        "properties": {
+          "targetId": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "targetId",
+          "threadId",
+          "workspaceId"
+        ],
+        "type": "object"
+      },
+      "ThreadMainTurn": {
+        "description": "Main-turn component of [`ThreadRunFacts`]; `Unknown` means \"unreadable\", not \"idle\".",
+        "enum": [
+          "idle",
+          "running",
+          "unknown"
+        ],
+        "type": "string"
+      },
+      "ThreadStatus": {
+        "oneOf": [
+          {
+            "enum": [
+              "idle",
+              "running",
+              "waiting_for_approval",
+              "waiting_for_answer",
+              "failed"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The main turn is finished but a background run is still working.",
+            "enum": [
+              "background"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Only delivery/aggregation of finished background work is outstanding.",
+            "enum": [
+              "aggregating"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Authoritative run facts could not be read; never report this as idle.",
+            "enum": [
+              "unknown"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "TurnStatus": {
+        "enum": [
+          "running",
+          "completed",
+          "interrupted",
+          "failed"
+        ],
+        "type": "string"
+      }
+    },
+    "description": "Discovery grants neither history access nor a saved permission verdict.",
+    "properties": {
+      "activeTurnId": {
+        "description": "Current actual stream registration only; absent is never a saved turn grant.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "address": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/SessionAddressV1"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Full location supplied by the authenticated target, never an access grant."
+      },
+      "allowedModes": {
+        "items": {
+          "$ref": "#/definitions/CrossSessionMessageMode"
+        },
+        "type": "array"
+      },
+      "archivedAt": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "lastHistoryUpdateAtMs": {
+        "description": "Persisted history update only; never evidence of current activity.",
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "lastTurn": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/CrossSessionMessageLastTurn"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "presence": {
+        "$ref": "#/definitions/CrossSessionMessageTargetPresence"
+      },
+      "runSummary": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/CrossSessionMessageTargetRunSummary"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "status": {
+        "$ref": "#/definitions/ThreadStatus"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "allowedModes",
+      "presence",
+      "status",
+      "threadId"
+    ],
+    "title": "CrossSessionMessageTarget",
+    "type": "object"
+  },
+  "CrossSessionMessageTargetPresence": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "enum": [
+      "resident",
+      "not_resident",
+      "unknown"
+    ],
+    "title": "CrossSessionMessageTargetPresence",
+    "type": "string"
+  },
+  "CrossSessionMessageTargetRunSummary": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "ThreadMainTurn": {
+        "description": "Main-turn component of [`ThreadRunFacts`]; `Unknown` means \"unreadable\", not \"idle\".",
+        "enum": [
+          "idle",
+          "running",
+          "unknown"
+        ],
+        "type": "string"
+      }
+    },
+    "description": "Safe run facts copied from the canonical thread summary; unknown counts stay null.",
+    "properties": {
+      "activeJobs": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "mainTurn": {
+        "$ref": "#/definitions/ThreadMainTurn"
+      },
+      "pendingApprovals": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "pendingFollowups": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "pendingGoals": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "pendingQuestions": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "tasksPending": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "tasksRunning": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "mainTurn"
+    ],
+    "title": "CrossSessionMessageTargetRunSummary",
+    "type": "object"
+  },
+  "CrossSessionMessageTargetsParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "CrossSessionMessageMode": {
+        "enum": [
+          "enqueue_only",
+          "wake_if_idle"
+        ],
+        "type": "string"
+      },
+      "CrossSessionMessageTargetPresence": {
+        "enum": [
+          "resident",
+          "not_resident",
+          "unknown"
+        ],
+        "type": "string"
+      },
+      "ThreadStatus": {
+        "oneOf": [
+          {
+            "enum": [
+              "idle",
+              "running",
+              "waiting_for_approval",
+              "waiting_for_answer",
+              "failed"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The main turn is finished but a background run is still working.",
+            "enum": [
+              "background"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Only delivery/aggregation of finished background work is outstanding.",
+            "enum": [
+              "aggregating"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Authoritative run facts could not be read; never report this as idle.",
+            "enum": [
+              "unknown"
+            ],
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "description": "Optional, intersecting selectors over visible metadata, independent of the caller's authority.",
+    "properties": {
+      "allowedMode": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/CrossSessionMessageMode"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Optional advertised delivery mode. enqueue_only finds sessions that currently accept a queued message; wake_if_idle finds sessions that currently allow a wake. This filter never sends or wakes a session. Copy the selected address into SendSessionMessage; authority and current state are checked again at send time."
+      },
+      "cursor": {
+        "description": "Omit on the first call. For the next page, pass the exact nextCursor string returned to this caller as cursor. Continuations inherit the original filters. You may change limit only. To change filters or recover an expired/consumed cursor, start a fresh search without cursor. Do not fabricate a token or issue parallel reads of the same cursor.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "limit": {
+        "description": "Optional integer from 1 to 256. Maximum matching rows for this call. Omit for 10 on the first call. A continuation inherits the previous limit unless you supply a new one. A page may be shorter; follow nextCursor when present.",
+        "format": "uint",
+        "maximum": 256,
+        "minimum": 1,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "presence": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/CrossSessionMessageTargetPresence"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Optional runtime presence: resident (currently loaded), not_resident (saved but not loaded) or unknown. A resident session can be idle or running. Omit this filter when looking for saved sessions by title."
+      },
+      "query": {
+        "description": "Optional literal substring (1–256 UTF-8 bytes) of either the title OR the thread ID. Use this when you only remember a few characters of an ID or are unsure whether your text is a title. Case-insensitive. If title is also provided, both fields must match. Message bodies are never searched.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "status": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/ThreadStatus"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Optional current activity. Use running, idle, waiting_for_approval, waiting_for_answer, background, aggregating, failed or unknown. Use running to find an executing turn; idle means no active main turn. For a previous outcome, inspect lastTurn.status on the returned row."
+      },
+      "targetId": {
+        "description": "Optional exact, case-sensitive runtime target ID, up to 256 UTF-8 bytes. Copy address.targetId from a returned session. Omit to search all visible targets. A target alias, machine name, workspace path or thread ID is not a targetId.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "title": {
+        "description": "Optional literal substring of the visible session title. Case-insensitive; Chinese text works directly. Example: \"package\" matches \"Windows package update\". Untitled sessions do not match. No wildcards or regular expressions. Supply 1–256 UTF-8 bytes of nonblank text. Combine with other fields using AND.",
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "title": "CrossSessionMessageTargetsParams",
+    "type": "object"
+  },
+  "CrossSessionMessageTargetsResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "CrossSessionMessageDiscoveryCompleteness": {
+        "description": "Absence on older draft responses stays unknown, never complete.",
+        "enum": [
+          "complete",
+          "partial",
+          "indexing",
+          "unknown"
+        ],
+        "type": "string"
+      },
+      "CrossSessionMessageDiscoveryCoverage": {
+        "description": "A bounded resident observation must not claim to enumerate saved history.",
+        "enum": [
+          "resident_only",
+          "workspace_history"
+        ],
+        "type": "string"
+      },
+      "CrossSessionMessageLastTurn": {
+        "additionalProperties": false,
+        "description": "A committed last-turn fact only; idle or a missing runtime is never a completion receipt.",
+        "properties": {
+          "endedAtMs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "status": {
+            "$ref": "#/definitions/TurnStatus"
+          },
+          "turnId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "CrossSessionMessageMode": {
+        "enum": [
+          "enqueue_only",
+          "wake_if_idle"
+        ],
+        "type": "string"
+      },
+      "CrossSessionMessageTarget": {
+        "additionalProperties": false,
+        "description": "Discovery grants neither history access nor a saved permission verdict.",
+        "properties": {
+          "activeTurnId": {
+            "description": "Current actual stream registration only; absent is never a saved turn grant.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "address": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/SessionAddressV1"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Full location supplied by the authenticated target, never an access grant."
+          },
+          "allowedModes": {
+            "items": {
+              "$ref": "#/definitions/CrossSessionMessageMode"
+            },
+            "type": "array"
+          },
+          "archivedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastHistoryUpdateAtMs": {
+            "description": "Persisted history update only; never evidence of current activity.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "lastTurn": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/CrossSessionMessageLastTurn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "presence": {
+            "$ref": "#/definitions/CrossSessionMessageTargetPresence"
+          },
+          "runSummary": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/CrossSessionMessageTargetRunSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "$ref": "#/definitions/ThreadStatus"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "allowedModes",
+          "presence",
+          "status",
+          "threadId"
+        ],
+        "type": "object"
+      },
+      "CrossSessionMessageTargetPresence": {
+        "enum": [
+          "resident",
+          "not_resident",
+          "unknown"
+        ],
+        "type": "string"
+      },
+      "CrossSessionMessageTargetRunSummary": {
+        "additionalProperties": false,
+        "description": "Safe run facts copied from the canonical thread summary; unknown counts stay null.",
+        "properties": {
+          "activeJobs": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "mainTurn": {
+            "$ref": "#/definitions/ThreadMainTurn"
+          },
+          "pendingApprovals": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "pendingFollowups": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "pendingGoals": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "pendingQuestions": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "tasksPending": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "tasksRunning": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "mainTurn"
+        ],
+        "type": "object"
+      },
+      "SessionAddressV1": {
+        "additionalProperties": false,
+        "properties": {
+          "targetId": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "targetId",
+          "threadId",
+          "workspaceId"
+        ],
+        "type": "object"
+      },
+      "ThreadMainTurn": {
+        "description": "Main-turn component of [`ThreadRunFacts`]; `Unknown` means \"unreadable\", not \"idle\".",
+        "enum": [
+          "idle",
+          "running",
+          "unknown"
+        ],
+        "type": "string"
+      },
+      "ThreadStatus": {
+        "oneOf": [
+          {
+            "enum": [
+              "idle",
+              "running",
+              "waiting_for_approval",
+              "waiting_for_answer",
+              "failed"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The main turn is finished but a background run is still working.",
+            "enum": [
+              "background"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Only delivery/aggregation of finished background work is outstanding.",
+            "enum": [
+              "aggregating"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Authoritative run facts could not be read; never report this as idle.",
+            "enum": [
+              "unknown"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "TurnStatus": {
+        "enum": [
+          "running",
+          "completed",
+          "interrupted",
+          "failed"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "completeness": {
+        "allOf": [
+          {
+            "$ref": "#/definitions/CrossSessionMessageDiscoveryCompleteness"
+          }
+        ],
+        "default": "unknown"
+      },
+      "coverage": {
+        "$ref": "#/definitions/CrossSessionMessageDiscoveryCoverage"
+      },
+      "issueCount": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "nextCursor": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "observedAtMs": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "targets": {
+        "items": {
+          "$ref": "#/definitions/CrossSessionMessageTarget"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "coverage",
+      "observedAtMs",
+      "targets"
+    ],
+    "title": "CrossSessionMessageTargetsResult",
+    "type": "object"
+  },
+  "CrossSessionMessageTargetsRpcParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "CrossSessionMessageMode": {
+        "enum": [
+          "enqueue_only",
+          "wake_if_idle"
+        ],
+        "type": "string"
+      },
+      "CrossSessionMessageTargetPresence": {
+        "enum": [
+          "resident",
+          "not_resident",
+          "unknown"
+        ],
+        "type": "string"
+      },
+      "ThreadStatus": {
+        "oneOf": [
+          {
+            "enum": [
+              "idle",
+              "running",
+              "waiting_for_approval",
+              "waiting_for_answer",
+              "failed"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The main turn is finished but a background run is still working.",
+            "enum": [
+              "background"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Only delivery/aggregation of finished background work is outstanding.",
+            "enum": [
+              "aggregating"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Authoritative run facts could not be read; never report this as idle.",
+            "enum": [
+              "unknown"
+            ],
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "description": "RPC selectors locate sessions; the authenticated host still verifies authority.",
+    "properties": {
+      "allowedMode": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/CrossSessionMessageMode"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Optional advertised delivery mode. enqueue_only finds sessions that currently accept a queued message; wake_if_idle finds sessions that currently allow a wake. This filter never sends or wakes a session. Copy the selected address into SendSessionMessage; authority and current state are checked again at send time."
+      },
+      "cursor": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "limit": {
+        "description": "Optional integer from 1 to 256. Maximum matching rows for this call. Omit for 10 on the first call. A continuation inherits the previous limit unless you supply a new one. A page may be shorter; follow nextCursor when present.",
+        "format": "uint",
+        "maximum": 256,
+        "minimum": 1,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "presence": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/CrossSessionMessageTargetPresence"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Optional runtime presence: resident (currently loaded), not_resident (saved but not loaded) or unknown. A resident session can be idle or running. Omit this filter when looking for saved sessions by title."
+      },
+      "query": {
+        "description": "Optional literal substring (1–256 UTF-8 bytes) of either the title OR the thread ID. Use this when you only remember a few characters of an ID or are unsure whether your text is a title. Case-insensitive. If title is also provided, both fields must match. Message bodies are never searched.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "sourceThreadId": {
+        "type": "string"
+      },
+      "status": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/ThreadStatus"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Optional current activity. Use running, idle, waiting_for_approval, waiting_for_answer, background, aggregating, failed or unknown. Use running to find an executing turn; idle means no active main turn. For a previous outcome, inspect lastTurn.status on the returned row."
+      },
+      "targetId": {
+        "description": "Optional exact, case-sensitive runtime target ID, up to 256 UTF-8 bytes. Copy address.targetId from a returned session. Omit to search all visible targets. A target alias, machine name, workspace path or thread ID is not a targetId.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "title": {
+        "description": "Optional literal substring of the visible session title. Case-insensitive; Chinese text works directly. Example: \"package\" matches \"Windows package update\". Untitled sessions do not match. No wildcards or regular expressions. Supply 1–256 UTF-8 bytes of nonblank text. Combine with other fields using AND.",
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "sourceThreadId"
+    ],
+    "title": "CrossSessionMessageTargetsRpcParams",
+    "type": "object"
+  },
+  "PeerAgentMessageV1": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "SessionAddressV1": {
+        "additionalProperties": false,
+        "properties": {
+          "targetId": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "targetId",
+          "threadId",
+          "workspaceId"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "bodySha256": {
+        "description": "Integrity only. This is not evidence of current sender or recipient access.",
+        "type": "string"
+      },
+      "createdAtMs": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "messageId": {
+        "type": "string"
+      },
+      "replyToMessageId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "sourceAddress": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/SessionAddressV1"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "sourceThreadId": {
+        "type": "string"
+      },
+      "targetAddress": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/SessionAddressV1"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "targetThreadId": {
+        "type": "string"
+      },
+      "version": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "bodySha256",
+      "createdAtMs",
+      "messageId",
+      "sourceThreadId",
+      "targetThreadId",
+      "version"
+    ],
+    "title": "PeerAgentMessageV1",
+    "type": "object"
+  }
+}

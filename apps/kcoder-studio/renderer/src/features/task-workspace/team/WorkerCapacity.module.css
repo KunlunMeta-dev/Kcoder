@@ -1,0 +1,120 @@
+.summary,
+.summary dl,
+.summary dl > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.summary {
+  min-width: 0;
+  gap: 12px;
+  justify-content: space-between;
+  border-block: 1px solid rgb(var(--color-text-primary) / 0.09);
+  padding-block: 14px;
+}
+.summary dl {
+  gap: 10px 22px;
+}
+.summary dl > div {
+  gap: 8px;
+}
+.summary dt {
+  color: rgb(var(--color-text-secondary));
+}
+.quotas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: 12px;
+}
+.quota {
+  min-width: 0;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  gap: 12px;
+  border-radius: var(--radius-xl);
+  padding: 16px;
+  background: rgb(var(--color-bg-surface));
+}
+.quota progress {
+  width: 100%;
+  height: 5px;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  appearance: none;
+  background: rgb(var(--color-text-primary) / 0.08);
+}
+.quota progress::-webkit-progress-bar {
+  background: transparent;
+}
+.quota progress::-webkit-progress-value {
+  background: rgb(var(--color-text-primary) / 0.64);
+  border-radius: 999px;
+}
+.quota progress::-moz-progress-bar {
+  background: rgb(var(--color-text-primary) / 0.64);
+}
+.empty,
+.history {
+  min-width: 0;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgb(var(--color-text-primary) / 0.1);
+}
+.empty {
+  padding: 20px;
+  color: rgb(var(--color-text-secondary));
+  text-align: center;
+}
+.history li {
+  display: grid;
+  gap: 10px 20px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  overflow-wrap: anywhere;
+  padding: 16px;
+}
+.history li + li {
+  border-top: 1px solid rgb(var(--color-text-primary) / 0.09);
+}
+.history li > :last-child {
+  text-align: right;
+}
+@container team (max-width:850px) {
+  .quotas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .quota {
+    padding: 14px;
+    gap: 8px;
+  }
+}
+@container team (max-width:650px) {
+  .history li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .history li > :last-child {
+    text-align: start;
+  }
+  .summary dl {
+    gap: 8px 14px;
+  }
+}
+@container team (max-width:340px) {
+  .quota {
+    padding: 12px;
+  }
+  .quotas {
+    gap: 8px;
+  }
+  .summary dl {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+@container team (max-width:265px) {
+  .quotas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

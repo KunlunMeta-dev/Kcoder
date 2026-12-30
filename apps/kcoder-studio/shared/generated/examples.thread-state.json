@@ -1,0 +1,1017 @@
+{
+  "CrossSessionMessageSessionReadOutcome": [
+    {
+      "decoded": {
+        "result": {
+          "address": {
+            "targetId": "host-b",
+            "threadId": "peer-thread",
+            "workspaceId": "space-b"
+          },
+          "archived": false,
+          "hasEarlierTurns": true,
+          "otherWorkspace": false,
+          "resident": true,
+          "threadId": "peer-thread",
+          "title": "安装包",
+          "turns": [
+            {
+              "items": [
+                {
+                  "kind": "user_message",
+                  "text": "进度？"
+                },
+                {
+                  "kind": "assistant_message",
+                  "partial": true,
+                  "text": "正在构建"
+                }
+              ],
+              "omittedItems": 0,
+              "partial": true,
+              "startedAtMs": 1,
+              "status": "running",
+              "turnId": "turn-3"
+            }
+          ]
+        }
+      },
+      "name": "bounded-window",
+      "value": {
+        "result": {
+          "address": {
+            "targetId": "host-b",
+            "threadId": "peer-thread",
+            "workspaceId": "space-b"
+          },
+          "archived": false,
+          "hasEarlierTurns": true,
+          "otherWorkspace": false,
+          "resident": true,
+          "threadId": "peer-thread",
+          "title": "安装包",
+          "turns": [
+            {
+              "items": [
+                {
+                  "kind": "user_message",
+                  "text": "进度？"
+                },
+                {
+                  "kind": "assistant_message",
+                  "partial": true,
+                  "text": "正在构建"
+                }
+              ],
+              "omittedItems": 0,
+              "partial": true,
+              "startedAtMs": 1,
+              "status": "running",
+              "turnId": "turn-3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "decoded": {
+        "refused": "session_read_not_permitted"
+      },
+      "name": "owner-refusal",
+      "value": {
+        "refused": "session_read_not_permitted"
+      }
+    }
+  ],
+  "CrossSessionMessageSessionReadRpcParams": [
+    {
+      "decoded": {
+        "read": {
+          "targetAddress": {
+            "targetId": "host-b",
+            "threadId": "peer-thread",
+            "workspaceId": "space-b"
+          },
+          "threadId": "peer-thread"
+        },
+        "sourceThreadId": "source-thread"
+      },
+      "name": "routed-newest-turns",
+      "value": {
+        "read": {
+          "targetAddress": {
+            "targetId": "host-b",
+            "threadId": "peer-thread",
+            "workspaceId": "space-b"
+          },
+          "threadId": "peer-thread"
+        },
+        "sourceThreadId": "source-thread"
+      }
+    },
+    {
+      "decoded": {
+        "read": {
+          "beforeTurnId": "turn-3",
+          "includeAttachments": true,
+          "includeOutputs": true,
+          "targetAddress": {
+            "targetId": "host-b",
+            "threadId": "peer-thread",
+            "workspaceId": "space-b"
+          },
+          "threadId": "peer-thread",
+          "turns": 5
+        },
+        "sourceThreadId": "source-thread"
+      },
+      "name": "routed-older-page-with-outputs",
+      "value": {
+        "read": {
+          "beforeTurnId": "turn-3",
+          "includeAttachments": true,
+          "includeOutputs": true,
+          "targetAddress": {
+            "targetId": "host-b",
+            "threadId": "peer-thread",
+            "workspaceId": "space-b"
+          },
+          "threadId": "peer-thread",
+          "turns": 5
+        },
+        "sourceThreadId": "source-thread"
+      }
+    }
+  ],
+  "ThreadAttachParams": [
+    {
+      "decoded": {
+        "clientId": "00000000-0000-4000-8000-000000000001",
+        "generation": "00000000-0000-4000-8000-000000000002",
+        "threadId": "task"
+      },
+      "name": "real-client-slot",
+      "value": {
+        "clientId": "00000000-0000-4000-8000-000000000001",
+        "generation": "00000000-0000-4000-8000-000000000002",
+        "threadId": "task"
+      }
+    }
+  ],
+  "ThreadContextUsage": [
+    {
+      "decoded": {
+        "last": {
+          "cachedInputTokens": 39168,
+          "inputTokens": 609,
+          "outputTokens": 559,
+          "reasoningOutputTokens": 0,
+          "totalTokens": 40336
+        },
+        "total": {
+          "cachedInputTokens": 39168,
+          "inputTokens": 609,
+          "outputTokens": 559,
+          "reasoningOutputTokens": 0,
+          "totalTokens": 40336
+        }
+      },
+      "name": "restored_without_window",
+      "value": {
+        "last": {
+          "cachedInputTokens": 39168,
+          "inputTokens": 609,
+          "outputTokens": 559,
+          "reasoningOutputTokens": 0,
+          "totalTokens": 40336
+        },
+        "total": {
+          "cachedInputTokens": 39168,
+          "inputTokens": 609,
+          "outputTokens": 559,
+          "reasoningOutputTokens": 0,
+          "totalTokens": 40336
+        }
+      }
+    }
+  ],
+  "ThreadEvictedParams": [
+    {
+      "decoded": {
+        "reason": "capacity",
+        "threadId": "thread-1"
+      },
+      "name": "capacity",
+      "value": {
+        "reason": "capacity",
+        "threadId": "thread-1"
+      }
+    }
+  ],
+  "ThreadGoal": [
+    {
+      "decoded": {
+        "blockedCandidateCount": 0,
+        "createdAt": 1,
+        "goalId": "",
+        "mode": "standard",
+        "objective": "legacy",
+        "revision": 0,
+        "status": "active",
+        "threadId": "a",
+        "timeUsedSeconds": 0,
+        "tokenBudget": null,
+        "tokensUsed": 0,
+        "turnCount": 0,
+        "updatedAt": 2,
+        "verificationKind": "artifact"
+      },
+      "name": "legacy",
+      "value": {
+        "createdAt": 1,
+        "mode": "standard",
+        "objective": "legacy",
+        "status": "active",
+        "threadId": "a",
+        "timeUsedSeconds": 0,
+        "tokenBudget": null,
+        "tokensUsed": 0,
+        "updatedAt": 2
+      }
+    },
+    {
+      "decoded": {
+        "autoContinuationLimit": null,
+        "blockedCandidateCount": 0,
+        "continuationCount": 6,
+        "createdAt": 1,
+        "goalId": "",
+        "lastContinuationReason": "stalled",
+        "lastProgressKind": "noProgress",
+        "mode": "strict",
+        "objective": "work",
+        "revision": 0,
+        "stallCount": 2,
+        "status": "active",
+        "threadId": "b",
+        "timeUsedSeconds": 2,
+        "tokenBudget": 100,
+        "tokensUsed": 1,
+        "turnCount": 7,
+        "updatedAt": 2,
+        "verificationKind": "artifact"
+      },
+      "name": "progress-unlimited",
+      "value": {
+        "autoContinuationLimit": null,
+        "continuationCount": 6,
+        "createdAt": 1,
+        "lastContinuationReason": "stalled",
+        "lastProgressKind": "noProgress",
+        "mode": "strict",
+        "objective": "work",
+        "stallCount": 2,
+        "status": "active",
+        "threadId": "b",
+        "timeUsedSeconds": 2,
+        "tokenBudget": 100,
+        "tokensUsed": 1,
+        "turnCount": 7,
+        "updatedAt": 2
+      }
+    },
+    {
+      "decoded": {
+        "autoContinuationLimit": 3,
+        "blockedCandidateCount": 0,
+        "continuationCount": 7,
+        "createdAt": 1,
+        "goalId": "",
+        "lastContinuationReason": "resume",
+        "lastProgressKind": "waiting",
+        "mode": "standard",
+        "objective": "work",
+        "revision": 0,
+        "stallCount": 0,
+        "status": "active",
+        "threadId": "c",
+        "timeUsedSeconds": 2,
+        "tokenBudget": null,
+        "tokensUsed": 1,
+        "turnCount": 0,
+        "updatedAt": 2,
+        "verificationKind": "artifact"
+      },
+      "name": "waiting-fixed",
+      "value": {
+        "autoContinuationLimit": 3,
+        "continuationCount": 7,
+        "createdAt": 1,
+        "lastContinuationReason": "resume",
+        "lastProgressKind": "waiting",
+        "mode": "standard",
+        "objective": "work",
+        "stallCount": 0,
+        "status": "active",
+        "threadId": "c",
+        "timeUsedSeconds": 2,
+        "tokenBudget": null,
+        "tokensUsed": 1,
+        "updatedAt": 2
+      }
+    },
+    {
+      "decoded": {
+        "autoContinuationLimit": 0,
+        "blockedCandidateCount": 0,
+        "createdAt": 1,
+        "goalId": "",
+        "mode": "standard",
+        "objective": "work",
+        "revision": 0,
+        "status": "active",
+        "threadId": "d",
+        "timeUsedSeconds": 2,
+        "tokenBudget": null,
+        "tokensUsed": 1,
+        "turnCount": 0,
+        "updatedAt": 2,
+        "verificationKind": "artifact"
+      },
+      "name": "disabled",
+      "value": {
+        "autoContinuationLimit": 0,
+        "createdAt": 1,
+        "mode": "standard",
+        "objective": "work",
+        "status": "active",
+        "threadId": "d",
+        "timeUsedSeconds": 2,
+        "tokenBudget": null,
+        "tokensUsed": 1,
+        "updatedAt": 2
+      }
+    }
+  ],
+  "ThreadGoalStatusBatchParams": [
+    {
+      "decoded": {
+        "threadIds": [
+          "thread-1",
+          "thread-2"
+        ]
+      },
+      "name": "thread-ids",
+      "value": {
+        "threadIds": [
+          "thread-1",
+          "thread-2"
+        ]
+      }
+    }
+  ],
+  "ThreadGoalStatusBatchResult": [
+    {
+      "decoded": {
+        "observations": [
+          {
+            "availability": "available",
+            "status": "active",
+            "threadId": "thread-1"
+          },
+          {
+            "availability": "available",
+            "status": null,
+            "threadId": "thread-2"
+          },
+          {
+            "availability": "unavailable",
+            "threadId": "thread-3"
+          }
+        ]
+      },
+      "name": "available-and-unavailable",
+      "value": {
+        "observations": [
+          {
+            "availability": "available",
+            "status": "active",
+            "threadId": "thread-1"
+          },
+          {
+            "availability": "available",
+            "status": null,
+            "threadId": "thread-2"
+          },
+          {
+            "availability": "unavailable",
+            "threadId": "thread-3"
+          }
+        ]
+      }
+    }
+  ],
+  "ThreadInterruptedTurnRecoveryV1": [
+    {
+      "decoded": {
+        "attemptId": "attempt-1",
+        "reason": "hostExit",
+        "turnId": "turn-1"
+      },
+      "name": "host-exit",
+      "value": {
+        "attemptId": "attempt-1",
+        "reason": "hostExit",
+        "turnId": "turn-1"
+      }
+    },
+    {
+      "decoded": {
+        "attemptId": "attempt-1",
+        "reason": "resultUnconfirmed",
+        "turnId": "turn-1"
+      },
+      "name": "missing-terminal-receipt",
+      "value": {
+        "attemptId": "attempt-1",
+        "reason": "resultUnconfirmed",
+        "turnId": "turn-1"
+      }
+    }
+  ],
+  "ThreadLifetimeReadParams": [
+    {
+      "decoded": {
+        "threadId": "task"
+      },
+      "name": "original-task",
+      "value": {
+        "threadId": "task"
+      }
+    }
+  ],
+  "ThreadLifetimeResult": [
+    {
+      "decoded": {
+        "attachedClients": 0,
+        "backgroundAuthorized": false,
+        "pausedReason": "background_authorization_required",
+        "reconnectGraceMs": 3000,
+        "setting": {
+          "mode": "background",
+          "revision": 1
+        },
+        "threadId": "task"
+      },
+      "name": "ungranted-background",
+      "value": {
+        "attachedClients": 0,
+        "backgroundAuthorized": false,
+        "pausedReason": "background_authorization_required",
+        "reconnectGraceMs": 3000,
+        "setting": {
+          "mode": "background",
+          "revision": 1
+        },
+        "threadId": "task"
+      }
+    }
+  ],
+  "ThreadLifetimeSetParams": [
+    {
+      "decoded": {
+        "expectedRevision": 2,
+        "mode": "background",
+        "threadId": "task"
+      },
+      "name": "revisioned-background",
+      "value": {
+        "expectedRevision": 2,
+        "mode": "background",
+        "threadId": "task"
+      }
+    }
+  ],
+  "ThreadMaintenanceBusyErrorDataV1": [
+    {
+      "decoded": {
+        "operation": "compact",
+        "threadId": "thread-1"
+      },
+      "name": "compact",
+      "value": {
+        "operation": "compact",
+        "threadId": "thread-1"
+      }
+    }
+  ],
+  "ThreadMaintenanceCancelParams": [
+    {
+      "decoded": {
+        "maintenanceId": "00000000-0000-4000-8000-000000000001",
+        "threadId": "thread-1"
+      },
+      "name": "exact-compaction",
+      "value": {
+        "maintenanceId": "00000000-0000-4000-8000-000000000001",
+        "threadId": "thread-1"
+      }
+    }
+  ],
+  "ThreadMaintenanceCancelResult": [
+    {
+      "decoded": {
+        "cancellationRequested": true
+      },
+      "name": "requested",
+      "value": {
+        "cancellationRequested": true
+      }
+    },
+    {
+      "decoded": {
+        "cancellationRequested": false
+      },
+      "name": "no-matching-job",
+      "value": {
+        "cancellationRequested": false
+      }
+    }
+  ],
+  "ThreadMaintenanceParams": [
+    {
+      "decoded": {
+        "operation": "compact",
+        "status": "started",
+        "threadId": "thread-1"
+      },
+      "name": "compact-started",
+      "value": {
+        "operation": "compact",
+        "status": "started",
+        "threadId": "thread-1"
+      }
+    },
+    {
+      "decoded": {
+        "maintenanceId": "00000000-0000-4000-8000-000000000001",
+        "operation": "compact",
+        "status": "started",
+        "threadId": "thread-1"
+      },
+      "name": "addressable-compact",
+      "value": {
+        "maintenanceId": "00000000-0000-4000-8000-000000000001",
+        "operation": "compact",
+        "status": "started",
+        "threadId": "thread-1"
+      }
+    },
+    {
+      "decoded": {
+        "operation": "rollback",
+        "status": "failed",
+        "threadId": "thread-1"
+      },
+      "name": "rollback-failed",
+      "value": {
+        "operation": "rollback",
+        "status": "failed",
+        "threadId": "thread-1"
+      }
+    },
+    {
+      "decoded": {
+        "operation": "compact",
+        "status": "cancelled",
+        "threadId": "thread-1"
+      },
+      "name": "compact-cancelled",
+      "value": {
+        "operation": "compact",
+        "status": "cancelled",
+        "threadId": "thread-1"
+      }
+    }
+  ],
+  "ThreadModelSelectionParams": [
+    {
+      "decoded": {
+        "model": "provider::model",
+        "threadId": "thread-1"
+      },
+      "name": "qualified-selection",
+      "value": {
+        "model": "provider::model",
+        "threadId": "thread-1"
+      }
+    }
+  ],
+  "ThreadModelSelectionResult": [
+    {
+      "decoded": {
+        "accepted": true,
+        "appliesAt": "next_tool_result_or_response_boundary",
+        "model": "provider::model"
+      },
+      "name": "queued-at-safe-boundary",
+      "value": {
+        "accepted": true,
+        "appliesAt": "next_tool_result_or_response_boundary",
+        "model": "provider::model"
+      }
+    },
+    {
+      "decoded": {
+        "accepted": false,
+        "appliesAt": "next_turn",
+        "model": "provider::model"
+      },
+      "name": "next-turn-fallback",
+      "value": {
+        "accepted": false,
+        "appliesAt": "next_turn",
+        "model": "provider::model"
+      }
+    }
+  ],
+  "ThreadNotResidentErrorDataV1": [
+    {
+      "decoded": {
+        "reason": "capacity",
+        "threadId": "thread-1"
+      },
+      "name": "evicted",
+      "value": {
+        "reason": "capacity",
+        "threadId": "thread-1"
+      }
+    }
+  ],
+  "ThreadPresenceReadParams": [
+    {
+      "decoded": {
+        "threadId": "thread-1"
+      },
+      "name": "thread-id-only",
+      "value": {
+        "threadId": "thread-1"
+      }
+    }
+  ],
+  "ThreadPresenceReadResultV1": [
+    {
+      "decoded": {
+        "reason": "residentRuntime",
+        "status": "present",
+        "threadId": "thread-1"
+      },
+      "name": "resident-present",
+      "value": {
+        "reason": "residentRuntime",
+        "status": "present",
+        "threadId": "thread-1"
+      }
+    },
+    {
+      "decoded": {
+        "reason": "boundDeletedPrimarySource",
+        "status": "absent",
+        "threadId": "thread-1"
+      },
+      "name": "bound-deleted-absent",
+      "value": {
+        "reason": "boundDeletedPrimarySource",
+        "status": "absent",
+        "threadId": "thread-1"
+      }
+    },
+    {
+      "decoded": {
+        "reason": "coldSourceNotAuthorized",
+        "status": "unknown",
+        "threadId": "thread-1"
+      },
+      "name": "cold-source-unknown",
+      "value": {
+        "reason": "coldSourceNotAuthorized",
+        "status": "unknown",
+        "threadId": "thread-1"
+      }
+    }
+  ],
+  "ThreadRewindApplyParams": [
+    {
+      "decoded": {
+        "previewId": "00000000-0000-4000-8000-000000000001",
+        "threadId": "thread-1",
+        "turn": 3
+      },
+      "name": "confirm",
+      "value": {
+        "previewId": "00000000-0000-4000-8000-000000000001",
+        "threadId": "thread-1",
+        "turn": 3
+      }
+    }
+  ],
+  "ThreadRewindPreviewParams": [
+    {
+      "decoded": {
+        "threadId": "thread-1"
+      },
+      "name": "picker",
+      "value": {
+        "threadId": "thread-1"
+      }
+    },
+    {
+      "decoded": {
+        "beforeTurn": 72,
+        "threadId": "thread-1"
+      },
+      "name": "earlier",
+      "value": {
+        "beforeTurn": 72,
+        "threadId": "thread-1"
+      }
+    },
+    {
+      "decoded": {
+        "threadId": "thread-1",
+        "turn": 3
+      },
+      "name": "specific",
+      "value": {
+        "threadId": "thread-1",
+        "turn": 3
+      }
+    }
+  ],
+  "ThreadRewindPreviewResult": [
+    {
+      "decoded": {
+        "nextBeforeTurn": 3,
+        "previewId": "00000000-0000-4000-8000-000000000001",
+        "threadId": "thread-1",
+        "turns": [
+          {
+            "deleteFiles": 0,
+            "preview": "Update docs",
+            "restoreFiles": 1,
+            "turn": 3
+          }
+        ]
+      },
+      "name": "checkpoint",
+      "value": {
+        "nextBeforeTurn": 3,
+        "previewId": "00000000-0000-4000-8000-000000000001",
+        "threadId": "thread-1",
+        "turns": [
+          {
+            "deleteFiles": 0,
+            "preview": "Update docs",
+            "restoreFiles": 1,
+            "turn": 3
+          }
+        ]
+      }
+    },
+    {
+      "decoded": {
+        "previewId": "00000000-0000-4000-8000-000000000002",
+        "threadId": "thread-1",
+        "turns": []
+      },
+      "name": "empty",
+      "value": {
+        "previewId": "00000000-0000-4000-8000-000000000002",
+        "threadId": "thread-1",
+        "turns": []
+      }
+    }
+  ],
+  "ThreadRollbackResult": [
+    {
+      "decoded": {
+        "deletedFiles": 1,
+        "failedFiles": 0,
+        "removedMessages": 4,
+        "restoredFiles": 2,
+        "threadId": "thread-1",
+        "turn": 3
+      },
+      "name": "reverted",
+      "value": {
+        "deletedFiles": 1,
+        "failedFiles": 0,
+        "removedMessages": 4,
+        "restoredFiles": 2,
+        "threadId": "thread-1",
+        "turn": 3
+      }
+    }
+  ],
+  "ThreadRuntimeHandoffReadParams": [
+    {
+      "decoded": {
+        "operationId": "release-operation",
+        "threadId": "thread"
+      },
+      "name": "original_runtime_owner",
+      "value": {
+        "operationId": "release-operation",
+        "threadId": "thread"
+      }
+    }
+  ],
+  "ThreadRuntimeHandoffReadResult": [
+    {
+      "decoded": {
+        "operation": {
+          "operationId": "release-operation",
+          "ownerRef": "runtime-owner",
+          "serverId": "server",
+          "status": "released",
+          "threadId": "thread"
+        },
+        "snapshot": {
+          "clientTurnCount": 2,
+          "ownerRef": "runtime-owner",
+          "releasable": true,
+          "serverId": "server",
+          "threadId": "thread"
+        }
+      },
+      "name": "original_runtime_owner",
+      "value": {
+        "operation": {
+          "operationId": "release-operation",
+          "ownerRef": "runtime-owner",
+          "serverId": "server",
+          "status": "released",
+          "threadId": "thread"
+        },
+        "snapshot": {
+          "clientTurnCount": 2,
+          "ownerRef": "runtime-owner",
+          "releasable": true,
+          "serverId": "server",
+          "threadId": "thread"
+        }
+      }
+    }
+  ],
+  "ThreadRuntimeHandoffReceipt": [
+    {
+      "decoded": {
+        "operationId": "release-operation",
+        "ownerRef": "runtime-owner",
+        "serverId": "server",
+        "status": "released",
+        "threadId": "thread"
+      },
+      "name": "original_runtime_owner",
+      "value": {
+        "operationId": "release-operation",
+        "ownerRef": "runtime-owner",
+        "serverId": "server",
+        "status": "released",
+        "threadId": "thread"
+      }
+    }
+  ],
+  "ThreadRuntimeHandoffReleaseParams": [
+    {
+      "decoded": {
+        "expectedClientTurnCount": 2,
+        "expectedOwnerRef": "runtime-owner",
+        "expectedServerId": "server",
+        "operationId": "release-operation",
+        "threadId": "thread"
+      },
+      "name": "original_runtime_owner",
+      "value": {
+        "expectedClientTurnCount": 2,
+        "expectedOwnerRef": "runtime-owner",
+        "expectedServerId": "server",
+        "operationId": "release-operation",
+        "threadId": "thread"
+      }
+    }
+  ],
+  "ThreadRuntimeHandoffReleaseResult": [
+    {
+      "decoded": {
+        "receipt": {
+          "operationId": "release-operation",
+          "ownerRef": "runtime-owner",
+          "serverId": "server",
+          "status": "released",
+          "threadId": "thread"
+        },
+        "snapshot": {
+          "clientTurnCount": null,
+          "ownerRef": null,
+          "releasable": false,
+          "serverId": "server",
+          "threadId": "thread"
+        }
+      },
+      "name": "original_runtime_owner",
+      "value": {
+        "receipt": {
+          "operationId": "release-operation",
+          "ownerRef": "runtime-owner",
+          "serverId": "server",
+          "status": "released",
+          "threadId": "thread"
+        },
+        "snapshot": {
+          "clientTurnCount": null,
+          "ownerRef": null,
+          "releasable": false,
+          "serverId": "server",
+          "threadId": "thread"
+        }
+      }
+    }
+  ],
+  "ThreadRuntimeHandoffSnapshot": [
+    {
+      "decoded": {
+        "clientTurnCount": 2,
+        "ownerRef": "runtime-owner",
+        "releasable": true,
+        "serverId": "server",
+        "threadId": "thread"
+      },
+      "name": "original_runtime_owner",
+      "value": {
+        "clientTurnCount": 2,
+        "ownerRef": "runtime-owner",
+        "releasable": true,
+        "serverId": "server",
+        "threadId": "thread"
+      }
+    }
+  ],
+  "ThreadRuntimeHandoffStatus": [
+    {
+      "decoded": "released",
+      "name": "original_runtime_owner",
+      "value": "released"
+    }
+  ],
+  "ThreadTranscriptObservationV1": [
+    {
+      "decoded": {
+        "observationId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "viewKey": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "name": "request-local-observation",
+      "value": {
+        "observationId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "viewKey": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    }
+  ],
+  "ThreadTranscriptSnapshotV1": [
+    {
+      "decoded": {
+        "snapshotId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "available",
+        "viewKey": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "name": "committed-projection",
+      "value": {
+        "snapshotId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "available",
+        "viewKey": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    {
+      "decoded": {
+        "code": "legacyReader",
+        "status": "unavailable"
+      },
+      "name": "legacy-reader",
+      "value": {
+        "code": "legacyReader",
+        "status": "unavailable"
+      }
+    },
+    {
+      "decoded": {
+        "code": "unprovenSource",
+        "status": "unavailable"
+      },
+      "name": "unproven-source",
+      "value": {
+        "code": "unprovenSource",
+        "status": "unavailable"
+      }
+    }
+  ]
+}

@@ -1,0 +1,536 @@
+{
+  "ThreadWorkspaceLookupParams": {
+    "valid": [
+      {
+        "name": "old-thread",
+        "value": {
+          "threadId": "old_1"
+        }
+      },
+      {
+        "name": "opaque-page",
+        "value": {
+          "threadId": "old_1",
+          "cursor": "opaque-page",
+          "limit": 64
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "path",
+        "value": {
+          "threadId": "../outside"
+        }
+      },
+      {
+        "name": "zero",
+        "value": {
+          "threadId": "old_1",
+          "limit": 0
+        }
+      },
+      {
+        "name": "too-many",
+        "value": {
+          "threadId": "old_1",
+          "limit": 65
+        }
+      },
+      {
+        "name": "empty-cursor",
+        "value": {
+          "threadId": "old_1",
+          "cursor": ""
+        }
+      },
+      {
+        "name": "newline-cursor",
+        "value": {
+          "threadId": "old_1",
+          "cursor": "a\nb"
+        }
+      },
+      {
+        "name": "request-profile",
+        "value": {
+          "threadId": "old_1",
+          "profile": "/other"
+        }
+      },
+      {
+        "name": "non-opaque-unicode",
+        "value": {
+          "threadId": "old_1",
+          "cursor": "私有游标"
+        }
+      }
+    ]
+  },
+  "ThreadWorkspaceHintV1": {
+    "valid": [
+      {
+        "name": "unix",
+        "value": {
+          "workspacePath": "/owned/old-workspace"
+        }
+      },
+      {
+        "name": "windows",
+        "value": {
+          "workspacePath": "C:\\Users\\ordinary\\workspace"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "empty",
+        "value": {
+          "workspacePath": ""
+        }
+      },
+      {
+        "name": "control",
+        "value": {
+          "workspacePath": "/owned/\nworkspace"
+        }
+      },
+      {
+        "name": "unknown",
+        "value": {
+          "workspacePath": "/owned",
+          "grant": true
+        }
+      }
+    ]
+  },
+  "ThreadWorkspaceLookupCompleteness": {
+    "valid": [
+      {
+        "name": "complete",
+        "value": "complete"
+      },
+      {
+        "name": "partial",
+        "value": "partial"
+      }
+    ],
+    "invalid": [
+      {
+        "name": "unknown",
+        "value": "unknown"
+      },
+      {
+        "name": "case",
+        "value": "Complete"
+      }
+    ]
+  },
+  "ThreadWorkspaceLookupResult": {
+    "valid": [
+      {
+        "name": "empty",
+        "value": {
+          "threadId": "old_1",
+          "candidates": [],
+          "completeness": "complete",
+          "issueCount": 0,
+          "scannedProjects": 0
+        }
+      },
+      {
+        "name": "partial-page",
+        "value": {
+          "threadId": "old_1",
+          "candidates": [
+            {
+              "workspacePath": "/owned/old"
+            }
+          ],
+          "completeness": "partial",
+          "issueCount": 1,
+          "scannedProjects": 64,
+          "nextCursor": "page-2"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "missing-issues",
+        "value": {
+          "threadId": "old_1",
+          "candidates": [],
+          "completeness": "complete",
+          "scannedProjects": 0
+        }
+      },
+      {
+        "name": "negative-issues",
+        "value": {
+          "threadId": "old_1",
+          "candidates": [],
+          "completeness": "complete",
+          "issueCount": -1,
+          "scannedProjects": 0
+        }
+      },
+      {
+        "name": "extra",
+        "value": {
+          "threadId": "old_1",
+          "candidates": [],
+          "completeness": "complete",
+          "issueCount": 0,
+          "scannedProjects": 0,
+          "authorized": true
+        }
+      }
+    ]
+  },
+  "StandaloneThreadListParams": {
+    "valid": [
+      {
+        "name": "explicit-text-search",
+        "value": { "limit": 16, "searchQuery": "到店人数" }
+      },
+      {
+        "name": "default-page",
+        "value": {}
+      },
+      {
+        "name": "opaque-page",
+        "value": {
+          "cursor": "opaque-page_2",
+          "limit": 64
+        }
+      },
+      {
+        "name": "nullable-options",
+        "value": {
+          "cursor": null,
+          "limit": null
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "caller-workspace",
+        "value": {
+          "workspacePath": "/claimed"
+        }
+      },
+      {
+        "name": "caller-profile",
+        "value": {
+          "profile": "/other"
+        }
+      },
+      {
+        "name": "caller-account",
+        "value": {
+          "accountId": "other"
+        }
+      },
+      {
+        "name": "not-an-opaque-cursor",
+        "value": {
+          "cursor": "../page"
+        }
+      },
+      {
+        "name": "empty-cursor",
+        "value": {
+          "cursor": ""
+        }
+      },
+      {
+        "name": "zero-limit",
+        "value": {
+          "limit": 0
+        }
+      },
+      {
+        "name": "oversize-limit",
+        "value": {
+          "limit": 65
+        }
+      }
+    ]
+  },
+  "StandaloneThreadSummary": {
+    "valid": [
+      {
+        "name": "minimal-unix",
+        "value": {
+          "threadId": "standalone_1",
+          "workspacePath": "/owned/standalone/工作区",
+          "updatedAtMs": 123
+        }
+      },
+      {
+        "name": "windows-unicode-title",
+        "value": {
+          "threadId": "standalone_1",
+          "workspacePath": "C:\\Users\\ordinary\\workspace",
+          "updatedAtMs": 123,
+          "title": "测试会话",
+          "archivedAt": "2026-12-12T04:56:07Z"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "malformed-thread",
+        "value": {
+          "threadId": "../foreign",
+          "workspacePath": "/owned/standalone/工作区",
+          "updatedAtMs": 123
+        }
+      },
+      {
+        "name": "control-in-workspace",
+        "value": {
+          "threadId": "standalone_1",
+          "workspacePath": "/owned/\nforeign",
+          "updatedAtMs": 123
+        }
+      },
+      {
+        "name": "empty-title",
+        "value": {
+          "threadId": "standalone_1",
+          "workspacePath": "/owned/standalone/工作区",
+          "updatedAtMs": 123,
+          "title": ""
+        }
+      },
+      {
+        "name": "negative-timestamp",
+        "value": {
+          "threadId": "standalone_1",
+          "workspacePath": "/owned/standalone/工作区",
+          "updatedAtMs": -1
+        }
+      },
+      {
+        "name": "unknown-authority-field",
+        "value": {
+          "threadId": "standalone_1",
+          "workspacePath": "/owned/standalone/工作区",
+          "updatedAtMs": 123,
+          "authorized": true
+        }
+      }
+    ]
+  },
+  "StandaloneThreadListResult": {
+    "valid": [
+      {
+        "name": "empty-last-page",
+        "value": {
+          "items": [],
+          "completeness": "complete",
+          "issueCount": 0,
+          "scannedProjects": 0
+        }
+      },
+      {
+        "name": "partial-page",
+        "value": {
+          "items": [
+            {
+              "threadId": "standalone_1",
+              "workspacePath": "/owned/standalone/工作区",
+              "updatedAtMs": 123
+            }
+          ],
+          "completeness": "partial",
+          "issueCount": 2,
+          "scannedProjects": 7,
+          "nextCursor": "opaque-page_2"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "missing-completeness",
+        "value": {
+          "items": [],
+          "issueCount": 0,
+          "scannedProjects": 0
+        }
+      },
+      {
+        "name": "foreign-cursor",
+        "value": {
+          "items": [],
+          "completeness": "complete",
+          "issueCount": 0,
+          "scannedProjects": 0,
+          "nextCursor": "/unsafe"
+        }
+      },
+      {
+        "name": "malformed-item",
+        "value": {
+          "items": [
+            {
+              "threadId": "",
+              "workspacePath": "/owned/standalone/工作区",
+              "updatedAtMs": 123
+            }
+          ],
+          "completeness": "complete",
+          "issueCount": 0,
+          "scannedProjects": 0
+        }
+      }
+    ]
+  },
+  "StandaloneThreadCheckParams": {
+    "valid": [
+      {
+        "name": "known-anchors",
+        "value": {
+          "threadId": "requested",
+          "anchors": [
+            "anchor_1",
+            "anchor_2"
+          ]
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "no-path-override",
+        "value": {
+          "threadId": "requested",
+          "anchors": [
+            "anchor_1"
+          ],
+          "workspacePath": "/other"
+        }
+      },
+      {
+        "name": "no-duplicate",
+        "value": {
+          "threadId": "requested",
+          "anchors": [
+            "anchor_1",
+            "anchor_1"
+          ]
+        }
+      },
+      {
+        "name": "missing-anchors",
+        "value": {
+          "threadId": "requested",
+          "anchors": []
+        }
+      },
+      {
+        "name": "invalid-selector",
+        "value": {
+          "threadId": "../wrong",
+          "anchors": [
+            "anchor_1"
+          ]
+        }
+      },
+      {
+        "name": "path-anchor",
+        "value": {
+          "threadId": "requested",
+          "anchors": [
+            "../anchor"
+          ]
+        }
+      }
+    ]
+  },
+  "StandaloneThreadCheckEntry": {
+    "valid": [
+      {
+        "name": "checked",
+        "value": {
+          "threadId": "anchor_1",
+          "workspacePath": "/owned/Documents/KCoder/2026-12-12/new-chat-9fedc102"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "no-title",
+        "value": {
+          "threadId": "anchor_1",
+          "workspacePath": "/owned/Documents/KCoder/2026-12-12/new-chat-9fedc102",
+          "title": "other"
+        }
+      },
+      {
+        "name": "empty-path",
+        "value": {
+          "threadId": "anchor_1",
+          "workspacePath": ""
+        }
+      },
+      {
+        "name": "invalid-id",
+        "value": {
+          "threadId": "../other",
+          "workspacePath": "/owned/Documents/KCoder/2026-12-12/new-chat-9fedc102"
+        }
+      }
+    ]
+  },
+  "StandaloneThreadCheckResult": {
+    "valid": [
+      {
+        "name": "empty-fallback",
+        "value": {
+          "threadId": "requested",
+          "checked": []
+        }
+      },
+      {
+        "name": "one-directory",
+        "value": {
+          "threadId": "requested",
+          "checked": [
+            {
+              "threadId": "anchor_1",
+              "workspacePath": "/owned/Documents/KCoder/2026-12-12/new-chat-9fedc102"
+            }
+          ]
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "missing-id",
+        "value": {
+          "checked": []
+        }
+      },
+      {
+        "name": "invalid-row",
+        "value": {
+          "threadId": "requested",
+          "checked": [
+            {
+              "workspacePath": "/other"
+            }
+          ]
+        }
+      },
+      {
+        "name": "no-authority",
+        "value": {
+          "threadId": "requested",
+          "checked": [],
+          "allClear": true
+        }
+      }
+    ]
+  }
+}

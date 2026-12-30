@@ -1,0 +1,11 @@
+[
+  { "name": "approval outranks the previous completion", "activity": "waiting_for_approval", "latest": "completed", "goal": { "availability": "available", "status": "complete" }, "state": "waiting", "reason": "approval" },
+  { "name": "a background job stays active", "activity": "background", "latest": "completed", "goal": { "availability": "available", "status": null }, "state": "background", "reason": "background" },
+  { "name": "a new turn outranks an older completion", "activity": "running", "latest": "completed", "goal": { "availability": "available", "status": null }, "state": "active", "reason": "running" },
+  { "name": "unavailable Goal preserves only reply completion", "activity": "idle", "latest": "completed", "goal": { "availability": "unavailable" }, "state": "replyCompleted", "reason": "replyCompletedGoalUnknown" },
+  { "name": "an active Goal does not prove running work", "activity": "idle", "latest": "completed", "goal": { "availability": "available", "status": "active" }, "state": "unknown", "reason": "goalActive" },
+  { "name": "an observed Goal block is actionable", "activity": "idle", "latest": "completed", "goal": { "availability": "available", "status": "blocked" }, "state": "waiting", "reason": "goalBlocked" },
+  { "name": "an incomplete Work scan cannot establish completion", "activity": "idle", "latest": "completed", "goal": { "availability": "available", "status": null }, "workPartial": true, "state": "replyCompleted", "reason": "replyCompletedGoalUnknown" },
+  { "name": "confirmed ordinary turn and Goal completion", "activity": "idle", "latest": "completed", "goal": { "availability": "available", "status": "complete" }, "state": "completed", "reason": "completed" },
+  { "name": "a recorded Work phase is incomplete evidence", "activity": "idle", "latest": "completed", "goal": { "availability": "available", "status": "complete" }, "work": { "workId": "work-1", "threadId": "original-thread", "phase": "completed", "freshness": "partial", "revision": 1, "requirementsRevision": 1 }, "state": "unknown", "reason": "workUnconfirmed" }
+]

@@ -1,0 +1,658 @@
+{
+  "SelectableStudioTool": {
+    "valid": [
+      {
+        "name": "target_owned_tool_selection",
+        "value": {
+          "name": "read",
+          "ui": {
+            "displayName": "Read file",
+            "group": "files",
+            "icon": "file",
+            "description": "Reads a file from the selected target."
+          },
+          "available": true,
+          "supportedModes": [
+            "kcoder",
+            "kworker"
+          ],
+          "unavailableReason": null
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "invalid_type_or_unknown_field",
+        "value": {
+          "name": "read",
+          "ui": {
+            "displayName": "Read file",
+            "group": "files",
+            "icon": "file",
+            "description": "Reads a file from the selected target."
+          },
+          "available": "yes",
+          "supportedModes": [
+            "kcoder",
+            "kworker"
+          ],
+          "unavailableReason": null
+        }
+      }
+    ]
+  },
+  "StudioModeToolSelection": {
+    "valid": [
+      {
+        "name": "target_owned_tool_selection",
+        "value": {
+          "mode": "kcoder",
+          "editable": true,
+          "allowedTools": [
+            "read"
+          ]
+        }
+      },
+      {
+        "name": "enabled_loading_policy",
+        "value": {
+          "mode": "kcoder",
+          "editable": true,
+          "allowedTools": [
+            "read",
+            "TaskCreate"
+          ],
+          "deferBuiltins": true,
+          "deferredTools": [
+            "TaskCreate"
+          ]
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "invalid_type_or_unknown_field",
+        "value": {
+          "mode": "luna",
+          "editable": true,
+          "allowedTools": [
+            "read"
+          ]
+        }
+      },
+      {
+        "name": "invalid_deferred_name",
+        "value": {
+          "mode": "kcoder",
+          "editable": true,
+          "allowedTools": [
+            "read",
+            "TaskCreate"
+          ],
+          "deferBuiltins": true,
+          "deferredTools": [
+            42
+          ]
+        }
+      }
+    ]
+  },
+  "ToolSelectionsReadParams": {
+    "valid": [
+      {
+        "name": "target_owned_tool_selection",
+        "value": {}
+      },
+      {
+        "name": "explicit_luna_baseline_read",
+        "value": {
+          "includeLunaBaseline": true
+        }
+      },
+      {
+        "name": "explicit_resolution_preview",
+        "value": {
+          "includeResolution": true
+        }
+      },
+      {
+        "name": "independent_expert_selection_opt_in",
+        "value": {
+          "includeExpertToolSelection": true
+        }
+      },
+      {
+        "name": "include_tool_loading",
+        "value": {
+          "includeLoading": true
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "invalid_type_or_unknown_field",
+        "value": {
+          "path": "other"
+        }
+      },
+      {
+        "name": "invalid_luna_read_flag",
+        "value": {
+          "includeLunaBaseline": "true"
+        }
+      },
+      {
+        "name": "invalid_resolution_flag",
+        "value": {
+          "includeResolution": "true"
+        }
+      },
+      {
+        "name": "invalid_loading_flag",
+        "value": {
+          "includeLoading": "true"
+        }
+      }
+    ]
+  },
+  "ToolSelectionsResult": {
+    "valid": [
+      {
+        "name": "target_owned_tool_selection",
+        "value": {
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "modes": [
+            {
+              "mode": "kcoder",
+              "editable": true,
+              "allowedTools": [
+                "read"
+              ]
+            },
+            {
+              "mode": "kworker",
+              "editable": true,
+              "allowedTools": [
+                "read"
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "name": "read",
+              "ui": {
+                "displayName": "Read file",
+                "group": "files",
+                "icon": "file",
+                "description": "Reads a file from the selected target."
+              },
+              "available": true,
+              "supportedModes": [
+                "kcoder",
+                "kworker"
+              ],
+              "unavailableReason": null
+            }
+          ],
+          "total": 1,
+          "truncated": false
+        }
+      },
+      {
+        "name": "luna_baseline_distinct_from_studio_defaults",
+        "value": {
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "modes": [
+            {
+              "mode": "kcoder",
+              "editable": true,
+              "allowedTools": [
+                "read"
+              ]
+            },
+            {
+              "mode": "kworker",
+              "editable": true,
+              "allowedTools": [
+                "read"
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "name": "read",
+              "ui": {
+                "displayName": "Read file",
+                "group": "files",
+                "icon": "file",
+                "description": "Reads a file from the selected target."
+              },
+              "available": true,
+              "supportedModes": [
+                "kcoder",
+                "kworker"
+              ],
+              "unavailableReason": null
+            }
+          ],
+          "total": 1,
+          "truncated": false,
+          "lunaAllowedTools": [
+            "bash",
+            "UnlistedTool"
+          ]
+        }
+      },
+      {
+        "name": "explicit_empty_luna_baseline",
+        "value": {
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "modes": [
+            {
+              "mode": "kcoder",
+              "editable": true,
+              "allowedTools": [
+                "read"
+              ]
+            },
+            {
+              "mode": "kworker",
+              "editable": true,
+              "allowedTools": [
+                "read"
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "name": "read",
+              "ui": {
+                "displayName": "Read file",
+                "group": "files",
+                "icon": "file",
+                "description": "Reads a file from the selected target."
+              },
+              "available": true,
+              "supportedModes": [
+                "kcoder",
+                "kworker"
+              ],
+              "unavailableReason": null
+            }
+          ],
+          "total": 1,
+          "truncated": false,
+          "lunaAllowedTools": []
+        }
+      },
+      {
+        "name": "resolved_tool_restrictions",
+        "value": {
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "modes": [
+            {
+              "mode": "kcoder",
+              "editable": true,
+              "allowedTools": [
+                "read"
+              ]
+            },
+            {
+              "mode": "kworker",
+              "editable": true,
+              "allowedTools": [
+                "read"
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "name": "read",
+              "ui": {
+                "displayName": "Read file",
+                "group": "files",
+                "icon": "file",
+                "description": "Reads a file from the selected target."
+              },
+              "available": true,
+              "supportedModes": [
+                "kcoder",
+                "kworker"
+              ],
+              "unavailableReason": null
+            }
+          ],
+          "total": 1,
+          "truncated": false,
+          "resolution": [
+            {
+              "mode": "kcoder",
+              "tools": [
+                {
+                  "name": "read",
+                  "effective": false,
+                  "restrictions": [
+                    {
+                      "source": "skill_selection",
+                      "skill": "read-only"
+                    },
+                    {
+                      "source": "mode_selection"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "independent_expert_selection",
+        "value": {
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "modes": [
+            {
+              "mode": "kcoder",
+              "editable": true,
+              "allowedTools": [
+                "read"
+              ]
+            },
+            {
+              "mode": "kworker",
+              "editable": true,
+              "allowedTools": [
+                "read"
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "name": "read",
+              "ui": {
+                "displayName": "Read file",
+                "group": "files",
+                "icon": "file",
+                "description": "Reads a file from the selected target."
+              },
+              "available": true,
+              "supportedModes": [
+                "kcoder",
+                "kworker"
+              ],
+              "unavailableReason": null
+            }
+          ],
+          "total": 1,
+          "truncated": false,
+          "resolution": [
+            {
+              "mode": "kcoder",
+              "tools": [
+                {
+                  "name": "read",
+                  "effective": false,
+                  "restrictions": [
+                    {
+                      "source": "skill_selection",
+                      "skill": "read-only"
+                    },
+                    {
+                      "source": "mode_selection"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "expertToolsIndependent": true
+        }
+      },
+      {
+        "name": "per_mode_tool_loading",
+        "value": {
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "modes": [
+            {
+              "mode": "kcoder",
+              "editable": true,
+              "allowedTools": [
+                "read",
+                "TaskCreate"
+              ],
+              "deferBuiltins": true,
+              "deferredTools": [
+                "TaskCreate"
+              ]
+            },
+            {
+              "mode": "kworker",
+              "editable": true,
+              "allowedTools": [
+                "read",
+                "TaskCreate"
+              ],
+              "deferBuiltins": false,
+              "deferredTools": []
+            }
+          ],
+          "tools": [
+            {
+              "name": "read",
+              "ui": {
+                "displayName": "Read file",
+                "group": "files",
+                "icon": "file",
+                "description": "Reads a file from the selected target."
+              },
+              "available": true,
+              "supportedModes": [
+                "kcoder",
+                "kworker"
+              ],
+              "unavailableReason": null
+            },
+            {
+              "name": "TaskCreate",
+              "ui": {
+                "displayName": "Create task",
+                "group": "planning",
+                "icon": "checklist",
+                "description": "Create a task in this session."
+              },
+              "available": true,
+              "supportedModes": [
+                "kcoder",
+                "kworker"
+              ],
+              "unavailableReason": null
+            }
+          ],
+          "total": 2,
+          "truncated": false
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "invalid_type_or_unknown_field",
+        "value": {
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "modes": [],
+          "tools": [],
+          "total": "many",
+          "truncated": false
+        }
+      },
+      {
+        "name": "invalid_luna_baseline_type",
+        "value": {
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "modes": [
+            {
+              "mode": "kcoder",
+              "editable": true,
+              "allowedTools": [
+                "read"
+              ]
+            },
+            {
+              "mode": "kworker",
+              "editable": true,
+              "allowedTools": [
+                "read"
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "name": "read",
+              "ui": {
+                "displayName": "Read file",
+                "group": "files",
+                "icon": "file",
+                "description": "Reads a file from the selected target."
+              },
+              "available": true,
+              "supportedModes": [
+                "kcoder",
+                "kworker"
+              ],
+              "unavailableReason": null
+            }
+          ],
+          "total": 1,
+          "truncated": false,
+          "lunaAllowedTools": "read"
+        }
+      },
+      {
+        "name": "unknown_restriction_source",
+        "value": {
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "modes": [
+            {
+              "mode": "kcoder",
+              "editable": true,
+              "allowedTools": [
+                "read"
+              ]
+            },
+            {
+              "mode": "kworker",
+              "editable": true,
+              "allowedTools": [
+                "read"
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "name": "read",
+              "ui": {
+                "displayName": "Read file",
+                "group": "files",
+                "icon": "file",
+                "description": "Reads a file from the selected target."
+              },
+              "available": true,
+              "supportedModes": [
+                "kcoder",
+                "kworker"
+              ],
+              "unavailableReason": null
+            }
+          ],
+          "total": 1,
+          "truncated": false,
+          "resolution": [
+            {
+              "mode": "kcoder",
+              "tools": [
+                {
+                  "name": "read",
+                  "effective": false,
+                  "restrictions": [
+                    {
+                      "source": "guessed_permission",
+                      "skill": "read-only"
+                    },
+                    {
+                      "source": "mode_selection"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "invalid_mode_loading_policy",
+        "value": {
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "modes": [
+            {
+              "mode": "kcoder",
+              "editable": true,
+              "allowedTools": [],
+              "deferBuiltins": 1,
+              "deferredTools": []
+            }
+          ],
+          "tools": [],
+          "total": 0,
+          "truncated": false
+        }
+      }
+    ]
+  },
+  "ToolSelectionsSaveParams": {
+    "valid": [
+      {
+        "name": "target_owned_tool_selection",
+        "value": {
+          "mode": "kcoder",
+          "allowedTools": [
+            "read"
+          ],
+          "expectedRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "name": "explicitly_disable_deferral",
+        "value": {
+          "mode": "kworker",
+          "allowedTools": [
+            "read",
+            "TaskCreate"
+          ],
+          "expectedRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "deferBuiltins": false
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "invalid_type_or_unknown_field",
+        "value": {
+          "mode": "luna",
+          "allowedTools": [],
+          "expectedRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "name": "invalid_loading_policy",
+        "value": {
+          "mode": "kcoder",
+          "allowedTools": [
+            "read",
+            "TaskCreate"
+          ],
+          "expectedRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "deferBuiltins": "true"
+        }
+      }
+    ]
+  }
+}

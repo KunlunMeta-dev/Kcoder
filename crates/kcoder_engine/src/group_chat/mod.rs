@@ -1,0 +1,22 @@
+//! Group-chat policy and context projection over confirmed room events.
+mod consult;
+pub mod context;
+pub mod convergence;
+pub mod coordinator;
+pub mod creation;
+pub mod draft;
+pub mod expert;
+pub mod floor;
+pub mod machine;
+pub mod member_call;
+pub mod native;
+pub mod office;
+mod output_policy;
+pub use output_policy::checked_context_reservation;
+pub use output_policy::context_reservation as omitted_output_limit_reservation;
+pub use output_policy::uses_configured_output_limit;
+mod personal_budget;
+mod record;
+mod summary;
+pub mod voting;
+pub mod web;

@@ -1,0 +1,121 @@
+.root {
+  container: task-board / inline-size;
+}
+/* Every row reserves the same action column, even when only one task can be stopped. */
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(18rem);
+}
+.entry {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-width: 0;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.search {
+  width: 18rem;
+}
+@container (max-width: 38rem) {
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .search {
+    width: 100%;
+  }
+}
+.row {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) 8rem 9rem 8rem;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+@container task-board (max-width: 840px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 7rem;
+  }
+  .secondary {
+    display: none;
+  }
+}
+@container task-board (max-width: 580px) {
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .entry .row {
+    grid-template-columns: minmax(0, 1fr) minmax(6rem, 34%);
+    column-gap: 8px;
+    padding-inline: 12px;
+  }
+  .entry button.row {
+    padding-block: 12px;
+    min-height: 52px;
+  }
+  .title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .actions {
+    padding: 0 12px 10px;
+    gap: 6px;
+  }
+  .actions:not(:has(button, [role='status'])) {
+    display: none;
+  }
+  .actions button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .periods,
+  .filters {
+    display: grid;
+    gap: 6px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+  }
+  .periods {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.2fr) minmax(0, 1.35fr) minmax(0, 0.85fr);
+    grid-auto-rows: auto;
+    align-items: stretch;
+  }
+  .periods > span {
+    grid-column: 1 / -1;
+  }
+  .periods button,
+  .filters button {
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: 8px;
+    overflow-wrap: anywhere;
+  }
+  .filters button {
+    justify-content: space-between;
+    gap: 4px;
+    padding-inline: 6px;
+    text-align: start;
+    text-wrap: balance;
+  }
+  .filters button:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .filters button > span {
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+}
+@container task-board (max-width: 305px) {
+  .periods {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,1384 @@
+{
+  "TeamAssignmentRequest": [
+    {
+      "decoded": {
+        "action": "inspect",
+        "graphId": "graph",
+        "graphRevision": 7,
+        "nodeId": "member",
+        "requestId": "read-a",
+        "task": "text-metrics",
+        "threadId": "root",
+        "ticket": null,
+        "workId": "work"
+      },
+      "name": "sealed-inspect",
+      "value": {
+        "action": "inspect",
+        "graphId": "graph",
+        "graphRevision": 7,
+        "nodeId": "member",
+        "requestId": "read-a",
+        "task": "text-metrics",
+        "threadId": "root",
+        "workId": "work"
+      }
+    }
+  ],
+  "TeamAssignmentView": [
+    {
+      "decoded": {
+        "account": "worker",
+        "actions": [],
+        "actual": 1,
+        "artifact": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "assignmentId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "available": 9,
+        "connection": "ready",
+        "costMicros": null,
+        "failed": 0,
+        "graphId": "graph",
+        "graphRevision": 7,
+        "held": 0,
+        "idle": 1,
+        "leaseUntil": null,
+        "nodeId": "member",
+        "queued": 0,
+        "reason": "settled",
+        "receipt": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "requestId": "read-a",
+        "slots": 1,
+        "starts": 1,
+        "state": "completed",
+        "summary": {
+          "bytes": 10,
+          "files": 1,
+          "invalid": 0,
+          "lines": 1,
+          "valid": 0,
+          "words": 1
+        },
+        "targetId": "server",
+        "task": "text-metrics",
+        "ticket": null,
+        "workerId": "worker",
+        "workspace": "/approved"
+      },
+      "name": "settled",
+      "value": {
+        "account": "worker",
+        "actions": [],
+        "actual": 1,
+        "artifact": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "assignmentId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "available": 9,
+        "connection": "ready",
+        "costMicros": null,
+        "failed": 0,
+        "graphId": "graph",
+        "graphRevision": 7,
+        "held": 0,
+        "idle": 1,
+        "nodeId": "member",
+        "queued": 0,
+        "reason": "settled",
+        "receipt": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "requestId": "read-a",
+        "slots": 1,
+        "starts": 1,
+        "state": "completed",
+        "summary": {
+          "bytes": 10,
+          "files": 1,
+          "invalid": 0,
+          "lines": 1,
+          "valid": 0,
+          "words": 1
+        },
+        "targetId": "server",
+        "task": "text-metrics",
+        "workerId": "worker",
+        "workspace": "/approved"
+      }
+    }
+  ],
+  "TeamAttempt": [
+    {
+      "decoded": {
+        "attemptId": "run",
+        "generation": 1,
+        "nodeId": "node",
+        "reportFailure": "truncated",
+        "state": "failed"
+      },
+      "name": "known-terminal-failure",
+      "value": {
+        "attemptId": "run",
+        "generation": 1,
+        "nodeId": "node",
+        "reportFailure": "truncated",
+        "state": "failed"
+      }
+    },
+    {
+      "decoded": {
+        "attemptId": "run",
+        "generation": 1,
+        "nodeId": "node",
+        "state": "running"
+      },
+      "name": "local",
+      "value": {
+        "attemptId": "run",
+        "generation": 1,
+        "nodeId": "node",
+        "state": "running"
+      }
+    },
+    {
+      "decoded": {
+        "attemptId": "run",
+        "execution": {
+          "adapter": "codex",
+          "model": "fixture",
+          "sequence": 4,
+          "sourceDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "usage": {
+            "inputTokens": 2,
+            "outputTokens": 1
+          }
+        },
+        "generation": 1,
+        "nodeId": "node",
+        "state": "verified"
+      },
+      "name": "observed-usage",
+      "value": {
+        "attemptId": "run",
+        "execution": {
+          "adapter": "codex",
+          "model": "fixture",
+          "sequence": 4,
+          "sourceDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "usage": {
+            "inputTokens": 2,
+            "outputTokens": 1
+          }
+        },
+        "generation": 1,
+        "nodeId": "node",
+        "state": "verified"
+      }
+    },
+    {
+      "decoded": {
+        "attemptId": "run",
+        "execution": {
+          "adapter": "codex",
+          "model": "fixture",
+          "sequence": 4,
+          "sourceDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "generation": 1,
+        "nodeId": "node",
+        "state": "verified"
+      },
+      "name": "unknown-usage",
+      "value": {
+        "attemptId": "run",
+        "execution": {
+          "adapter": "codex",
+          "model": "fixture",
+          "sequence": 4,
+          "sourceDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "generation": 1,
+        "nodeId": "node",
+        "state": "verified"
+      }
+    },
+    {
+      "decoded": {
+        "attemptId": "run",
+        "generation": 1,
+        "nodeId": "node",
+        "state": "uncertain",
+        "uncertainty": "deadline"
+      },
+      "name": "lost-report",
+      "value": {
+        "attemptId": "run",
+        "generation": 1,
+        "nodeId": "node",
+        "state": "uncertain",
+        "uncertainty": "deadline"
+      }
+    }
+  ],
+  "TeamCapacityView": [
+    {
+      "decoded": {
+        "account": {
+          "active": 0,
+          "budget": 8,
+          "slots": 2,
+          "used": 1
+        },
+        "approvals": 1,
+        "graphId": "graph",
+        "graphRevision": 6,
+        "machine": {
+          "active": 0,
+          "budget": 8,
+          "slots": 2,
+          "used": 1
+        },
+        "meters": [
+          {
+            "attemptId": "a",
+            "automatic": false,
+            "estimatedMicros": 17,
+            "model": "test",
+            "price": {
+              "currency": "USD",
+              "inputMicrosPerMillion": 1000000,
+              "observedAt": 1,
+              "outputMicrosPerMillion": 2000000,
+              "validUntil": 2,
+              "version": "one"
+            },
+            "provider": "fixture",
+            "usage": {
+              "inputTokens": 7,
+              "outputTokens": 5
+            }
+          }
+        ],
+        "project": {
+          "active": 0,
+          "budget": 8,
+          "slots": 2,
+          "used": 1
+        },
+        "reason": "approval",
+        "roles": [
+          {
+            "role": null,
+            "usage": {
+              "active": 0,
+              "budget": 8,
+              "slots": 2,
+              "used": 1
+            }
+          }
+        ],
+        "unresolved": 0,
+        "waiting": 0
+      },
+      "name": "metered",
+      "value": {
+        "account": {
+          "active": 0,
+          "budget": 8,
+          "slots": 2,
+          "used": 1
+        },
+        "approvals": 1,
+        "graphId": "graph",
+        "graphRevision": 6,
+        "machine": {
+          "active": 0,
+          "budget": 8,
+          "slots": 2,
+          "used": 1
+        },
+        "meters": [
+          {
+            "attemptId": "a",
+            "automatic": false,
+            "estimatedMicros": 17,
+            "model": "test",
+            "price": {
+              "currency": "USD",
+              "inputMicrosPerMillion": 1000000,
+              "observedAt": 1,
+              "outputMicrosPerMillion": 2000000,
+              "validUntil": 2,
+              "version": "one"
+            },
+            "provider": "fixture",
+            "usage": {
+              "inputTokens": 7,
+              "outputTokens": 5
+            }
+          }
+        ],
+        "project": {
+          "active": 0,
+          "budget": 8,
+          "slots": 2,
+          "used": 1
+        },
+        "reason": "approval",
+        "roles": [
+          {
+            "role": null,
+            "usage": {
+              "active": 0,
+              "budget": 8,
+              "slots": 2,
+              "used": 1
+            }
+          }
+        ],
+        "unresolved": 0,
+        "waiting": 0
+      }
+    }
+  ],
+  "TeamChanged": [
+    {
+      "decoded": {
+        "graphId": "graph",
+        "graphRevision": 3,
+        "threadId": "root",
+        "workId": "work"
+      },
+      "name": "revision-only",
+      "value": {
+        "graphId": "graph",
+        "graphRevision": 3,
+        "threadId": "root",
+        "workId": "work"
+      }
+    }
+  ],
+  "TeamControl": [
+    {
+      "decoded": {
+        "action": "stop",
+        "executorToken": null,
+        "graphId": "graph",
+        "graphRevision": 1,
+        "reportRecovery": null,
+        "requestId": "r",
+        "threadId": "root",
+        "workId": "work"
+      },
+      "name": "local",
+      "value": {
+        "action": "stop",
+        "graphId": "graph",
+        "graphRevision": 1,
+        "requestId": "r",
+        "threadId": "root",
+        "workId": "work"
+      }
+    },
+    {
+      "decoded": {
+        "action": "resume",
+        "executorToken": "3333333333333333333333333333333333333333333333333333333333333333",
+        "graphId": "graph",
+        "graphRevision": 1,
+        "reportRecovery": null,
+        "requestId": "r",
+        "threadId": "root",
+        "workId": "work"
+      },
+      "name": "confirmed-executor",
+      "value": {
+        "action": "resume",
+        "executorToken": "3333333333333333333333333333333333333333333333333333333333333333",
+        "graphId": "graph",
+        "graphRevision": 1,
+        "requestId": "r",
+        "threadId": "root",
+        "workId": "work"
+      }
+    }
+  ],
+  "TeamCreateWork": [
+    {
+      "decoded": {
+        "requestId": "request",
+        "threadId": "root",
+        "title": "Review dependencies",
+        "workId": "team-request"
+      },
+      "name": "empty-local-thread",
+      "value": {
+        "requestId": "request",
+        "threadId": "root",
+        "title": "Review dependencies",
+        "workId": "team-request"
+      }
+    }
+  ],
+  "TeamExecutorView": [
+    {
+      "decoded": {
+        "graphId": "project",
+        "graphRevision": 2,
+        "models": [
+          {
+            "model": "fixture",
+            "nodeId": "node",
+            "provider": "fixture"
+          }
+        ],
+        "platform": "linux",
+        "program": "native",
+        "sessionResume": false,
+        "status": "configured",
+        "token": "1111111111111111111111111111111111111111111111111111111111111111",
+        "tools": false
+      },
+      "name": "native",
+      "value": {
+        "graphId": "project",
+        "graphRevision": 2,
+        "models": [
+          {
+            "model": "fixture",
+            "nodeId": "node",
+            "provider": "fixture"
+          }
+        ],
+        "platform": "linux",
+        "program": "native",
+        "sessionResume": false,
+        "status": "configured",
+        "token": "1111111111111111111111111111111111111111111111111111111111111111",
+        "tools": false
+      }
+    },
+    {
+      "decoded": {
+        "graphId": "project",
+        "graphRevision": 2,
+        "models": [],
+        "platform": "linux",
+        "program": "codex",
+        "sessionResume": false,
+        "status": "unauthorized",
+        "token": null,
+        "tools": false
+      },
+      "name": "blocked",
+      "value": {
+        "graphId": "project",
+        "graphRevision": 2,
+        "models": [],
+        "platform": "linux",
+        "program": "codex",
+        "sessionResume": false,
+        "status": "unauthorized",
+        "token": null,
+        "tools": false
+      }
+    }
+  ],
+  "TeamFeedbackAssign": [
+    {
+      "decoded": {
+        "graphId": "parent",
+        "graphRevision": 1,
+        "requestId": "feedback-2200385b3d9968bed67306c47eeef5ceb075b89ae9e19e53a62ac35db7d663a9",
+        "spec": {
+          "fileDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "grade": "P1",
+          "implement": "one",
+          "issue": "login",
+          "line": 4,
+          "path": "src/login.ts",
+          "review": "two",
+          "sourceDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "sources": [
+            "F01",
+            "F02"
+          ]
+        },
+        "threadId": "origin",
+        "workId": "work"
+      },
+      "name": "linked",
+      "value": {
+        "graphId": "parent",
+        "graphRevision": 1,
+        "requestId": "feedback-2200385b3d9968bed67306c47eeef5ceb075b89ae9e19e53a62ac35db7d663a9",
+        "spec": {
+          "fileDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "grade": "P1",
+          "implement": "one",
+          "issue": "login",
+          "line": 4,
+          "path": "src/login.ts",
+          "review": "two",
+          "sourceDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "sources": [
+            "F01",
+            "F02"
+          ]
+        },
+        "threadId": "origin",
+        "workId": "work"
+      }
+    }
+  ],
+  "TeamFeedbackReview": [
+    {
+      "decoded": {
+        "decision": "approve",
+        "graphId": "followup",
+        "graphRevision": 7,
+        "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "requestId": "confirm",
+        "resultId": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "signature": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "threadId": "origin",
+        "workId": "work"
+      },
+      "name": "linked",
+      "value": {
+        "decision": "approve",
+        "graphId": "followup",
+        "graphRevision": 7,
+        "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "requestId": "confirm",
+        "resultId": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "signature": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "threadId": "origin",
+        "workId": "work"
+      }
+    }
+  ],
+  "TeamFeedbackView": [
+    {
+      "decoded": {
+        "challenge": "ticket",
+        "current": true,
+        "graphId": "followup",
+        "graphRevision": 7,
+        "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "record": {
+          "assignment": {
+            "base": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "parentId": "parent",
+            "parentRevision": 1,
+            "reviewer": "external",
+            "reviewerKey": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "spec": {
+              "fileDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "grade": "P1",
+              "implement": "one",
+              "issue": "login",
+              "line": 4,
+              "path": "src/login.ts",
+              "review": "two",
+              "sourceDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "sources": [
+                "F01",
+                "F02"
+              ]
+            }
+          },
+          "receipt": null
+        }
+      },
+      "name": "linked",
+      "value": {
+        "challenge": "ticket",
+        "current": true,
+        "graphId": "followup",
+        "graphRevision": 7,
+        "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "record": {
+          "assignment": {
+            "base": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "parentId": "parent",
+            "parentRevision": 1,
+            "reviewer": "external",
+            "reviewerKey": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "spec": {
+              "fileDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "grade": "P1",
+              "implement": "one",
+              "issue": "login",
+              "line": 4,
+              "path": "src/login.ts",
+              "review": "two",
+              "sourceDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "sources": [
+                "F01",
+                "F02"
+              ]
+            }
+          },
+          "receipt": null
+        }
+      }
+    }
+  ],
+  "TeamGraph": [
+    {
+      "decoded": {
+        "attempts": [
+          {
+            "attemptId": "run",
+            "generation": 1,
+            "nodeId": "node",
+            "state": "running"
+          }
+        ],
+        "graphId": "graph",
+        "graphRevision": 1,
+        "nodes": [
+          {
+            "dependsOn": [],
+            "nodeId": "node",
+            "sourceThreadId": "source",
+            "workId": "a"
+          }
+        ],
+        "state": "running",
+        "threadId": "root",
+        "title": "sample",
+        "workId": "work"
+      },
+      "name": "local",
+      "value": {
+        "attempts": [
+          {
+            "attemptId": "run",
+            "generation": 1,
+            "nodeId": "node",
+            "state": "running"
+          }
+        ],
+        "graphId": "graph",
+        "graphRevision": 1,
+        "nodes": [
+          {
+            "dependsOn": [],
+            "nodeId": "node",
+            "sourceThreadId": "source",
+            "workId": "a"
+          }
+        ],
+        "state": "running",
+        "threadId": "root",
+        "title": "sample",
+        "workId": "work"
+      }
+    }
+  ],
+  "TeamKnowledge": [
+    {
+      "decoded": {
+        "action": "publish",
+        "graphId": "graph",
+        "graphRevision": 2,
+        "nodeId": "node",
+        "requestId": "publish",
+        "resultId": "result",
+        "threadId": "root",
+        "workId": "work"
+      },
+      "name": "publish",
+      "value": {
+        "action": "publish",
+        "graphId": "graph",
+        "graphRevision": 2,
+        "nodeId": "node",
+        "requestId": "publish",
+        "resultId": "result",
+        "threadId": "root",
+        "workId": "work"
+      }
+    }
+  ],
+  "TeamLibraryPage": [
+    {
+      "decoded": {
+        "audience": "personal",
+        "evidenceId": null,
+        "graphId": "graph",
+        "graphRevision": 6,
+        "hits": [
+          {
+            "citation": {
+              "attemptId": "attempt",
+              "author": "operator",
+              "expiresAt": 604801,
+              "grantedAt": 1,
+              "graphId": "graph",
+              "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "nodeId": "member",
+              "resultId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "sourceRevision": 6,
+              "spec": {
+                "audience": "personal",
+                "days": 7,
+                "topic": "reviewed decision",
+                "version": "v1"
+              },
+              "threadId": "origin",
+              "workId": "work"
+            },
+            "conflicting": false,
+            "text": "Accepted output"
+          }
+        ],
+        "partial": false
+      },
+      "name": "scoped",
+      "value": {
+        "audience": "personal",
+        "evidenceId": null,
+        "graphId": "graph",
+        "graphRevision": 6,
+        "hits": [
+          {
+            "citation": {
+              "attemptId": "attempt",
+              "author": "operator",
+              "expiresAt": 604801,
+              "grantedAt": 1,
+              "graphId": "graph",
+              "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "nodeId": "member",
+              "resultId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "sourceRevision": 6,
+              "spec": {
+                "audience": "personal",
+                "days": 7,
+                "topic": "reviewed decision",
+                "version": "v1"
+              },
+              "threadId": "origin",
+              "workId": "work"
+            },
+            "conflicting": false,
+            "text": "Accepted output"
+          }
+        ],
+        "partial": false
+      }
+    }
+  ],
+  "TeamLibraryRead": [
+    {
+      "decoded": {
+        "audience": "personal",
+        "evidenceId": null,
+        "graphId": "graph",
+        "graphRevision": 6,
+        "query": "",
+        "threadId": "origin",
+        "workId": "work"
+      },
+      "name": "scoped",
+      "value": {
+        "audience": "personal",
+        "evidenceId": null,
+        "graphId": "graph",
+        "graphRevision": 6,
+        "query": "",
+        "threadId": "origin",
+        "workId": "work"
+      }
+    }
+  ],
+  "TeamLibrarySave": [
+    {
+      "decoded": {
+        "attemptId": "attempt",
+        "graphId": "graph",
+        "graphRevision": 6,
+        "nodeId": "member",
+        "requestId": "save",
+        "resultId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "spec": {
+          "audience": "personal",
+          "days": 7,
+          "topic": "reviewed decision",
+          "version": "v1"
+        },
+        "threadId": "origin",
+        "workId": "work"
+      },
+      "name": "scoped",
+      "value": {
+        "attemptId": "attempt",
+        "graphId": "graph",
+        "graphRevision": 6,
+        "nodeId": "member",
+        "requestId": "save",
+        "resultId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "spec": {
+          "audience": "personal",
+          "days": 7,
+          "topic": "reviewed decision",
+          "version": "v1"
+        },
+        "threadId": "origin",
+        "workId": "work"
+      }
+    }
+  ],
+  "TeamNode": [
+    {
+      "decoded": {
+        "dependsOn": [],
+        "nodeId": "node",
+        "sourceThreadId": "source",
+        "workId": "a"
+      },
+      "name": "local",
+      "value": {
+        "dependsOn": [],
+        "nodeId": "node",
+        "sourceThreadId": "source",
+        "workId": "a"
+      }
+    },
+    {
+      "decoded": {
+        "dependsOn": [],
+        "expert": {
+          "definitionSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "id": "auditor",
+          "version": "v2"
+        },
+        "nodeId": "node",
+        "priority": "high",
+        "sourceThreadId": "source",
+        "workId": "a"
+      },
+      "name": "pinned-role",
+      "value": {
+        "dependsOn": [],
+        "expert": {
+          "definitionSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "id": "auditor",
+          "version": "v2"
+        },
+        "nodeId": "node",
+        "priority": "high",
+        "sourceThreadId": "source",
+        "workId": "a"
+      }
+    }
+  ],
+  "TeamOperation": [
+    {
+      "decoded": {
+        "graphId": "graph",
+        "method": "team/start",
+        "requestId": "r",
+        "state": "accepted"
+      },
+      "name": "local",
+      "value": {
+        "graphId": "graph",
+        "method": "team/start",
+        "requestId": "r",
+        "state": "accepted"
+      }
+    }
+  ],
+  "TeamOutput": [
+    {
+      "decoded": {
+        "attemptId": "run",
+        "nodeId": "node",
+        "text": "report"
+      },
+      "name": "local",
+      "value": {
+        "attemptId": "run",
+        "nodeId": "node",
+        "text": "report"
+      }
+    }
+  ],
+  "TeamPeerRequest": [
+    {
+      "decoded": {
+        "action": "inspect",
+        "graphId": "g",
+        "graphRevision": 3,
+        "requestId": "req",
+        "threadId": "root",
+        "ticket": null,
+        "workId": "work"
+      },
+      "name": "preview",
+      "value": {
+        "action": "inspect",
+        "graphId": "g",
+        "graphRevision": 3,
+        "requestId": "req",
+        "threadId": "root",
+        "workId": "work"
+      }
+    }
+  ],
+  "TeamPeerView": [
+    {
+      "decoded": {
+        "actions": [
+          "prepare"
+        ],
+        "actual": null,
+        "artifact": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "assignmentId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "available": 20,
+        "availableSlots": 1,
+        "connection": "ready",
+        "controlEpoch": 0,
+        "epoch": 3,
+        "expiresAt": 2000000000,
+        "generation": 1,
+        "graphId": "g",
+        "graphRevision": 3,
+        "order": [],
+        "paused": false,
+        "platform": "linux",
+        "receipt": null,
+        "recovery": "ready",
+        "registration": null,
+        "requestId": "req",
+        "starts": 0,
+        "state": "unreserved",
+        "targetId": "peer",
+        "targetState": null,
+        "ticket": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "units": 3,
+        "workerId": "approved"
+      },
+      "name": "preview",
+      "value": {
+        "actions": [
+          "prepare"
+        ],
+        "actual": null,
+        "artifact": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "assignmentId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "available": 20,
+        "availableSlots": 1,
+        "connection": "ready",
+        "controlEpoch": 0,
+        "epoch": 3,
+        "expiresAt": 2000000000,
+        "generation": 1,
+        "graphId": "g",
+        "graphRevision": 3,
+        "order": [],
+        "paused": false,
+        "platform": "linux",
+        "receipt": null,
+        "recovery": "ready",
+        "registration": null,
+        "requestId": "req",
+        "starts": 0,
+        "state": "unreserved",
+        "targetId": "peer",
+        "targetState": null,
+        "ticket": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "units": 3,
+        "workerId": "approved"
+      }
+    }
+  ],
+  "TeamRead": [
+    {
+      "decoded": {
+        "graphId": "graph",
+        "threadId": "root",
+        "workId": "work"
+      },
+      "name": "local",
+      "value": {
+        "graphId": "graph",
+        "threadId": "root",
+        "workId": "work"
+      }
+    }
+  ],
+  "TeamReadOperation": [
+    {
+      "decoded": {
+        "method": "team/start",
+        "requestId": "r",
+        "threadId": "root",
+        "workId": "work"
+      },
+      "name": "local",
+      "value": {
+        "method": "team/start",
+        "requestId": "r",
+        "threadId": "root",
+        "workId": "work"
+      }
+    }
+  ],
+  "TeamRetry": [
+    {
+      "decoded": {
+        "attemptId": "run",
+        "executorToken": null,
+        "graphId": "graph",
+        "graphRevision": 1,
+        "nodeId": "node",
+        "reportRecovery": null,
+        "requestId": "r",
+        "threadId": "root",
+        "workId": "work"
+      },
+      "name": "local",
+      "value": {
+        "attemptId": "run",
+        "graphId": "graph",
+        "graphRevision": 1,
+        "nodeId": "node",
+        "requestId": "r",
+        "threadId": "root",
+        "workId": "work"
+      }
+    },
+    {
+      "decoded": {
+        "attemptId": "run",
+        "executorToken": "3333333333333333333333333333333333333333333333333333333333333333",
+        "graphId": "graph",
+        "graphRevision": 1,
+        "nodeId": "node",
+        "reportRecovery": null,
+        "requestId": "r",
+        "threadId": "root",
+        "workId": "work"
+      },
+      "name": "confirmed-executor",
+      "value": {
+        "attemptId": "run",
+        "executorToken": "3333333333333333333333333333333333333333333333333333333333333333",
+        "graphId": "graph",
+        "graphRevision": 1,
+        "nodeId": "node",
+        "requestId": "r",
+        "threadId": "root",
+        "workId": "work"
+      }
+    }
+  ],
+  "TeamReview": [
+    {
+      "decoded": {
+        "action": "approve",
+        "graphId": "graph",
+        "graphRevision": 1,
+        "requestId": "r",
+        "resultId": "evidence",
+        "threadId": "root",
+        "workId": "work"
+      },
+      "name": "local",
+      "value": {
+        "action": "approve",
+        "graphId": "graph",
+        "graphRevision": 1,
+        "requestId": "r",
+        "resultId": "evidence",
+        "threadId": "root",
+        "workId": "work"
+      }
+    }
+  ],
+  "TeamRoot": [
+    {
+      "decoded": {
+        "threadId": "root",
+        "workId": "work"
+      },
+      "name": "local",
+      "value": {
+        "threadId": "root",
+        "workId": "work"
+      }
+    }
+  ],
+  "TeamSave": [
+    {
+      "decoded": {
+        "graphId": null,
+        "graphRevision": null,
+        "nodes": [
+          {
+            "dependsOn": [],
+            "nodeId": "node",
+            "sourceThreadId": "source",
+            "workId": "a"
+          }
+        ],
+        "requestId": "r",
+        "threadId": "root",
+        "title": "test",
+        "workId": "work"
+      },
+      "name": "local",
+      "value": {
+        "nodes": [
+          {
+            "dependsOn": [],
+            "nodeId": "node",
+            "sourceThreadId": "source",
+            "workId": "a"
+          }
+        ],
+        "requestId": "r",
+        "threadId": "root",
+        "title": "test",
+        "workId": "work"
+      }
+    }
+  ],
+  "TeamSiteChange": [
+    {
+      "decoded": {
+        "attemptId": "run",
+        "expectedToken": "2222222222222222222222222222222222222222222222222222222222222222",
+        "graphId": "graph",
+        "graphRevision": 5,
+        "nodeId": "node",
+        "requestId": "take",
+        "threadId": "original",
+        "workId": "work",
+        "worktreeId": "workspace"
+      },
+      "name": "verified",
+      "value": {
+        "attemptId": "run",
+        "expectedToken": "2222222222222222222222222222222222222222222222222222222222222222",
+        "graphId": "graph",
+        "graphRevision": 5,
+        "nodeId": "node",
+        "requestId": "take",
+        "threadId": "original",
+        "workId": "work",
+        "worktreeId": "workspace"
+      }
+    }
+  ],
+  "TeamSiteRead": [
+    {
+      "decoded": {
+        "attemptId": "run",
+        "graphId": "graph",
+        "graphRevision": 5,
+        "nodeId": "node",
+        "threadId": "original",
+        "workId": "work",
+        "worktreeId": "workspace"
+      },
+      "name": "verified",
+      "value": {
+        "attemptId": "run",
+        "graphId": "graph",
+        "graphRevision": 5,
+        "nodeId": "node",
+        "threadId": "original",
+        "workId": "work",
+        "worktreeId": "workspace"
+      }
+    }
+  ],
+  "TeamSiteView": [
+    {
+      "decoded": {
+        "attemptId": "run",
+        "baseCommit": null,
+        "branch": "topic",
+        "diff": "",
+        "dirty": false,
+        "files": [],
+        "graphId": "graph",
+        "graphRevision": 5,
+        "head": "1111111111111111111111111111111111111111",
+        "history": [
+          {
+            "attemptId": "run",
+            "changed": false,
+            "nodeId": "node",
+            "requestId": "take",
+            "worktreeId": "workspace"
+          }
+        ],
+        "nodeId": "node",
+        "options": [
+          {
+            "label": "repo",
+            "worktreeId": "workspace"
+          }
+        ],
+        "token": "2222222222222222222222222222222222222222222222222222222222222222",
+        "truncated": false,
+        "worktreeId": "workspace"
+      },
+      "name": "verified",
+      "value": {
+        "attemptId": "run",
+        "branch": "topic",
+        "diff": "",
+        "dirty": false,
+        "files": [],
+        "graphId": "graph",
+        "graphRevision": 5,
+        "head": "1111111111111111111111111111111111111111",
+        "history": [
+          {
+            "attemptId": "run",
+            "changed": false,
+            "nodeId": "node",
+            "requestId": "take",
+            "worktreeId": "workspace"
+          }
+        ],
+        "nodeId": "node",
+        "options": [
+          {
+            "label": "repo",
+            "worktreeId": "workspace"
+          }
+        ],
+        "token": "2222222222222222222222222222222222222222222222222222222222222222",
+        "truncated": false,
+        "worktreeId": "workspace"
+      }
+    }
+  ],
+  "TeamStart": [
+    {
+      "decoded": {
+        "executorToken": null,
+        "graphId": "graph",
+        "graphRevision": 1,
+        "reportRecovery": true,
+        "requestId": "r",
+        "threadId": "root",
+        "workId": "work"
+      },
+      "name": "explicit-report-recovery",
+      "value": {
+        "graphId": "graph",
+        "graphRevision": 1,
+        "reportRecovery": true,
+        "requestId": "r",
+        "threadId": "root",
+        "workId": "work"
+      }
+    },
+    {
+      "decoded": {
+        "executorToken": null,
+        "graphId": "graph",
+        "graphRevision": 1,
+        "reportRecovery": null,
+        "requestId": "r",
+        "threadId": "root",
+        "workId": "work"
+      },
+      "name": "local",
+      "value": {
+        "graphId": "graph",
+        "graphRevision": 1,
+        "requestId": "r",
+        "threadId": "root",
+        "workId": "work"
+      }
+    },
+    {
+      "decoded": {
+        "executorToken": "3333333333333333333333333333333333333333333333333333333333333333",
+        "graphId": "graph",
+        "graphRevision": 1,
+        "reportRecovery": null,
+        "requestId": "r",
+        "threadId": "root",
+        "workId": "work"
+      },
+      "name": "confirmed-executor",
+      "value": {
+        "executorToken": "3333333333333333333333333333333333333333333333333333333333333333",
+        "graphId": "graph",
+        "graphRevision": 1,
+        "requestId": "r",
+        "threadId": "root",
+        "workId": "work"
+      }
+    }
+  ],
+  "TeamSuggest": [
+    {
+      "decoded": {
+        "nodes": [
+          {
+            "dependsOn": [],
+            "nodeId": "node",
+            "sourceThreadId": "source",
+            "workId": "a"
+          }
+        ],
+        "requestId": "r",
+        "threadId": "root",
+        "title": "test",
+        "workId": "work"
+      },
+      "name": "local",
+      "value": {
+        "nodes": [
+          {
+            "dependsOn": [],
+            "nodeId": "node",
+            "sourceThreadId": "source",
+            "workId": "a"
+          }
+        ],
+        "requestId": "r",
+        "threadId": "root",
+        "title": "test",
+        "workId": "work"
+      }
+    }
+  ],
+  "TeamValidate": [
+    {
+      "decoded": {
+        "nodes": [
+          {
+            "dependsOn": [],
+            "nodeId": "node",
+            "sourceThreadId": "source",
+            "workId": "a"
+          }
+        ],
+        "threadId": "root",
+        "workId": "work"
+      },
+      "name": "local",
+      "value": {
+        "nodes": [
+          {
+            "dependsOn": [],
+            "nodeId": "node",
+            "sourceThreadId": "source",
+            "workId": "a"
+          }
+        ],
+        "threadId": "root",
+        "workId": "work"
+      }
+    }
+  ]
+}

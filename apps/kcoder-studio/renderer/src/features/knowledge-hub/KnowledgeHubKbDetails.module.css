@@ -1,0 +1,16 @@
+.details {
+  container-type: inline-size;
+}
+
+.sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem 2rem;
+}
+
+@container (min-width: 38rem) {
+  .sections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

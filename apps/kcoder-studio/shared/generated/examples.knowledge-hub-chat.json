@@ -1,0 +1,793 @@
+{
+  "KnowledgeHubChatAttachParams": [
+    {
+      "decoded": {
+        "afterSeq": 12,
+        "connectionId": "khc-1",
+        "sessionId": "sess-1"
+      },
+      "name": "replay",
+      "value": {
+        "afterSeq": 12,
+        "connectionId": "khc-1",
+        "sessionId": "sess-1"
+      }
+    },
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "sessionId": "sess-1"
+      },
+      "name": "from-start",
+      "value": {
+        "connectionId": "khc-1",
+        "sessionId": "sess-1"
+      }
+    }
+  ],
+  "KnowledgeHubChatDetachParams": [
+    {
+      "decoded": {
+        "streamId": "khs-0193"
+      },
+      "name": "detach",
+      "value": {
+        "streamId": "khs-0193"
+      }
+    }
+  ],
+  "KnowledgeHubChatDetachResult": [
+    {
+      "decoded": {
+        "detached": true,
+        "streamId": "khs-0193"
+      },
+      "name": "detached",
+      "value": {
+        "detached": true,
+        "streamId": "khs-0193"
+      }
+    }
+  ],
+  "KnowledgeHubChatEventNotification": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "event": {
+          "assistantMessageId": "m-2",
+          "kind": "started",
+          "runId": "run-1",
+          "userMessageId": "m-1"
+        },
+        "seq": 1,
+        "sessionId": "sess-1",
+        "streamId": "khs-0193"
+      },
+      "name": "started",
+      "value": {
+        "connectionId": "khc-1",
+        "event": {
+          "assistantMessageId": "m-2",
+          "kind": "started",
+          "runId": "run-1",
+          "userMessageId": "m-1"
+        },
+        "seq": 1,
+        "sessionId": "sess-1",
+        "streamId": "khs-0193"
+      }
+    },
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "event": {
+          "kind": "progress",
+          "stage": "retrieving"
+        },
+        "seq": 2,
+        "sessionId": "sess-1",
+        "streamId": "khs-0193"
+      },
+      "name": "progress",
+      "value": {
+        "connectionId": "khc-1",
+        "event": {
+          "kind": "progress",
+          "stage": "retrieving"
+        },
+        "seq": 2,
+        "sessionId": "sess-1",
+        "streamId": "khs-0193"
+      }
+    },
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "event": {
+          "kind": "references",
+          "references": [
+            {
+              "available": true,
+              "chunkId": "chunk-1",
+              "chunkIndex": 3,
+              "citationHandle": "kh1:khc-1:ws-1:kb-1:doc-1:chunk-1",
+              "docId": "doc-1",
+              "docTitle": "Expense policy",
+              "endOffset": 1710,
+              "excerpt": "Expenses need receipts.",
+              "index": 1,
+              "kbId": "kb-1",
+              "kbName": "Backend KB",
+              "score": 0.83,
+              "sourceLocator": {
+                "kind": "pdf",
+                "page": 4
+              },
+              "startOffset": 1200
+            }
+          ]
+        },
+        "seq": 3,
+        "sessionId": "sess-1",
+        "streamId": "khs-0193"
+      },
+      "name": "references",
+      "value": {
+        "connectionId": "khc-1",
+        "event": {
+          "kind": "references",
+          "references": [
+            {
+              "available": true,
+              "chunkId": "chunk-1",
+              "chunkIndex": 3,
+              "citationHandle": "kh1:khc-1:ws-1:kb-1:doc-1:chunk-1",
+              "docId": "doc-1",
+              "docTitle": "Expense policy",
+              "endOffset": 1710,
+              "excerpt": "Expenses need receipts.",
+              "index": 1,
+              "kbId": "kb-1",
+              "kbName": "Backend KB",
+              "score": 0.83,
+              "sourceLocator": {
+                "kind": "pdf",
+                "page": 4
+              },
+              "startOffset": 1200
+            }
+          ]
+        },
+        "seq": 3,
+        "sessionId": "sess-1",
+        "streamId": "khs-0193"
+      }
+    },
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "event": {
+          "delta": "Looking at the policy",
+          "kind": "thinking"
+        },
+        "seq": 4,
+        "sessionId": "sess-1",
+        "streamId": "khs-0193"
+      },
+      "name": "thinking",
+      "value": {
+        "connectionId": "khc-1",
+        "event": {
+          "delta": "Looking at the policy",
+          "kind": "thinking"
+        },
+        "seq": 4,
+        "sessionId": "sess-1",
+        "streamId": "khs-0193"
+      }
+    },
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "event": {
+          "delta": "Receipts are required[^1].",
+          "kind": "answer"
+        },
+        "seq": 5,
+        "sessionId": "sess-1",
+        "streamId": "khs-0193"
+      },
+      "name": "answer",
+      "value": {
+        "connectionId": "khc-1",
+        "event": {
+          "delta": "Receipts are required[^1].",
+          "kind": "answer"
+        },
+        "seq": 5,
+        "sessionId": "sess-1",
+        "streamId": "khs-0193"
+      }
+    },
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "event": {
+          "kind": "sessionTitle",
+          "title": "Expense policy"
+        },
+        "seq": 6,
+        "sessionId": "sess-1",
+        "streamId": "khs-0193"
+      },
+      "name": "title",
+      "value": {
+        "connectionId": "khc-1",
+        "event": {
+          "kind": "sessionTitle",
+          "title": "Expense policy"
+        },
+        "seq": 6,
+        "sessionId": "sess-1",
+        "streamId": "khs-0193"
+      }
+    },
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "event": {
+          "error": {
+            "code": "model_error",
+            "message": "The model failed"
+          },
+          "kind": "error"
+        },
+        "seq": 7,
+        "sessionId": "sess-1",
+        "streamId": "khs-0193"
+      },
+      "name": "error",
+      "value": {
+        "connectionId": "khc-1",
+        "event": {
+          "error": {
+            "code": "model_error",
+            "message": "The model failed"
+          },
+          "kind": "error"
+        },
+        "seq": 7,
+        "sessionId": "sess-1",
+        "streamId": "khs-0193"
+      }
+    },
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "event": {
+          "duplicateEvents": 0,
+          "finishReason": "noMatch",
+          "kind": "complete",
+          "messageId": "m-2",
+          "unknownEvents": 1,
+          "usage": {
+            "completionTokens": 0,
+            "promptTokens": 0
+          }
+        },
+        "seq": 8,
+        "sessionId": "sess-1",
+        "streamId": "khs-0193"
+      },
+      "name": "complete",
+      "value": {
+        "connectionId": "khc-1",
+        "event": {
+          "duplicateEvents": 0,
+          "finishReason": "noMatch",
+          "kind": "complete",
+          "messageId": "m-2",
+          "unknownEvents": 1,
+          "usage": {
+            "completionTokens": 0,
+            "promptTokens": 0
+          }
+        },
+        "seq": 8,
+        "sessionId": "sess-1",
+        "streamId": "khs-0193"
+      }
+    },
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "event": {
+          "duplicateEvents": 0,
+          "error": {
+            "code": "unreachable",
+            "message": "the knowledge server stopped sending the answer",
+            "reason": "idleTimeout",
+            "retryable": true
+          },
+          "kind": "interrupted",
+          "unknownEvents": 0
+        },
+        "seq": 5,
+        "sessionId": "sess-1",
+        "streamId": "khs-0193"
+      },
+      "name": "interrupted",
+      "value": {
+        "connectionId": "khc-1",
+        "event": {
+          "duplicateEvents": 0,
+          "error": {
+            "code": "unreachable",
+            "message": "the knowledge server stopped sending the answer",
+            "reason": "idleTimeout",
+            "retryable": true
+          },
+          "kind": "interrupted",
+          "unknownEvents": 0
+        },
+        "seq": 5,
+        "sessionId": "sess-1",
+        "streamId": "khs-0193"
+      }
+    }
+  ],
+  "KnowledgeHubChatMessagesParams": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "sessionId": "sess-1"
+      },
+      "name": "newest",
+      "value": {
+        "connectionId": "khc-1",
+        "sessionId": "sess-1"
+      }
+    },
+    {
+      "decoded": {
+        "before": "m-1",
+        "connectionId": "khc-1",
+        "pageSize": 50,
+        "sessionId": "sess-1"
+      },
+      "name": "older",
+      "value": {
+        "before": "m-1",
+        "connectionId": "khc-1",
+        "pageSize": 50,
+        "sessionId": "sess-1"
+      }
+    }
+  ],
+  "KnowledgeHubChatMessagesResult": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "items": [
+          {
+            "content": "What is the expense policy?",
+            "createdAt": "2026-11-30T08:00:00Z",
+            "id": "m-1",
+            "references": [],
+            "role": "user",
+            "sessionId": "sess-1",
+            "status": "complete"
+          },
+          {
+            "content": "Receipts are required[^1].",
+            "createdAt": "2026-11-30T08:00:05Z",
+            "id": "m-2",
+            "references": [
+              {
+                "available": true,
+                "chunkId": "chunk-1",
+                "chunkIndex": 3,
+                "citationHandle": "kh1:khc-1:ws-1:kb-1:doc-1:chunk-1",
+                "docId": "doc-1",
+                "docTitle": "Expense policy",
+                "endOffset": 1710,
+                "excerpt": "Expenses need receipts.",
+                "index": 1,
+                "kbId": "kb-1",
+                "kbName": "Backend KB",
+                "score": 0.83,
+                "sourceLocator": {
+                  "kind": "pdf",
+                  "page": 4
+                },
+                "startOffset": 1200
+              }
+            ],
+            "role": "assistant",
+            "sessionId": "sess-1",
+            "status": "complete",
+            "usage": {
+              "completionTokens": 64,
+              "promptTokens": 812
+            }
+          },
+          {
+            "content": "",
+            "createdAt": "2026-11-30T08:10:05Z",
+            "error": {
+              "code": "timeout",
+              "message": "The answer timed out"
+            },
+            "id": "m-3",
+            "references": [],
+            "role": "assistant",
+            "sessionId": "sess-1",
+            "status": "failed"
+          }
+        ],
+        "nextCursor": "m-1",
+        "sessionId": "sess-1",
+        "workspaceId": "ws-1"
+      },
+      "name": "page",
+      "value": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "items": [
+          {
+            "content": "What is the expense policy?",
+            "createdAt": "2026-11-30T08:00:00Z",
+            "id": "m-1",
+            "references": [],
+            "role": "user",
+            "sessionId": "sess-1",
+            "status": "complete"
+          },
+          {
+            "content": "Receipts are required[^1].",
+            "createdAt": "2026-11-30T08:00:05Z",
+            "id": "m-2",
+            "references": [
+              {
+                "available": true,
+                "chunkId": "chunk-1",
+                "chunkIndex": 3,
+                "citationHandle": "kh1:khc-1:ws-1:kb-1:doc-1:chunk-1",
+                "docId": "doc-1",
+                "docTitle": "Expense policy",
+                "endOffset": 1710,
+                "excerpt": "Expenses need receipts.",
+                "index": 1,
+                "kbId": "kb-1",
+                "kbName": "Backend KB",
+                "score": 0.83,
+                "sourceLocator": {
+                  "kind": "pdf",
+                  "page": 4
+                },
+                "startOffset": 1200
+              }
+            ],
+            "role": "assistant",
+            "sessionId": "sess-1",
+            "status": "complete",
+            "usage": {
+              "completionTokens": 64,
+              "promptTokens": 812
+            }
+          },
+          {
+            "content": "",
+            "createdAt": "2026-11-30T08:10:05Z",
+            "error": {
+              "code": "timeout",
+              "message": "The answer timed out"
+            },
+            "id": "m-3",
+            "references": [],
+            "role": "assistant",
+            "sessionId": "sess-1",
+            "status": "failed"
+          }
+        ],
+        "nextCursor": "m-1",
+        "sessionId": "sess-1",
+        "workspaceId": "ws-1"
+      }
+    }
+  ],
+  "KnowledgeHubChatSessionCreateParams": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "kbIds": [
+          "kb-1",
+          "kb-2"
+        ],
+        "title": "Expenses"
+      },
+      "name": "titled",
+      "value": {
+        "connectionId": "khc-1",
+        "kbIds": [
+          "kb-1",
+          "kb-2"
+        ],
+        "title": "Expenses"
+      }
+    },
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "kbIds": [
+          "kb-1"
+        ]
+      },
+      "name": "untitled",
+      "value": {
+        "connectionId": "khc-1",
+        "kbIds": [
+          "kb-1"
+        ]
+      }
+    }
+  ],
+  "KnowledgeHubChatSessionDeleteParams": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "sessionId": "sess-1"
+      },
+      "name": "delete",
+      "value": {
+        "connectionId": "khc-1",
+        "sessionId": "sess-1"
+      }
+    }
+  ],
+  "KnowledgeHubChatSessionDeleteResult": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "sessionId": "sess-1",
+        "workspaceId": "ws-1"
+      },
+      "name": "deleted",
+      "value": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "sessionId": "sess-1",
+        "workspaceId": "ws-1"
+      }
+    }
+  ],
+  "KnowledgeHubChatSessionListParams": [
+    {
+      "decoded": {
+        "connectionId": "khc-1"
+      },
+      "name": "first",
+      "value": {
+        "connectionId": "khc-1"
+      }
+    },
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "cursor": "opaque",
+        "pageSize": 20
+      },
+      "name": "page",
+      "value": {
+        "connectionId": "khc-1",
+        "cursor": "opaque",
+        "pageSize": 20
+      }
+    }
+  ],
+  "KnowledgeHubChatSessionListResult": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "items": [
+          {
+            "createdAt": "2026-11-30T08:00:00Z",
+            "id": "sess-1",
+            "kbIds": [
+              "kb-1"
+            ],
+            "lastMessageAt": "2026-11-30T08:00:05Z",
+            "running": false,
+            "title": "Expense policy",
+            "updatedAt": "2026-11-30T08:00:05Z",
+            "workspaceId": "ws-1"
+          }
+        ],
+        "nextCursor": "opaque",
+        "workspaceId": "ws-1"
+      },
+      "name": "page",
+      "value": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "items": [
+          {
+            "createdAt": "2026-11-30T08:00:00Z",
+            "id": "sess-1",
+            "kbIds": [
+              "kb-1"
+            ],
+            "lastMessageAt": "2026-11-30T08:00:05Z",
+            "running": false,
+            "title": "Expense policy",
+            "updatedAt": "2026-11-30T08:00:05Z",
+            "workspaceId": "ws-1"
+          }
+        ],
+        "nextCursor": "opaque",
+        "workspaceId": "ws-1"
+      }
+    },
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "items": [],
+        "workspaceId": "ws-1"
+      },
+      "name": "empty",
+      "value": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "items": [],
+        "workspaceId": "ws-1"
+      }
+    }
+  ],
+  "KnowledgeHubChatSessionResult": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "session": {
+          "createdAt": "2026-11-30T08:00:00Z",
+          "id": "sess-1",
+          "kbIds": [
+            "kb-1"
+          ],
+          "lastMessageAt": "2026-11-30T08:00:05Z",
+          "running": false,
+          "title": "Expense policy",
+          "updatedAt": "2026-11-30T08:00:05Z",
+          "workspaceId": "ws-1"
+        },
+        "workspaceId": "ws-1"
+      },
+      "name": "created",
+      "value": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "session": {
+          "createdAt": "2026-11-30T08:00:00Z",
+          "id": "sess-1",
+          "kbIds": [
+            "kb-1"
+          ],
+          "lastMessageAt": "2026-11-30T08:00:05Z",
+          "running": false,
+          "title": "Expense policy",
+          "updatedAt": "2026-11-30T08:00:05Z",
+          "workspaceId": "ws-1"
+        },
+        "workspaceId": "ws-1"
+      }
+    }
+  ],
+  "KnowledgeHubChatStartParams": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "query": "What is the expense policy?",
+        "sessionId": "sess-1"
+      },
+      "name": "session-kbs",
+      "value": {
+        "connectionId": "khc-1",
+        "query": "What is the expense policy?",
+        "sessionId": "sess-1"
+      }
+    },
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "docIds": [
+          "doc-1"
+        ],
+        "kbIds": [
+          "kb-1",
+          "kb-2"
+        ],
+        "query": "What is the expense policy?",
+        "sessionId": "sess-1"
+      },
+      "name": "turn-override",
+      "value": {
+        "connectionId": "khc-1",
+        "docIds": [
+          "doc-1"
+        ],
+        "kbIds": [
+          "kb-1",
+          "kb-2"
+        ],
+        "query": "What is the expense policy?",
+        "sessionId": "sess-1"
+      }
+    }
+  ],
+  "KnowledgeHubChatStopParams": [
+    {
+      "decoded": {
+        "streamId": "khs-0193"
+      },
+      "name": "stop",
+      "value": {
+        "streamId": "khs-0193"
+      }
+    }
+  ],
+  "KnowledgeHubChatStopResult": [
+    {
+      "decoded": {
+        "stopped": true,
+        "streamId": "khs-0193"
+      },
+      "name": "stopped",
+      "value": {
+        "stopped": true,
+        "streamId": "khs-0193"
+      }
+    }
+  ],
+  "KnowledgeHubChatStreamResult": [
+    {
+      "decoded": {
+        "active": true,
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "sessionId": "sess-1",
+        "streamId": "khs-0193",
+        "workspaceId": "ws-1"
+      },
+      "name": "streaming",
+      "value": {
+        "active": true,
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "sessionId": "sess-1",
+        "streamId": "khs-0193",
+        "workspaceId": "ws-1"
+      }
+    },
+    {
+      "decoded": {
+        "active": false,
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "sessionId": "sess-1",
+        "workspaceId": "ws-1"
+      },
+      "name": "no-run",
+      "value": {
+        "active": false,
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "sessionId": "sess-1",
+        "workspaceId": "ws-1"
+      }
+    }
+  ]
+}

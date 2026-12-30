@@ -1,0 +1,1094 @@
+{
+  "KnowledgeHubChunkListParams": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "docId": "doc-1"
+      },
+      "name": "first",
+      "value": {
+        "connectionId": "khc-1",
+        "docId": "doc-1"
+      }
+    },
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "cursor": "c",
+        "docId": "doc-1",
+        "pageSize": 100
+      },
+      "name": "page",
+      "value": {
+        "connectionId": "khc-1",
+        "cursor": "c",
+        "docId": "doc-1",
+        "pageSize": 100
+      }
+    }
+  ],
+  "KnowledgeHubChunkListResult": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "items": [
+          {
+            "chunkType": "text",
+            "citationHandle": "kh1:khc-1:ws-1:kb-1:doc-1:chunk-1",
+            "classification": 1,
+            "content": "Configure the proxy in settings.",
+            "docId": "doc-1",
+            "docTitle": "Install guide",
+            "edited": false,
+            "enabled": true,
+            "endOffset": 1232,
+            "id": "chunk-1",
+            "index": 3,
+            "kbId": "kb-1",
+            "kbName": "Product handbook",
+            "sourceLocator": {
+              "kind": "pdf",
+              "page": 4
+            },
+            "startOffset": 1200,
+            "updatedAt": "2026-11-30T08:00:00Z"
+          }
+        ],
+        "nextCursor": "c2",
+        "workspaceId": "ws-1"
+      },
+      "name": "page",
+      "value": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "items": [
+          {
+            "chunkType": "text",
+            "citationHandle": "kh1:khc-1:ws-1:kb-1:doc-1:chunk-1",
+            "classification": 1,
+            "content": "Configure the proxy in settings.",
+            "docId": "doc-1",
+            "docTitle": "Install guide",
+            "enabled": true,
+            "endOffset": 1232,
+            "id": "chunk-1",
+            "index": 3,
+            "kbId": "kb-1",
+            "kbName": "Product handbook",
+            "sourceLocator": {
+              "kind": "pdf",
+              "page": 4
+            },
+            "startOffset": 1200,
+            "updatedAt": "2026-11-30T08:00:00Z"
+          }
+        ],
+        "nextCursor": "c2",
+        "workspaceId": "ws-1"
+      }
+    }
+  ],
+  "KnowledgeHubChunkReadParams": [
+    {
+      "decoded": {
+        "chunkId": "chunk-1",
+        "connectionId": "khc-1"
+      },
+      "name": "read",
+      "value": {
+        "chunkId": "chunk-1",
+        "connectionId": "khc-1"
+      }
+    }
+  ],
+  "KnowledgeHubChunkReadResult": [
+    {
+      "decoded": {
+        "chunk": {
+          "chunkType": "text",
+          "citationHandle": "kh1:khc-1:ws-1:kb-1:doc-1:chunk-1",
+          "classification": 1,
+          "content": "Configure the proxy in settings.",
+          "docId": "doc-1",
+          "docTitle": "Install guide",
+          "edited": false,
+          "enabled": true,
+          "endOffset": 1232,
+          "id": "chunk-1",
+          "index": 3,
+          "kbId": "kb-1",
+          "kbName": "Product handbook",
+          "sourceLocator": {
+            "kind": "pdf",
+            "page": 4
+          },
+          "startOffset": 1200,
+          "updatedAt": "2026-11-30T08:00:00Z"
+        },
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "workspaceId": "ws-1"
+      },
+      "name": "read",
+      "value": {
+        "chunk": {
+          "chunkType": "text",
+          "citationHandle": "kh1:khc-1:ws-1:kb-1:doc-1:chunk-1",
+          "classification": 1,
+          "content": "Configure the proxy in settings.",
+          "docId": "doc-1",
+          "docTitle": "Install guide",
+          "enabled": true,
+          "endOffset": 1232,
+          "id": "chunk-1",
+          "index": 3,
+          "kbId": "kb-1",
+          "kbName": "Product handbook",
+          "sourceLocator": {
+            "kind": "pdf",
+            "page": 4
+          },
+          "startOffset": 1200,
+          "updatedAt": "2026-11-30T08:00:00Z"
+        },
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "workspaceId": "ws-1"
+      }
+    },
+    {
+      "decoded": {
+        "chunk": {
+          "chunkType": "text",
+          "citationHandle": "kh1:khc-1:ws-1:kb-1:doc-1:chunk-1",
+          "classification": 1,
+          "content": "Configure the proxy in settings.",
+          "docId": "doc-1",
+          "docTitle": "Install guide",
+          "edited": false,
+          "enabled": true,
+          "endOffset": 1232,
+          "id": "chunk-1",
+          "index": 3,
+          "kbId": "kb-1",
+          "kbName": "Product handbook",
+          "updatedAt": "2026-11-30T08:00:00Z"
+        },
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "workspaceId": "ws-1"
+      },
+      "name": "no-locator",
+      "value": {
+        "chunk": {
+          "chunkType": "text",
+          "citationHandle": "kh1:khc-1:ws-1:kb-1:doc-1:chunk-1",
+          "classification": 1,
+          "content": "Configure the proxy in settings.",
+          "docId": "doc-1",
+          "docTitle": "Install guide",
+          "enabled": true,
+          "endOffset": 1232,
+          "id": "chunk-1",
+          "index": 3,
+          "kbId": "kb-1",
+          "kbName": "Product handbook",
+          "updatedAt": "2026-11-30T08:00:00Z"
+        },
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "workspaceId": "ws-1"
+      }
+    }
+  ],
+  "KnowledgeHubCitationResolveParams": [
+    {
+      "decoded": {
+        "handle": "kh1:khc-1:ws-1:kb-1:doc-1:chunk-1"
+      },
+      "name": "handle",
+      "value": {
+        "handle": "kh1:khc-1:ws-1:kb-1:doc-1:chunk-1"
+      }
+    }
+  ],
+  "KnowledgeHubCitationResolveResult": [
+    {
+      "decoded": {
+        "available": true,
+        "citation": {
+          "chunkId": "chunk-1",
+          "chunkIndex": 3,
+          "docId": "doc-1",
+          "docTitle": "Install guide",
+          "endOffset": 1232,
+          "excerpt": "Configure the proxy",
+          "kbId": "kb-1",
+          "kbName": "Product handbook",
+          "sourceLocator": {
+            "kind": "pdf",
+            "page": 4
+          },
+          "startOffset": 1200
+        },
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "content": "Configure the proxy in the app settings.",
+        "workspaceId": "ws-1"
+      },
+      "name": "available",
+      "value": {
+        "available": true,
+        "citation": {
+          "chunkId": "chunk-1",
+          "chunkIndex": 3,
+          "docId": "doc-1",
+          "docTitle": "Install guide",
+          "endOffset": 1232,
+          "excerpt": "Configure the proxy",
+          "kbId": "kb-1",
+          "kbName": "Product handbook",
+          "sourceLocator": {
+            "kind": "pdf",
+            "page": 4
+          },
+          "startOffset": 1200
+        },
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "content": "Configure the proxy in the app settings.",
+        "workspaceId": "ws-1"
+      }
+    },
+    {
+      "decoded": {
+        "available": false,
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "reason": "forbidden",
+        "workspaceId": "ws-1"
+      },
+      "name": "unavailable",
+      "value": {
+        "available": false,
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "reason": "forbidden",
+        "workspaceId": "ws-1"
+      }
+    }
+  ],
+  "KnowledgeHubDocListParams": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "kbId": "kb-1"
+      },
+      "name": "first",
+      "value": {
+        "connectionId": "khc-1",
+        "kbId": "kb-1"
+      }
+    },
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "kbId": "kb-1",
+        "pageSize": 20,
+        "query": "guide",
+        "status": "failed"
+      },
+      "name": "filtered",
+      "value": {
+        "connectionId": "khc-1",
+        "kbId": "kb-1",
+        "pageSize": 20,
+        "query": "guide",
+        "status": "failed"
+      }
+    }
+  ],
+  "KnowledgeHubDocListResult": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "items": [
+          {
+            "chunkCount": 0,
+            "classification": 1,
+            "createdAt": "2026-11-30T08:00:00Z",
+            "fileName": "install.pdf",
+            "fileSize": 123456,
+            "fileType": "pdf",
+            "id": "doc-1",
+            "kbId": "kb-1",
+            "mimeType": "application/pdf",
+            "progress": 42,
+            "sourceType": "file",
+            "stage": "embedding",
+            "status": "processing",
+            "title": "Install guide",
+            "updatedAt": "2026-11-30T08:00:00Z",
+            "workspaceId": "ws-1"
+          },
+          {
+            "chunkCount": 0,
+            "classification": 0,
+            "createdAt": "2026-11-30T08:00:00Z",
+            "error": {
+              "code": "fetch_failed",
+              "message": "Fetch failed",
+              "retryable": true
+            },
+            "id": "doc-2",
+            "kbId": "kb-1",
+            "sourceType": "url",
+            "sourceUrl": "https://example.com/page",
+            "status": "failed",
+            "title": "Broken",
+            "updatedAt": "2026-11-30T08:00:00Z",
+            "workspaceId": "ws-1"
+          },
+          {
+            "chunkCount": 0,
+            "classification": 0,
+            "createdAt": "2026-11-30T08:00:00Z",
+            "error": {
+              "code": "fetch_failed",
+              "message": "Fetch failed",
+              "retryable": true
+            },
+            "id": "doc-3",
+            "kbId": "kb-1",
+            "sourceType": "url",
+            "sourceUrl": "https://example.com/page",
+            "status": "unknown",
+            "title": "Broken",
+            "updatedAt": "2026-11-30T08:00:00Z",
+            "workspaceId": "ws-1"
+          }
+        ],
+        "workspaceId": "ws-1"
+      },
+      "name": "page",
+      "value": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "items": [
+          {
+            "chunkCount": 0,
+            "classification": 1,
+            "createdAt": "2026-11-30T08:00:00Z",
+            "fileName": "install.pdf",
+            "fileSize": 123456,
+            "fileType": "pdf",
+            "id": "doc-1",
+            "kbId": "kb-1",
+            "mimeType": "application/pdf",
+            "progress": 42,
+            "sourceType": "file",
+            "stage": "embedding",
+            "status": "processing",
+            "title": "Install guide",
+            "updatedAt": "2026-11-30T08:00:00Z",
+            "workspaceId": "ws-1"
+          },
+          {
+            "chunkCount": 0,
+            "classification": 0,
+            "createdAt": "2026-11-30T08:00:00Z",
+            "error": {
+              "code": "fetch_failed",
+              "message": "Fetch failed",
+              "retryable": true
+            },
+            "id": "doc-2",
+            "kbId": "kb-1",
+            "sourceType": "url",
+            "sourceUrl": "https://example.com/page",
+            "status": "failed",
+            "title": "Broken",
+            "updatedAt": "2026-11-30T08:00:00Z",
+            "workspaceId": "ws-1"
+          },
+          {
+            "chunkCount": 0,
+            "classification": 0,
+            "createdAt": "2026-11-30T08:00:00Z",
+            "error": {
+              "code": "fetch_failed",
+              "message": "Fetch failed",
+              "retryable": true
+            },
+            "id": "doc-3",
+            "kbId": "kb-1",
+            "sourceType": "url",
+            "sourceUrl": "https://example.com/page",
+            "status": "unknown",
+            "title": "Broken",
+            "updatedAt": "2026-11-30T08:00:00Z",
+            "workspaceId": "ws-1"
+          }
+        ],
+        "workspaceId": "ws-1"
+      }
+    }
+  ],
+  "KnowledgeHubDocPreviewParams": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "docId": "doc-1"
+      },
+      "name": "preview",
+      "value": {
+        "connectionId": "khc-1",
+        "docId": "doc-1"
+      }
+    }
+  ],
+  "KnowledgeHubDocPreviewResult": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "preview": {
+          "bytes": 9,
+          "content": "# Install",
+          "format": "markdown",
+          "truncated": false
+        },
+        "workspaceId": "ws-1"
+      },
+      "name": "markdown",
+      "value": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "preview": {
+          "bytes": 9,
+          "content": "# Install",
+          "format": "markdown",
+          "truncated": false
+        },
+        "workspaceId": "ws-1"
+      }
+    }
+  ],
+  "KnowledgeHubDocReadParams": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "docId": "doc-1"
+      },
+      "name": "read",
+      "value": {
+        "connectionId": "khc-1",
+        "docId": "doc-1"
+      }
+    }
+  ],
+  "KnowledgeHubDocReadResult": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "document": {
+          "chunkCount": 0,
+          "classification": 1,
+          "createdAt": "2026-11-30T08:00:00Z",
+          "fileName": "install.pdf",
+          "fileSize": 123456,
+          "fileType": "pdf",
+          "id": "doc-1",
+          "kbId": "kb-1",
+          "mimeType": "application/pdf",
+          "progress": 42,
+          "sourceType": "file",
+          "stage": "embedding",
+          "status": "processing",
+          "title": "Install guide",
+          "updatedAt": "2026-11-30T08:00:00Z",
+          "workspaceId": "ws-1"
+        },
+        "workspaceId": "ws-1"
+      },
+      "name": "read",
+      "value": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "document": {
+          "chunkCount": 0,
+          "classification": 1,
+          "createdAt": "2026-11-30T08:00:00Z",
+          "fileName": "install.pdf",
+          "fileSize": 123456,
+          "fileType": "pdf",
+          "id": "doc-1",
+          "kbId": "kb-1",
+          "mimeType": "application/pdf",
+          "progress": 42,
+          "sourceType": "file",
+          "stage": "embedding",
+          "status": "processing",
+          "title": "Install guide",
+          "updatedAt": "2026-11-30T08:00:00Z",
+          "workspaceId": "ws-1"
+        },
+        "workspaceId": "ws-1"
+      }
+    }
+  ],
+  "KnowledgeHubDocStatusBatchParams": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "docIds": [
+          "doc-1",
+          "doc-2"
+        ]
+      },
+      "name": "batch",
+      "value": {
+        "connectionId": "khc-1",
+        "docIds": [
+          "doc-1",
+          "doc-2"
+        ]
+      }
+    }
+  ],
+  "KnowledgeHubDocStatusBatchResult": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "items": [
+          {
+            "chunkCount": 0,
+            "id": "doc-1",
+            "progress": 42,
+            "stage": "embedding",
+            "status": "processing",
+            "updatedAt": "2026-11-30T08:00:00Z"
+          }
+        ],
+        "missing": [
+          "doc-2"
+        ],
+        "workspaceId": "ws-1"
+      },
+      "name": "partial",
+      "value": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "items": [
+          {
+            "chunkCount": 0,
+            "id": "doc-1",
+            "progress": 42,
+            "stage": "embedding",
+            "status": "processing",
+            "updatedAt": "2026-11-30T08:00:00Z"
+          }
+        ],
+        "missing": [
+          "doc-2"
+        ],
+        "workspaceId": "ws-1"
+      }
+    }
+  ],
+  "KnowledgeHubKbListParams": [
+    {
+      "decoded": {
+        "connectionId": "khc-1"
+      },
+      "name": "first",
+      "value": {
+        "connectionId": "khc-1"
+      }
+    },
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "cursor": "opaque",
+        "pageSize": 50,
+        "query": "hand"
+      },
+      "name": "page",
+      "value": {
+        "connectionId": "khc-1",
+        "cursor": "opaque",
+        "pageSize": 50,
+        "query": "hand"
+      }
+    }
+  ],
+  "KnowledgeHubKbListResult": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "items": [
+          {
+            "access": {
+              "canEdit": true,
+              "canManage": false,
+              "canRead": true,
+              "canUpload": true,
+              "role": "editor"
+            },
+            "chunking": {
+              "chunkOverlap": 64,
+              "chunkSize": 512,
+              "strategy": "auto"
+            },
+            "classification": 1,
+            "createdAt": "2026-11-30T08:00:00Z",
+            "description": "",
+            "id": "kb-1",
+            "name": "Product handbook",
+            "retrieval": {
+              "mode": "hybrid",
+              "rerankEnabled": true,
+              "topK": 10
+            },
+            "stats": {
+              "chunkCount": 840,
+              "documentCount": 12,
+              "failedCount": 0,
+              "processingCount": 1,
+              "storageBytes": 1048576
+            },
+            "status": "active",
+            "updatedAt": "2026-11-30T08:00:00Z",
+            "workspaceId": "ws-1"
+          }
+        ],
+        "nextCursor": "opaque",
+        "workspaceId": "ws-1"
+      },
+      "name": "page",
+      "value": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "items": [
+          {
+            "access": {
+              "canEdit": true,
+              "canManage": false,
+              "canRead": true,
+              "canUpload": true,
+              "role": "editor"
+            },
+            "chunking": {
+              "chunkOverlap": 64,
+              "chunkSize": 512,
+              "strategy": "auto"
+            },
+            "classification": 1,
+            "createdAt": "2026-11-30T08:00:00Z",
+            "description": "",
+            "id": "kb-1",
+            "name": "Product handbook",
+            "retrieval": {
+              "mode": "hybrid",
+              "rerankEnabled": true,
+              "topK": 10
+            },
+            "stats": {
+              "chunkCount": 840,
+              "documentCount": 12,
+              "failedCount": 0,
+              "processingCount": 1,
+              "storageBytes": 1048576
+            },
+            "status": "active",
+            "updatedAt": "2026-11-30T08:00:00Z",
+            "workspaceId": "ws-1"
+          }
+        ],
+        "nextCursor": "opaque",
+        "workspaceId": "ws-1"
+      }
+    },
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "items": [
+          {
+            "access": {
+              "canEdit": true,
+              "canManage": false,
+              "canRead": true,
+              "canUpload": true,
+              "role": "editor"
+            },
+            "classification": 1,
+            "createdAt": "2026-11-30T08:00:00Z",
+            "description": "",
+            "id": "kb-1",
+            "name": "Product handbook",
+            "stats": {
+              "chunkCount": 840,
+              "documentCount": 12,
+              "failedCount": 0,
+              "processingCount": 1,
+              "storageBytes": 1048576
+            },
+            "status": "active",
+            "updatedAt": "2026-11-30T08:00:00Z",
+            "workspaceId": "ws-1"
+          }
+        ],
+        "workspaceId": "ws-1"
+      },
+      "name": "last",
+      "value": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "items": [
+          {
+            "access": {
+              "canEdit": true,
+              "canManage": false,
+              "canRead": true,
+              "canUpload": true,
+              "role": "editor"
+            },
+            "classification": 1,
+            "createdAt": "2026-11-30T08:00:00Z",
+            "description": "",
+            "id": "kb-1",
+            "name": "Product handbook",
+            "stats": {
+              "chunkCount": 840,
+              "documentCount": 12,
+              "failedCount": 0,
+              "processingCount": 1,
+              "storageBytes": 1048576
+            },
+            "status": "active",
+            "updatedAt": "2026-11-30T08:00:00Z",
+            "workspaceId": "ws-1"
+          }
+        ],
+        "workspaceId": "ws-1"
+      }
+    }
+  ],
+  "KnowledgeHubKbReadParams": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "kbId": "kb-1"
+      },
+      "name": "read",
+      "value": {
+        "connectionId": "khc-1",
+        "kbId": "kb-1"
+      }
+    }
+  ],
+  "KnowledgeHubKbReadResult": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "knowledgeBase": {
+          "access": {
+            "canEdit": true,
+            "canManage": false,
+            "canRead": true,
+            "canUpload": true,
+            "role": "editor"
+          },
+          "chunking": {
+            "chunkOverlap": 64,
+            "chunkSize": 512,
+            "strategy": "auto"
+          },
+          "classification": 1,
+          "createdAt": "2026-11-30T08:00:00Z",
+          "description": "",
+          "id": "kb-1",
+          "name": "Product handbook",
+          "retrieval": {
+            "mode": "hybrid",
+            "queryRewrite": false,
+            "rerankEnabled": true,
+            "topK": 10
+          },
+          "stats": {
+            "chunkCount": 840,
+            "documentCount": 12,
+            "failedCount": 0,
+            "processingCount": 1,
+            "storageBytes": 1048576
+          },
+          "status": "active",
+          "updatedAt": "2026-11-30T08:00:00Z",
+          "workspaceId": "ws-1"
+        },
+        "workspaceId": "ws-1"
+      },
+      "name": "read",
+      "value": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "knowledgeBase": {
+          "access": {
+            "canEdit": true,
+            "canManage": false,
+            "canRead": true,
+            "canUpload": true,
+            "role": "editor"
+          },
+          "chunking": {
+            "chunkOverlap": 64,
+            "chunkSize": 512,
+            "strategy": "auto"
+          },
+          "classification": 1,
+          "createdAt": "2026-11-30T08:00:00Z",
+          "description": "",
+          "id": "kb-1",
+          "name": "Product handbook",
+          "retrieval": {
+            "mode": "hybrid",
+            "queryRewrite": false,
+            "rerankEnabled": true,
+            "topK": 10
+          },
+          "stats": {
+            "chunkCount": 840,
+            "documentCount": 12,
+            "failedCount": 0,
+            "processingCount": 1,
+            "storageBytes": 1048576
+          },
+          "status": "active",
+          "updatedAt": "2026-11-30T08:00:00Z",
+          "workspaceId": "ws-1"
+        },
+        "workspaceId": "ws-1"
+      }
+    }
+  ],
+  "KnowledgeHubSearchTestParams": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "kbIds": [
+          "kb-1"
+        ],
+        "query": "proxy"
+      },
+      "name": "minimal",
+      "value": {
+        "connectionId": "khc-1",
+        "kbIds": [
+          "kb-1"
+        ],
+        "query": "proxy"
+      }
+    },
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "docIds": [
+          "doc-1"
+        ],
+        "kbIds": [
+          "kb-1",
+          "kb-2"
+        ],
+        "keywordThreshold": 0,
+        "mode": "keyword",
+        "query": "proxy",
+        "queryRewrite": true,
+        "rerank": false,
+        "rerankThreshold": 0.2,
+        "topK": 10,
+        "vectorThreshold": 0.15
+      },
+      "name": "tuned",
+      "value": {
+        "connectionId": "khc-1",
+        "docIds": [
+          "doc-1"
+        ],
+        "kbIds": [
+          "kb-1",
+          "kb-2"
+        ],
+        "keywordThreshold": 0,
+        "mode": "keyword",
+        "query": "proxy",
+        "queryRewrite": true,
+        "rerank": false,
+        "rerankThreshold": 0.2,
+        "topK": 10,
+        "vectorThreshold": 0.15
+      }
+    }
+  ],
+  "KnowledgeHubSearchTestResult": [
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "diagnostics": {
+          "queryRewriteOutcome": "ok",
+          "rerankOutcome": "no_model"
+        },
+        "hits": [
+          {
+            "chunkId": "chunk-1",
+            "citationHandle": "kh1:khc-1:ws-1:kb-1:doc-1:chunk-1",
+            "content": "Configure the proxy in settings.",
+            "docId": "doc-1",
+            "docTitle": "Install guide",
+            "endOffset": 1232,
+            "highlights": [
+              {
+                "end": 15,
+                "start": 10
+              }
+            ],
+            "index": 3,
+            "kbId": "kb-1",
+            "kbName": "Product handbook",
+            "matchType": "hybrid",
+            "score": 0.83,
+            "scores": {
+              "fused": 0.031,
+              "keyword": 12.4,
+              "rerank": 0.83,
+              "vector": 0.71
+            },
+            "snippet": {
+              "highlights": [
+                {
+                  "end": 19,
+                  "start": 14
+                }
+              ],
+              "text": "Configure the proxy"
+            },
+            "sourceLocator": {
+              "kind": "pdf",
+              "page": 4
+            },
+            "startOffset": 1200
+          }
+        ],
+        "queryRewrites": [
+          "proxy setup",
+          "configure proxy",
+          "network settings"
+        ],
+        "rewrittenQuery": "proxy setup",
+        "tookMs": 182,
+        "workspaceId": "ws-1"
+      },
+      "name": "hits",
+      "value": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "diagnostics": {
+          "queryRewriteOutcome": "ok",
+          "rerankOutcome": "no_model"
+        },
+        "hits": [
+          {
+            "chunkId": "chunk-1",
+            "citationHandle": "kh1:khc-1:ws-1:kb-1:doc-1:chunk-1",
+            "content": "Configure the proxy in settings.",
+            "docId": "doc-1",
+            "docTitle": "Install guide",
+            "endOffset": 1232,
+            "highlights": [
+              {
+                "end": 15,
+                "start": 10
+              }
+            ],
+            "index": 3,
+            "kbId": "kb-1",
+            "kbName": "Product handbook",
+            "matchType": "hybrid",
+            "score": 0.83,
+            "scores": {
+              "fused": 0.031,
+              "keyword": 12.4,
+              "rerank": 0.83,
+              "vector": 0.71
+            },
+            "snippet": {
+              "highlights": [
+                {
+                  "end": 19,
+                  "start": 14
+                }
+              ],
+              "text": "Configure the proxy"
+            },
+            "sourceLocator": {
+              "kind": "pdf",
+              "page": 4
+            },
+            "startOffset": 1200
+          }
+        ],
+        "queryRewrites": [
+          "proxy setup",
+          "configure proxy",
+          "network settings"
+        ],
+        "rewrittenQuery": "proxy setup",
+        "tookMs": 182,
+        "workspaceId": "ws-1"
+      }
+    },
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "hits": [],
+        "workspaceId": "ws-1"
+      },
+      "name": "empty",
+      "value": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "hits": [],
+        "workspaceId": "ws-1"
+      }
+    },
+    {
+      "decoded": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "diagnostics": {
+          "queryRewriteOutcome": "model_error"
+        },
+        "hits": [],
+        "workspaceId": "ws-1"
+      },
+      "name": "model-error-keeps-original-query",
+      "value": {
+        "connectionId": "khc-1",
+        "connectionRevision": 3,
+        "diagnostics": {
+          "queryRewriteOutcome": "model_error"
+        },
+        "hits": [],
+        "workspaceId": "ws-1"
+      }
+    }
+  ]
+}

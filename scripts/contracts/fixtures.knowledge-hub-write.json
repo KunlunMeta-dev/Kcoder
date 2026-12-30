@@ -1,0 +1,557 @@
+{
+  "KnowledgeHubDocUploadParams": {
+    "valid": [
+      {
+        "name": "staged",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "kbId": "kb-1",
+          "source": {
+            "kind": "stagedAttachment",
+            "attachmentPath": "/home/u/.kcoder/attachments/a1/install.md",
+            "fileName": "install.md",
+            "relativePath": "guides/install.md"
+          }
+        }
+      },
+      {
+        "name": "workspace",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "kbId": "kb-1",
+          "source": {
+            "kind": "workspaceFile",
+            "path": "docs/install.md"
+          },
+          "classification": 1
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "kbId": "kb-1",
+          "source": {
+            "kind": "url",
+            "url": "https://example.com/guide"
+          },
+          "title": "Guide"
+        }
+      },
+      {
+        "name": "text",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "kbId": "kb-1",
+          "source": {
+            "kind": "text",
+            "title": "Notes",
+            "markdown": "# Notes\n"
+          }
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "unknown-source",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "kbId": "kb-1",
+          "source": {
+            "kind": "localPath",
+            "path": "/etc/passwd"
+          }
+        }
+      },
+      {
+        "name": "missing-source",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "kbId": "kb-1"
+        }
+      }
+    ]
+  },
+  "KnowledgeHubDocUploadResult": {
+    "valid": [
+      {
+        "name": "accepted",
+        "value": {
+          "connectionId": "khc-1",
+          "workspaceId": "ws-1",
+          "connectionRevision": 3,
+          "operation": {
+            "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+            "connectionId": "khc-1",
+            "workspaceId": "ws-1",
+            "kind": "docUpload",
+            "target": {
+              "kbId": "kb-1",
+              "docId": "doc-9"
+            },
+            "label": "install.md",
+            "source": {
+              "kind": "file",
+              "fileName": "install.md",
+              "relativePath": "guides/install.md",
+              "size": 1234,
+              "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+            },
+            "state": "accepted",
+            "receipt": {
+              "httpStatus": 201,
+              "requestId": "kcoder-0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d"
+            },
+            "attempts": 1,
+            "createdAtMs": 1796025600000,
+            "updatedAtMs": 1796025601000
+          },
+          "document": {
+            "id": "doc-9",
+            "kbId": "kb-1",
+            "workspaceId": "ws-1",
+            "title": "install",
+            "sourceType": "file",
+            "fileName": "install.md",
+            "fileSize": 1234,
+            "classification": 1,
+            "status": "queued",
+            "chunkCount": 0,
+            "createdAt": "2026-11-30T08:00:00Z",
+            "updatedAt": "2026-11-30T08:00:00Z",
+            "contentHash": "sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+          },
+          "duplicate": false
+        }
+      },
+      {
+        "name": "duplicate",
+        "value": {
+          "connectionId": "khc-1",
+          "workspaceId": "ws-1",
+          "connectionRevision": 3,
+          "operation": {
+            "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+            "connectionId": "khc-1",
+            "workspaceId": "ws-1",
+            "kind": "docUpload",
+            "target": {
+              "kbId": "kb-1",
+              "docId": "doc-9"
+            },
+            "label": "install.md",
+            "source": {
+              "kind": "file",
+              "fileName": "install.md",
+              "relativePath": "guides/install.md",
+              "size": 1234,
+              "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+            },
+            "state": "duplicate",
+            "receipt": {
+              "httpStatus": 409
+            },
+            "attempts": 1,
+            "createdAtMs": 1796025600000,
+            "updatedAtMs": 1796025601000
+          },
+          "document": {
+            "id": "doc-9",
+            "kbId": "kb-1",
+            "workspaceId": "ws-1",
+            "title": "install",
+            "sourceType": "file",
+            "fileName": "install.md",
+            "fileSize": 1234,
+            "classification": 1,
+            "status": "queued",
+            "chunkCount": 0,
+            "createdAt": "2026-11-30T08:00:00Z",
+            "updatedAt": "2026-11-30T08:00:00Z",
+            "contentHash": "sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+          },
+          "duplicate": true
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "missing-duplicate",
+        "value": {
+          "connectionId": "khc-1",
+          "workspaceId": "ws-1",
+          "connectionRevision": 3,
+          "operation": {
+            "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+            "connectionId": "khc-1",
+            "workspaceId": "ws-1",
+            "kind": "docUpload",
+            "target": {
+              "kbId": "kb-1",
+              "docId": "doc-9"
+            },
+            "label": "install.md",
+            "source": {
+              "kind": "file",
+              "fileName": "install.md",
+              "relativePath": "guides/install.md",
+              "size": 1234,
+              "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+            },
+            "state": "accepted",
+            "receipt": {
+              "httpStatus": 201,
+              "requestId": "kcoder-0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d"
+            },
+            "attempts": 1,
+            "createdAtMs": 1796025600000,
+            "updatedAtMs": 1796025601000
+          },
+          "document": {
+            "id": "doc-9",
+            "kbId": "kb-1",
+            "workspaceId": "ws-1",
+            "title": "install",
+            "sourceType": "file",
+            "fileName": "install.md",
+            "fileSize": 1234,
+            "classification": 1,
+            "status": "queued",
+            "chunkCount": 0,
+            "createdAt": "2026-11-30T08:00:00Z",
+            "updatedAt": "2026-11-30T08:00:00Z",
+            "contentHash": "sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+          }
+        }
+      }
+    ]
+  },
+  "KnowledgeHubDocUpdateParams": {
+    "valid": [
+      {
+        "name": "rename",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "docId": "doc-9",
+          "title": "Install guide",
+          "label": "install"
+        }
+      },
+      {
+        "name": "raise",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "docId": "doc-9",
+          "classification": 2
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "unknown-field",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "docId": "doc-9",
+          "tags": [
+            "a"
+          ]
+        }
+      }
+    ]
+  },
+  "KnowledgeHubDocActionParams": {
+    "valid": [
+      {
+        "name": "delete",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "docId": "doc-9",
+          "label": "install"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "missing-doc",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d"
+        }
+      }
+    ]
+  },
+  "KnowledgeHubDocWriteResult": {
+    "valid": [
+      {
+        "name": "deleting",
+        "value": {
+          "connectionId": "khc-1",
+          "workspaceId": "ws-1",
+          "connectionRevision": 3,
+          "operation": {
+            "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+            "connectionId": "khc-1",
+            "workspaceId": "ws-1",
+            "kind": "docDelete",
+            "target": {
+              "kbId": "kb-1",
+              "docId": "doc-9"
+            },
+            "label": "install.md",
+            "source": {
+              "kind": "file",
+              "fileName": "install.md",
+              "relativePath": "guides/install.md",
+              "size": 1234,
+              "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+            },
+            "state": "accepted",
+            "receipt": {
+              "httpStatus": 201,
+              "requestId": "kcoder-0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d"
+            },
+            "attempts": 1,
+            "createdAtMs": 1796025600000,
+            "updatedAtMs": 1796025601000
+          },
+          "document": {
+            "id": "doc-9",
+            "kbId": "kb-1",
+            "workspaceId": "ws-1",
+            "title": "install",
+            "sourceType": "file",
+            "fileName": "install.md",
+            "fileSize": 1234,
+            "classification": 1,
+            "status": "deleting",
+            "chunkCount": 0,
+            "createdAt": "2026-11-30T08:00:00Z",
+            "updatedAt": "2026-11-30T08:00:00Z",
+            "contentHash": "sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+          }
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "missing-scope",
+        "value": {
+          "operation": {
+            "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+            "connectionId": "khc-1",
+            "workspaceId": "ws-1",
+            "kind": "docUpload",
+            "target": {
+              "kbId": "kb-1",
+              "docId": "doc-9"
+            },
+            "label": "install.md",
+            "source": {
+              "kind": "file",
+              "fileName": "install.md",
+              "relativePath": "guides/install.md",
+              "size": 1234,
+              "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+            },
+            "state": "accepted",
+            "receipt": {
+              "httpStatus": 201,
+              "requestId": "kcoder-0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d"
+            },
+            "attempts": 1,
+            "createdAtMs": 1796025600000,
+            "updatedAtMs": 1796025601000
+          }
+        }
+      }
+    ]
+  },
+  "KnowledgeHubChunkUpdateParams": {
+    "valid": [
+      {
+        "name": "content",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "chunkId": "chunk-1",
+          "content": "Edited text.",
+          "expectedContentHash": "sha256:old",
+          "expectedUpdatedAt": "2026-11-30T08:00:00Z"
+        }
+      },
+      {
+        "name": "disable",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "chunkId": "chunk-1",
+          "enabled": false,
+          "expectedUpdatedAt": "2026-11-30T08:00:00Z"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "unknown-field",
+        "value": {
+          "connectionId": "khc-1",
+          "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+          "chunkId": "chunk-1",
+          "content": "x",
+          "force": true
+        }
+      }
+    ]
+  },
+  "KnowledgeHubChunkUpdateResult": {
+    "valid": [
+      {
+        "name": "updated",
+        "value": {
+          "connectionId": "khc-1",
+          "workspaceId": "ws-1",
+          "connectionRevision": 3,
+          "operation": {
+            "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+            "connectionId": "khc-1",
+            "workspaceId": "ws-1",
+            "kind": "chunkUpdate",
+            "target": {
+              "chunkId": "chunk-1"
+            },
+            "label": "install.md",
+            "source": {
+              "kind": "file",
+              "fileName": "install.md",
+              "relativePath": "guides/install.md",
+              "size": 1234,
+              "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+            },
+            "state": "accepted",
+            "receipt": {
+              "httpStatus": 201,
+              "requestId": "kcoder-0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d"
+            },
+            "attempts": 1,
+            "createdAtMs": 1796025600000,
+            "updatedAtMs": 1796025601000
+          },
+          "status": "updated",
+          "chunk": {
+            "id": "chunk-1",
+            "docId": "doc-1",
+            "kbId": "kb-1",
+            "docTitle": "Guide",
+            "kbName": "Product manual",
+            "index": 0,
+            "chunkType": "text",
+            "content": "Edited text.",
+            "classification": 0,
+            "enabled": true,
+            "updatedAt": "2026-11-30T09:00:00Z",
+            "contentHash": "sha256:abc",
+            "edited": true,
+            "citationHandle": "kh1:khc-1:ws-1:kb-1:doc-1:chunk-1"
+          }
+        }
+      },
+      {
+        "name": "conflict",
+        "value": {
+          "connectionId": "khc-1",
+          "workspaceId": "ws-1",
+          "connectionRevision": 3,
+          "operation": {
+            "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+            "connectionId": "khc-1",
+            "workspaceId": "ws-1",
+            "kind": "chunkUpdate",
+            "target": {
+              "chunkId": "chunk-1"
+            },
+            "label": "install.md",
+            "source": {
+              "kind": "file",
+              "fileName": "install.md",
+              "relativePath": "guides/install.md",
+              "size": 1234,
+              "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+            },
+            "state": "rejected",
+            "receipt": {
+              "httpStatus": 201,
+              "requestId": "kcoder-0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d"
+            },
+            "attempts": 1,
+            "createdAtMs": 1796025600000,
+            "updatedAtMs": 1796025601000
+          },
+          "status": "conflict",
+          "chunk": {
+            "id": "chunk-1",
+            "docId": "doc-1",
+            "kbId": "kb-1",
+            "docTitle": "Guide",
+            "kbName": "Product manual",
+            "index": 0,
+            "chunkType": "text",
+            "content": "Edited text.",
+            "classification": 0,
+            "enabled": true,
+            "updatedAt": "2026-11-30T09:00:00Z",
+            "contentHash": "sha256:abc",
+            "edited": true,
+            "citationHandle": "kh1:khc-1:ws-1:kb-1:doc-1:chunk-1"
+          }
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "name": "unknown-status",
+        "value": {
+          "connectionId": "khc-1",
+          "workspaceId": "ws-1",
+          "connectionRevision": 3,
+          "operation": {
+            "operationId": "0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d",
+            "connectionId": "khc-1",
+            "workspaceId": "ws-1",
+            "kind": "docUpload",
+            "target": {
+              "kbId": "kb-1",
+              "docId": "doc-9"
+            },
+            "label": "install.md",
+            "source": {
+              "kind": "file",
+              "fileName": "install.md",
+              "relativePath": "guides/install.md",
+              "size": 1234,
+              "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+            },
+            "state": "accepted",
+            "receipt": {
+              "httpStatus": 201,
+              "requestId": "kcoder-0193b6c2-5d1e-7a4b-9c3d-2f1e0a9b8c7d"
+            },
+            "attempts": 1,
+            "createdAtMs": 1796025600000,
+            "updatedAtMs": 1796025601000
+          },
+          "status": "merged"
+        }
+      }
+    ]
+  }
+}

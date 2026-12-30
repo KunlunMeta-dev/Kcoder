@@ -1,0 +1,1849 @@
+{
+  "CrossSessionMessageSessionReadOutcome": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "anyOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "result": {
+            "$ref": "#/definitions/SessionReadResult"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "refused": {
+            "$ref": "#/definitions/SessionReadErrorCode"
+          }
+        },
+        "required": [
+          "refused"
+        ],
+        "type": "object"
+      }
+    ],
+    "definitions": {
+      "SessionAddressV1": {
+        "additionalProperties": false,
+        "properties": {
+          "targetId": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "targetId",
+          "threadId",
+          "workspaceId"
+        ],
+        "type": "object"
+      },
+      "SessionReadErrorCode": {
+        "description": "Stable refusal codes shared by local and routed reads.",
+        "oneOf": [
+          {
+            "enum": [
+              "session_read_not_found",
+              "session_read_other_project",
+              "session_read_not_permitted",
+              "session_read_self",
+              "session_read_turn_not_found",
+              "session_read_unsupported_target",
+              "session_read_unavailable"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The router could not reach the target owner; nothing is known about the target.",
+            "enum": [
+              "session_read_target_unreachable"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "The routed read did not finish in time; nothing is known about the target.",
+            "enum": [
+              "session_read_timeout"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "SessionReadItem": {
+        "additionalProperties": false,
+        "properties": {
+          "isError": {
+            "type": "boolean"
+          },
+          "kind": {
+            "$ref": "#/definitions/SessionReadItemKind"
+          },
+          "partial": {
+            "description": "Assistant text still being streamed by the target's current turn.",
+            "type": "boolean"
+          },
+          "text": {
+            "type": "string"
+          },
+          "toolName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "truncatedFront": {
+            "description": "The beginning of this text was dropped; the newest part is kept.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kind",
+          "text"
+        ],
+        "type": "object"
+      },
+      "SessionReadItemKind": {
+        "oneOf": [
+          {
+            "enum": [
+              "user_message",
+              "assistant_message",
+              "tool_call",
+              "tool_result"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "A message another session sent into the target conversation.",
+            "enum": [
+              "peer_message"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Name/type/size placeholder only; contents are never transferred.",
+            "enum": [
+              "attachment"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "SessionReadResult": {
+        "additionalProperties": false,
+        "description": "One window of the target's visible transcript, oldest turn first.",
+        "properties": {
+          "address": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/SessionAddressV1"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Resolved complete address when the host has a peer identity."
+          },
+          "archived": {
+            "default": false,
+            "type": "boolean"
+          },
+          "hasEarlierTurns": {
+            "default": false,
+            "description": "Visible turns older than this window exist.",
+            "type": "boolean"
+          },
+          "otherTarget": {
+            "description": "The conversation lives on another runtime target and was read by its owner through the authenticated peer router. Set by the reading host, never trusted from the target's reply.",
+            "type": "boolean"
+          },
+          "otherWorkspace": {
+            "default": false,
+            "description": "The conversation is in another workspace of the same host and account.",
+            "type": "boolean"
+          },
+          "resident": {
+            "default": false,
+            "description": "Read from the loaded conversation; the newest turn may include live text.",
+            "type": "boolean"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "turns": {
+            "items": {
+              "$ref": "#/definitions/SessionReadTurn"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "threadId",
+          "turns"
+        ],
+        "type": "object"
+      },
+      "SessionReadTurn": {
+        "additionalProperties": false,
+        "properties": {
+          "endedAtMs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "items": {
+            "items": {
+              "$ref": "#/definitions/SessionReadItem"
+            },
+            "type": "array"
+          },
+          "omittedItems": {
+            "default": 0,
+            "description": "Earlier items of this turn dropped by the per-turn item cap.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "partial": {
+            "description": "The turn is still in progress and its content may be incomplete.",
+            "type": "boolean"
+          },
+          "startedAtMs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "status": {
+            "$ref": "#/definitions/SessionReadTurnStatus"
+          },
+          "turnId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "status",
+          "turnId"
+        ],
+        "type": "object"
+      },
+      "SessionReadTurnStatus": {
+        "oneOf": [
+          {
+            "enum": [
+              "running",
+              "completed",
+              "failed",
+              "interrupted"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "No durable outcome was recorded; this is not a failure.",
+            "enum": [
+              "unknown"
+            ],
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "description": "A routed read's reply from the target owner: one bounded window, or a typed refusal decided by that owner. Transport failures are never encoded here.",
+    "title": "CrossSessionMessageSessionReadOutcome"
+  },
+  "CrossSessionMessageSessionReadRpcParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "SessionAddressV1": {
+        "additionalProperties": false,
+        "properties": {
+          "targetId": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "targetId",
+          "threadId",
+          "workspaceId"
+        ],
+        "type": "object"
+      },
+      "SessionReadParams": {
+        "additionalProperties": false,
+        "description": "Model/RPC request. The source session, account and workspace are bound by the host.",
+        "properties": {
+          "beforeTurnId": {
+            "description": "Optional. Read turns strictly older than this turn when paging backwards. Copy nextBeforeTurnId from the previous ReadSession result. Do not combine with turnId.",
+            "maxLength": 256,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "includeAttachments": {
+            "description": "Optional, default false. Set true to list attachments and images as name/type/size placeholders. File and image contents are never returned.",
+            "type": "boolean"
+          },
+          "includeOutputs": {
+            "description": "Optional, default false. Set true only when you need what the other conversation did with tools: adds each tool call's name with truncated arguments and its truncated result. Costs more output; reasoning is never included.",
+            "type": "boolean"
+          },
+          "targetAddress": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/SessionAddressV1"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Copy the entire address object from that same ListSessions row when present. Its threadId must equal threadId. Omit for a conversation listed without an address."
+          },
+          "threadId": {
+            "description": "Required. Copy threadId exactly from a ListSessions result. Never use a title, a turn ID or your own conversation's ID.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "turnId": {
+            "description": "Optional. Read this visible turn and up to turns-1 turns before it. Copy a turnId from an earlier ReadSession result. Do not combine with beforeTurnId.",
+            "maxLength": 256,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "turns": {
+            "description": "Optional number of turns, 1–10. Defaults to 3 (the newest turns).",
+            "format": "uint8",
+            "maximum": 10,
+            "minimum": 1,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "threadId"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "Router-to-target ReadSession request. The source identity comes from the private route proof; `sourceThreadId` only selects a session inside that proven identity.",
+    "properties": {
+      "read": {
+        "$ref": "#/definitions/SessionReadParams"
+      },
+      "sourceThreadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "read",
+      "sourceThreadId"
+    ],
+    "title": "CrossSessionMessageSessionReadRpcParams",
+    "type": "object"
+  },
+  "ThreadAttachParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "The trusted client transport assigns the slot and connection incarnation. Both are scoped to that transport's authenticated owner by the server.",
+    "properties": {
+      "clientId": {
+        "type": "string"
+      },
+      "generation": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "clientId",
+      "generation",
+      "threadId"
+    ],
+    "title": "ThreadAttachParams",
+    "type": "object"
+  },
+  "ThreadContextUsage": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+      "TokenUsageBreakdown": {
+        "properties": {
+          "cachedInputTokens": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "inputTokens": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "outputTokens": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "reasoningOutputTokens": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "totalTokens": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "cachedInputTokens",
+          "inputTokens",
+          "outputTokens",
+          "reasoningOutputTokens",
+          "totalTokens"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "last": {
+        "$ref": "#/definitions/TokenUsageBreakdown"
+      },
+      "modelContextWindow": {
+        "description": "Older history retains usage but not the request's context-window limit.",
+        "format": "uint",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "total": {
+        "$ref": "#/definitions/TokenUsageBreakdown"
+      }
+    },
+    "required": [
+      "last",
+      "total"
+    ],
+    "title": "ThreadContextUsage",
+    "type": "object"
+  },
+  "ThreadEvictedParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "ThreadEvictionReason": {
+        "oneOf": [
+          {
+            "description": "The resident capacity was needed by another thread (least recently used idle runtime).",
+            "enum": [
+              "capacity"
+            ],
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "properties": {
+      "reason": {
+        "$ref": "#/definitions/ThreadEvictionReason"
+      },
+      "threadId": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "reason",
+      "threadId"
+    ],
+    "title": "ThreadEvictedParams",
+    "type": "object"
+  },
+  "ThreadGoal": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+      "ThreadGoalEvent": {
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "timestamp": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "kind",
+          "summary",
+          "timestamp"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "autoContinuationLimit": {
+        "description": "Absent for historical or legacy observations, null for no fixed limit, zero for disabled.",
+        "format": "uint",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "blockedCandidateCount": {
+        "default": 0,
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "blockerId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "blockerReason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "continuationCount": {
+        "description": "Lifetime audit count. It does not measure the current process allowance.",
+        "format": "uint32",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "createdAt": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "events": {
+        "items": {
+          "$ref": "#/definitions/ThreadGoalEvent"
+        },
+        "type": "array"
+      },
+      "goalId": {
+        "default": "",
+        "type": "string"
+      },
+      "lastContinuationReason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "lastProgressKind": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "mode": {
+        "type": "string"
+      },
+      "objective": {
+        "type": "string"
+      },
+      "revision": {
+        "default": 0,
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "stallCount": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "status": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "timeUsedSeconds": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "tokenBudget": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "tokensUsed": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "turnCount": {
+        "default": 0,
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "updatedAt": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "verificationKind": {
+        "default": "artifact",
+        "type": "string"
+      }
+    },
+    "required": [
+      "createdAt",
+      "mode",
+      "objective",
+      "status",
+      "threadId",
+      "timeUsedSeconds",
+      "tokensUsed",
+      "updatedAt"
+    ],
+    "title": "ThreadGoal",
+    "type": "object"
+  },
+  "ThreadGoalStatusBatchParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "threadIds": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 100,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "threadIds"
+    ],
+    "title": "ThreadGoalStatusBatchParams",
+    "type": "object"
+  },
+  "ThreadGoalStatusBatchResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "ThreadGoalStatusBatchObservation": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "availability": {
+                "enum": [
+                  "available"
+                ],
+                "type": "string"
+              },
+              "status": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "threadId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "availability",
+              "status",
+              "threadId"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "availability": {
+                "enum": [
+                  "unavailable"
+                ],
+                "type": "string"
+              },
+              "threadId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "availability",
+              "threadId"
+            ],
+            "type": "object"
+          }
+        ]
+      }
+    },
+    "properties": {
+      "observations": {
+        "items": {
+          "$ref": "#/definitions/ThreadGoalStatusBatchObservation"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "observations"
+    ],
+    "title": "ThreadGoalStatusBatchResult",
+    "type": "object"
+  },
+  "ThreadInterruptedTurnRecoveryV1": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "ThreadInterruptedTurnRecoveryReasonV1": {
+        "enum": [
+          "hostExit",
+          "resultUnconfirmed"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "attemptId": {
+        "maxLength": 256,
+        "minLength": 1,
+        "type": "string"
+      },
+      "reason": {
+        "$ref": "#/definitions/ThreadInterruptedTurnRecoveryReasonV1"
+      },
+      "turnId": {
+        "maxLength": 256,
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "attemptId",
+      "reason",
+      "turnId"
+    ],
+    "title": "ThreadInterruptedTurnRecoveryV1",
+    "type": "object"
+  },
+  "ThreadLifetimeReadParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "threadId"
+    ],
+    "title": "ThreadLifetimeReadParams",
+    "type": "object"
+  },
+  "ThreadLifetimeResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "SessionLifetimeMode": {
+        "enum": [
+          "background"
+        ],
+        "type": "string"
+      },
+      "SessionLifetimeSetting": {
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "$ref": "#/definitions/SessionLifetimeMode"
+          },
+          "revision": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "mode",
+          "revision"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "attachedClients": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "backgroundAuthorized": {
+        "type": "boolean"
+      },
+      "pausedReason": {
+        "description": "Absence means that the lifetime gate permits admission, not tool access.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "reconnectGraceMs": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "setting": {
+        "$ref": "#/definitions/SessionLifetimeSetting"
+      },
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "attachedClients",
+      "backgroundAuthorized",
+      "reconnectGraceMs",
+      "setting",
+      "threadId"
+    ],
+    "title": "ThreadLifetimeResult",
+    "type": "object"
+  },
+  "ThreadLifetimeSetParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "SessionLifetimeMode": {
+        "enum": [
+          "background"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "expectedRevision": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "mode": {
+        "$ref": "#/definitions/SessionLifetimeMode"
+      },
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "expectedRevision",
+      "mode",
+      "threadId"
+    ],
+    "title": "ThreadLifetimeSetParams",
+    "type": "object"
+  },
+  "ThreadMaintenanceBusyErrorDataV1": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "ThreadMaintenanceOperation": {
+        "enum": [
+          "compact",
+          "rollback"
+        ],
+        "type": "string"
+      }
+    },
+    "description": "`error.data` of a [`THREAD_MAINTENANCE_BUSY`] rejection.",
+    "properties": {
+      "operation": {
+        "$ref": "#/definitions/ThreadMaintenanceOperation"
+      },
+      "threadId": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "operation",
+      "threadId"
+    ],
+    "title": "ThreadMaintenanceBusyErrorDataV1",
+    "type": "object"
+  },
+  "ThreadMaintenanceCancelParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "Cancellation applies to the exact currently active compaction, if it matches.",
+    "properties": {
+      "maintenanceId": {
+        "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$",
+        "type": "string"
+      },
+      "threadId": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "maintenanceId",
+      "threadId"
+    ],
+    "title": "ThreadMaintenanceCancelParams",
+    "type": "object"
+  },
+  "ThreadMaintenanceCancelResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "A cancellation request is a signal, not the compaction's terminal outcome.",
+    "properties": {
+      "cancellationRequested": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "cancellationRequested"
+    ],
+    "title": "ThreadMaintenanceCancelResult",
+    "type": "object"
+  },
+  "ThreadMaintenanceParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "ThreadMaintenanceOperation": {
+        "enum": [
+          "compact",
+          "rollback"
+        ],
+        "type": "string"
+      },
+      "ThreadMaintenanceStatus": {
+        "oneOf": [
+          {
+            "enum": [
+              "started",
+              "completed",
+              "failed"
+            ],
+            "type": "string"
+          },
+          {
+            "description": "Cancelled before its commit; nothing of this operation was written.",
+            "enum": [
+              "cancelled"
+            ],
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "description": "Payload of `thread/maintenance`. The terminal status is sent after the request's own response, so the response remains the authoritative result.",
+    "properties": {
+      "maintenanceId": {
+        "description": "Opaque identity of this compaction, projected only for opted-in clients.",
+        "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "operation": {
+        "$ref": "#/definitions/ThreadMaintenanceOperation"
+      },
+      "status": {
+        "$ref": "#/definitions/ThreadMaintenanceStatus"
+      },
+      "threadId": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "operation",
+      "status",
+      "threadId"
+    ],
+    "title": "ThreadMaintenanceParams",
+    "type": "object"
+  },
+  "ThreadModelSelectionParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "Request to change the model for a resident thread while its current turn is running.",
+    "properties": {
+      "model": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "model",
+      "threadId"
+    ],
+    "title": "ThreadModelSelectionParams",
+    "type": "object"
+  },
+  "ThreadModelSelectionResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "accepted": {
+        "type": "boolean"
+      },
+      "appliesAt": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "accepted",
+      "appliesAt",
+      "model"
+    ],
+    "title": "ThreadModelSelectionResult",
+    "type": "object"
+  },
+  "ThreadNotResidentErrorDataV1": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "ThreadEvictionReason": {
+        "oneOf": [
+          {
+            "description": "The resident capacity was needed by another thread (least recently used idle runtime).",
+            "enum": [
+              "capacity"
+            ],
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "description": "`error.data` of a [`THREAD_NOT_RESIDENT`] rejection.",
+    "properties": {
+      "reason": {
+        "$ref": "#/definitions/ThreadEvictionReason"
+      },
+      "threadId": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "reason",
+      "threadId"
+    ],
+    "title": "ThreadNotResidentErrorDataV1",
+    "type": "object"
+  },
+  "ThreadPresenceReadParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "Read one thread's bounded presence observation.",
+    "properties": {
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "threadId"
+    ],
+    "title": "ThreadPresenceReadParams",
+    "type": "object"
+  },
+  "ThreadPresenceReadResultV1": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+      "ThreadPresenceReadAbsentReasonV1": {
+        "description": "Stable reason for an authoritative State-bound deletion observation.",
+        "enum": [
+          "boundDeletedPrimarySource"
+        ],
+        "type": "string"
+      },
+      "ThreadPresenceReadPresentReasonV1": {
+        "description": "Stable reason for a resident runtime being authorized in the current workspace.",
+        "enum": [
+          "residentRuntime"
+        ],
+        "type": "string"
+      },
+      "ThreadPresenceReadUnknownReasonV1": {
+        "description": "Stable reasons for an inconclusive observation. Values never include paths or diagnostics.",
+        "enum": [
+          "coldSourceNotAuthorized",
+          "missingHistoryParent",
+          "missingControlDirectory",
+          "missingControlRecord",
+          "missingSourceForLiveRecord",
+          "legacyDeletionWithoutBinding",
+          "boundDeletionMissingSourceWithoutLock",
+          "boundDeletionResidualSameIdentity",
+          "compatibilityRootPresent",
+          "residentIdentityMismatch",
+          "primarySourceUnavailable",
+          "busy",
+          "unsupported",
+          "observationFailed"
+        ],
+        "type": "string"
+      }
+    },
+    "description": "A disposable, point-in-time presence observation. It is not a deletion receipt.",
+    "oneOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "$ref": "#/definitions/ThreadPresenceReadPresentReasonV1"
+          },
+          "status": {
+            "enum": [
+              "present"
+            ],
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason",
+          "status",
+          "threadId"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "$ref": "#/definitions/ThreadPresenceReadAbsentReasonV1"
+          },
+          "status": {
+            "enum": [
+              "absent"
+            ],
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason",
+          "status",
+          "threadId"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "$ref": "#/definitions/ThreadPresenceReadUnknownReasonV1"
+          },
+          "status": {
+            "enum": [
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason",
+          "status",
+          "threadId"
+        ],
+        "type": "object"
+      }
+    ],
+    "title": "ThreadPresenceReadResultV1"
+  },
+  "ThreadRewindApplyParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "The host binds this single-use selection to the same live conversation.",
+    "properties": {
+      "previewId": {
+        "maxLength": 36,
+        "minLength": 36,
+        "type": "string"
+      },
+      "threadId": {
+        "maxLength": 128,
+        "minLength": 1,
+        "type": "string"
+      },
+      "turn": {
+        "format": "uint64",
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "previewId",
+      "threadId",
+      "turn"
+    ],
+    "title": "ThreadRewindApplyParams",
+    "type": "object"
+  },
+  "ThreadRewindPreviewParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "Return the newest page of genuine prompts, or inspect one numbered prompt.",
+    "properties": {
+      "beforeTurn": {
+        "format": "uint64",
+        "minimum": 1,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "threadId": {
+        "maxLength": 128,
+        "minLength": 1,
+        "type": "string"
+      },
+      "turn": {
+        "format": "uint64",
+        "minimum": 1,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "threadId"
+    ],
+    "title": "ThreadRewindPreviewParams",
+    "type": "object"
+  },
+  "ThreadRewindPreviewResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "ThreadRewindTurn": {
+        "additionalProperties": false,
+        "description": "File counts include all tracked edits from this prompt to the end.",
+        "properties": {
+          "deleteFiles": {
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "preview": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          },
+          "restoreFiles": {
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "turn": {
+            "format": "uint64",
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "deleteFiles",
+          "preview",
+          "restoreFiles",
+          "turn"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "nextBeforeTurn": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "previewId": {
+        "maxLength": 36,
+        "minLength": 36,
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "turns": {
+        "items": {
+          "$ref": "#/definitions/ThreadRewindTurn"
+        },
+        "maxItems": 100,
+        "type": "array"
+      }
+    },
+    "required": [
+      "previewId",
+      "threadId",
+      "turns"
+    ],
+    "title": "ThreadRewindPreviewResult",
+    "type": "object"
+  },
+  "ThreadRollbackResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "deletedFiles": {
+        "format": "uint",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "failedFiles": {
+        "format": "uint",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "removedMessages": {
+        "format": "uint",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "restoredFiles": {
+        "format": "uint",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "turn": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "deletedFiles",
+      "failedFiles",
+      "removedMessages",
+      "restoredFiles",
+      "threadId",
+      "turn"
+    ],
+    "title": "ThreadRollbackResult",
+    "type": "object"
+  },
+  "ThreadRuntimeHandoffReadParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "operationId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "threadId"
+    ],
+    "title": "ThreadRuntimeHandoffReadParams",
+    "type": "object"
+  },
+  "ThreadRuntimeHandoffReadResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "ThreadRuntimeHandoffReceipt": {
+        "additionalProperties": false,
+        "description": "Receipts are scoped to the actual server incarnation. After it ends, callers must observe the current owner instead of replaying a release on a new one.",
+        "properties": {
+          "operationId": {
+            "type": "string"
+          },
+          "ownerRef": {
+            "type": "string"
+          },
+          "reasonCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "serverId": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/definitions/ThreadRuntimeHandoffStatus"
+          },
+          "threadId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "operationId",
+          "ownerRef",
+          "serverId",
+          "status",
+          "threadId"
+        ],
+        "type": "object"
+      },
+      "ThreadRuntimeHandoffSnapshot": {
+        "additionalProperties": false,
+        "description": "This observes this app-server only. A missing resident owner is not proof that another app-server or the Native Core does not hold the original lease.",
+        "properties": {
+          "clientTurnCount": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ownerRef": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "releasable": {
+            "type": "boolean"
+          },
+          "serverId": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "releasable",
+          "serverId",
+          "threadId"
+        ],
+        "type": "object"
+      },
+      "ThreadRuntimeHandoffStatus": {
+        "enum": [
+          "released",
+          "rejected",
+          "unknown"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "operation": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/ThreadRuntimeHandoffReceipt"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "snapshot": {
+        "$ref": "#/definitions/ThreadRuntimeHandoffSnapshot"
+      }
+    },
+    "required": [
+      "snapshot"
+    ],
+    "title": "ThreadRuntimeHandoffReadResult",
+    "type": "object"
+  },
+  "ThreadRuntimeHandoffReceipt": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "ThreadRuntimeHandoffStatus": {
+        "enum": [
+          "released",
+          "rejected",
+          "unknown"
+        ],
+        "type": "string"
+      }
+    },
+    "description": "Receipts are scoped to the actual server incarnation. After it ends, callers must observe the current owner instead of replaying a release on a new one.",
+    "properties": {
+      "operationId": {
+        "type": "string"
+      },
+      "ownerRef": {
+        "type": "string"
+      },
+      "reasonCode": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "status": {
+        "$ref": "#/definitions/ThreadRuntimeHandoffStatus"
+      },
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "operationId",
+      "ownerRef",
+      "serverId",
+      "status",
+      "threadId"
+    ],
+    "title": "ThreadRuntimeHandoffReceipt",
+    "type": "object"
+  },
+  "ThreadRuntimeHandoffReleaseParams": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "expectedClientTurnCount": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "expectedOwnerRef": {
+        "type": "string"
+      },
+      "expectedServerId": {
+        "type": "string"
+      },
+      "operationId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "expectedClientTurnCount",
+      "expectedOwnerRef",
+      "expectedServerId",
+      "operationId",
+      "threadId"
+    ],
+    "title": "ThreadRuntimeHandoffReleaseParams",
+    "type": "object"
+  },
+  "ThreadRuntimeHandoffReleaseResult": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "ThreadRuntimeHandoffReceipt": {
+        "additionalProperties": false,
+        "description": "Receipts are scoped to the actual server incarnation. After it ends, callers must observe the current owner instead of replaying a release on a new one.",
+        "properties": {
+          "operationId": {
+            "type": "string"
+          },
+          "ownerRef": {
+            "type": "string"
+          },
+          "reasonCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "serverId": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/definitions/ThreadRuntimeHandoffStatus"
+          },
+          "threadId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "operationId",
+          "ownerRef",
+          "serverId",
+          "status",
+          "threadId"
+        ],
+        "type": "object"
+      },
+      "ThreadRuntimeHandoffSnapshot": {
+        "additionalProperties": false,
+        "description": "This observes this app-server only. A missing resident owner is not proof that another app-server or the Native Core does not hold the original lease.",
+        "properties": {
+          "clientTurnCount": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ownerRef": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "releasable": {
+            "type": "boolean"
+          },
+          "serverId": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "releasable",
+          "serverId",
+          "threadId"
+        ],
+        "type": "object"
+      },
+      "ThreadRuntimeHandoffStatus": {
+        "enum": [
+          "released",
+          "rejected",
+          "unknown"
+        ],
+        "type": "string"
+      }
+    },
+    "properties": {
+      "receipt": {
+        "$ref": "#/definitions/ThreadRuntimeHandoffReceipt"
+      },
+      "snapshot": {
+        "$ref": "#/definitions/ThreadRuntimeHandoffSnapshot"
+      }
+    },
+    "required": [
+      "receipt",
+      "snapshot"
+    ],
+    "title": "ThreadRuntimeHandoffReleaseResult",
+    "type": "object"
+  },
+  "ThreadRuntimeHandoffSnapshot": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "This observes this app-server only. A missing resident owner is not proof that another app-server or the Native Core does not hold the original lease.",
+    "properties": {
+      "clientTurnCount": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "ownerRef": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "releasable": {
+        "type": "boolean"
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "releasable",
+      "serverId",
+      "threadId"
+    ],
+    "title": "ThreadRuntimeHandoffSnapshot",
+    "type": "object"
+  },
+  "ThreadRuntimeHandoffStatus": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "enum": [
+      "released",
+      "rejected",
+      "unknown"
+    ],
+    "title": "ThreadRuntimeHandoffStatus",
+    "type": "string"
+  },
+  "ThreadTranscriptObservationV1": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "A complete, bounded read observation. Equality binds pages only within the same authorized workspace/thread and projection version. It grants no deletion, execution or cache authority. Missing proof is omitted rather than filled from a partial page or an unverified old index.",
+    "properties": {
+      "observationId": {
+        "description": "Binds the exact source stream, complete metadata inventory and full projected transcript.",
+        "maxLength": 64,
+        "minLength": 64,
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "viewKey": {
+        "description": "Final Thread/runtime display facts, independent of the selected page's message slice.",
+        "maxLength": 64,
+        "minLength": 64,
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "observationId",
+      "viewKey"
+    ],
+    "title": "ThreadTranscriptObservationV1",
+    "type": "object"
+  },
+  "ThreadTranscriptSnapshotV1": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+      "ThreadTranscriptSnapshotUnavailableCodeV1": {
+        "enum": [
+          "legacyReader",
+          "unprovenSource"
+        ],
+        "type": "string"
+      }
+    },
+    "oneOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "snapshotId": {
+            "description": "Opaque identity; equality is meaningful only within the same authorized thread scope.",
+            "maxLength": 64,
+            "minLength": 64,
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "available"
+            ],
+            "type": "string"
+          },
+          "viewKey": {
+            "description": "Includes the final Thread and runtime display facts, never a single page's messages.",
+            "maxLength": 64,
+            "minLength": 64,
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "snapshotId",
+          "status",
+          "viewKey"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "$ref": "#/definitions/ThreadTranscriptSnapshotUnavailableCodeV1"
+          },
+          "status": {
+            "enum": [
+              "unavailable"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "status"
+        ],
+        "type": "object"
+      }
+    ],
+    "title": "ThreadTranscriptSnapshotV1"
+  }
+}

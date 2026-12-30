@@ -1,0 +1,4 @@
+TEN VAD (Agora), upstream https://github.com/TEN-framework/ten-vad/tree/d3bf5b1719f89e81c91d42c9bdc6b23fa5cf6a76/lib/Web
+Web distribution, trailing whitespace removed from JS and legal texts. Original JS SHA256: 6ad8404430c1fb33b5910032b971e1a4f1d4ca3c9bf76fe456f0b5dcd9e97c7e. See LICENSE.txt and NOTICES.txt for additional terms and third-party notices.
+a567376cc073b31fede8491cd61705b0ee39220b9497164621144b944502a1ae  ten_vad.js
+1ec0b9640683987e15a4e54e4ce5642b2447c6e5d82b1be889b5099c75434fc3  ten_vad.wasm

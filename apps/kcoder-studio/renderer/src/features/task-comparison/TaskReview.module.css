@@ -1,0 +1,193 @@
+.reader {
+  container: review / inline-size;
+  line-height: 1.55;
+}
+.history {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.history > span:first-child {
+  flex: 1 1 180px;
+  min-width: 0;
+  max-width: none;
+}
+.history .navButton {
+  height: 36px;
+  width: 36px;
+}
+.action {
+  height: auto;
+  min-height: 34px;
+  padding-block: 6px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.result,
+.evidence {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 16px;
+}
+.result :is(summary, button, input, textarea, select):focus-visible {
+  outline: 2px solid rgb(var(--color-focus));
+  outline-offset: 2px;
+}
+.result :is(summary, button, article, details, fieldset, label, p, li) {
+  min-width: 0;
+  max-width: 100%;
+}
+.reader :where(p, pre, code, summary, span) {
+  overflow-wrap: anywhere;
+}
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+  min-width: 0;
+}
+.actions > details,
+.evidenceList,
+.files,
+.disclosure {
+  border: 1px solid rgb(var(--color-text-primary) / 0.1);
+  border-radius: var(--radius-xl);
+  min-width: 0;
+}
+.actions > details[open] {
+  grid-column: 1/-1;
+}
+.actions:has(> details[open]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.actions > details > summary,
+.disclosure > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 12px 14px;
+  border-radius: inherit;
+  cursor: pointer;
+  list-style: none;
+  color: rgb(var(--color-text-primary));
+  transition: background-color var(--duration-base);
+}
+.actions > details > summary {
+  height: 100%;
+  min-height: 74px;
+}
+.actions > details[open] > summary {
+  height: auto;
+}
+.actions > details > summary:hover,
+.disclosure > summary:hover,
+.files li:hover {
+  background: rgb(var(--color-bg-surface));
+}
+.actions > details[open] > summary,
+.disclosure[open] > summary {
+  border-bottom: 1px solid rgb(var(--color-text-primary) / 0.08);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+.actions > details > :not(summary) {
+  margin: 14px;
+  max-width: calc(100% - 28px);
+}
+.actions > details > summary::after,
+.disclosure > summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  margin-inline-end: 4px;
+  border-right: 1.5px solid rgb(var(--color-text-secondary));
+  border-bottom: 1.5px solid rgb(var(--color-text-secondary));
+  transform: rotate(45deg) translateY(-2px);
+}
+.actions > details[open] > summary::after,
+.disclosure[open] > summary::after {
+  transform: rotate(225deg) translateY(-2px);
+}
+.evidenceList > li,
+.files li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 8px;
+  padding: 12px 14px;
+}
+.evidenceList > li + li,
+.files li + li {
+  border-top: 1px solid rgb(var(--color-text-primary) / 0.08);
+}
+.files li {
+  padding: 4px 8px;
+  border-radius: var(--radius-lg);
+}
+.evidenceList > li > details > summary {
+  cursor: pointer;
+  color: rgb(var(--color-text-secondary));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  min-height: 32px;
+}
+.evidenceList > li > details > summary::before {
+  content: '+';
+  font-weight: 500;
+}
+.evidenceList > li > details[open] > summary::before {
+  content: '−';
+}
+.evidenceList > li > details > summary:hover {
+  color: rgb(var(--color-text-primary));
+}
+.evidenceList pre,
+.command {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: var(--radius-lg);
+  background: rgb(var(--color-bg-surface));
+  padding: 10px 12px;
+  color: rgb(var(--color-text-primary));
+}
+@container review (max-width: 560px) {
+  .actions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .evidenceList > li {
+    padding: 10px;
+  }
+  .actions > details > summary {
+    min-height: 68px;
+  }
+  .result,
+  .evidence {
+    gap: 12px;
+  }
+}
+@media (max-width: 767px), (pointer: coarse) {
+  .history .navButton {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .action,
+  .result :where(button, summary, select) {
+    min-height: 44px;
+  }
+}
+@media (max-height: 540px) {
+  .history {
+    max-height: 25dvh;
+    overflow-y: auto;
+  }
+}

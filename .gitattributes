@@ -1,0 +1,16 @@
+# The release signer and the CLI share this fixed 64-byte marker.
+/crates/kcoder_cli/release-metadata-marker.txt text eol=lf
+
+# The reviewed Relay observers are verified byte-for-byte on every host.
+/apps/kcoder-studio/e2e/harness/relay-http-phase-observation.mjs text eol=lf
+/apps/kcoder-studio/e2e/harness/relay-http-phase-observation-v2.mjs text eol=lf
+
+# The widget generator embeds these inputs in byte-verified sandbox documents.
+/apps/kcoder-studio/renderer/src/features/widgets/chart-readiness.js text eol=lf
+/apps/kcoder-studio/renderer/src/features/widgets/isolated-runtime.js text eol=lf
+/apps/kcoder-studio/renderer/src/features/widgets/sandbox-runtime.js text eol=lf
+/apps/kcoder-studio/renderer/src/features/widgets/sandbox.css text eol=lf
+
+# Generated documents and vendored resources must keep their committed bytes.
+/apps/kcoder-studio/renderer/public/widget-sandbox/** -text
+/apps/kcoder-studio/renderer/src/features/widgets/resources/** -text
